@@ -100,6 +100,9 @@ Applies to every pull request (the user's rule, 2026-12-13).
 - Don't keep the title GitHub fills in from the branch name (e.g. `Chore/ai rules and ci`): replace it with a title in this format.
 - Mark breaking changes with `!`, as in commits. Keep it concise, preferably under 72 characters.
 - CI enforces this on every pull request (see *Rules and CI stay connected*). A pull request whose title fails it is not ready to merge.
+- A title that breaks these rules must never stay on a pull request (the user's rule, 2026-12-13). Two safeguards:
+  - **CI renames it.** When a pull request is opened, edited, reopened or updated with a title that breaks these rules, the *PR title* job renames it, then checks the new title. The new title is the only commit's subject when the pull request has one commit, otherwise one made from the branch name: `chore/ignore-planning-files` becomes `chore: ignore planning files` (`feature/` → `feat`, `hotfix/` → `fix`, other branch types keep their word, an issue number is dropped). The job still fails when it can't rename: a fork without write access, or a branch name that doesn't start with a known type.
+  - **Links open with the title filled in.** When giving the user a link to open a pull request, never give the `pull/new/<branch>` link that `git push` prints, since GitHub fills in the branch name as the title. Give the compare link with the title set, after checking the title with `check-conventions.sh title`: `https://github.com/<owner>/<repo>/compare/main...<branch>?quick_pull=1&title=<url-encoded title>`.
 
 ## Rules and CI stay connected
 
@@ -109,7 +112,7 @@ The CI enforces this file, and runs the same scripts used locally, so a mistake 
 |---|---|---|
 | *Checks for Flutter code changes*, checks 1–3 | `.github/scripts/flutter-checks.sh` | `flutter-ci.yml` (job *Format, analyze and test*) |
 | *Commit messages follow Conventional Commits* and *Every commit has a detailed body* | `.github/scripts/check-conventions.sh commits <base> <head>` | `conventions.yml` (job *Commit messages*) |
-| *Pull request titles* | `.github/scripts/check-conventions.sh title "<title>"` | `conventions.yml` (job *PR title*) |
+| *Pull request titles* | `.github/scripts/check-conventions.sh title "<title>"`, and `suggest-title <branch> [<base> <head>]` to rename a broken title | `conventions.yml` (job *PR title*: renames a broken title, then checks it) |
 
 - Run the scripts locally before CI would:
   - the checks a Flutter code change needs, before committing it (see *Checks for Flutter code changes*); `bash .github/scripts/flutter-checks.sh` when the full suite is needed;
@@ -124,7 +127,7 @@ The CI enforces this file, and runs the same scripts used locally, so a mistake 
 
 Applies to every branch, push and pull request.
 
-- Name branches `<type>/<short-description>`, or `<type>/<issue-number>-<short-description>` when the work tracks a GitHub issue: lowercase, words separated by hyphens, concise and specific (`feature/42-athlete-profile`), no spaces, vague names or unnecessary dates.
+- Name branches `<type>/<short-description>`, or `<type>/<issue-number>-<short-description>` when the work tracks a GitHub issue: lowercase, words separated by hyphens, concise and specific (`feature/42-athlete-profile`), no spaces, vague names or unnecessary dates. CI makes a pull request title from the branch name when one is needed (see *Pull request titles*), so keep the type and description accurate.
 - Types: `feature/`, `fix/`, `hotfix/` (urgent production fixes), `refactor/`, `docs/`, `test/`, `chore/` (maintenance, dependencies, tooling), `style/`, `perf/`. `main` is stable, production-ready code; `develop` exists only if the project uses that workflow. Branch and commit prefixes differ: branch `feature/athlete-profile`, commit `feat(profile): add athlete profile screen`.
 - **Never commit to or push to `main`** (the user's rule, 2026-12-13). Every push goes to a sub-branch off `main`, and work reaches `main` only through a pull request. This holds even for small changes.
 - **Multiple commits, each easy to identify:** split the work on the branch into several commits, one per distinct piece of work (rules, CI, a feature, a fix, dependency updates…), each with its own Conventional Commit message. Never squash unrelated work into one commit.
