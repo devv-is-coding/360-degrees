@@ -46,3 +46,11 @@ app.*.map.json
 
 # Local progress log, updated before each push (never committed)
 PROGRESS.md
+
+# Local planning files (never committed)
+PLAN.md
+TODO.md
+
+API.md
+
+prompt.md
