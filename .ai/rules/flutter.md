@@ -84,6 +84,269 @@ Test as much as is reasonable, and double-check that the code really works.
 - Double-check: a green test run is not enough on its own. Also run the app and try the change by hand (section 5) before calling it done.
 - Never delete, skip or weaken a test just to make the suite pass.
 
-## 7. Everything else
+## 7. Always use Flutter commands
+
+Always use the Flutter and Dart CLI for any job it covers, instead of doing it by hand or with other tools. For example:
+
+- add, remove and upgrade packages with `flutter pub add` / `flutter pub remove` / `flutter pub upgrade`, never by editing `pubspec.yaml` by hand;
+- apply automated fixes with `dart fix --apply` and formatting with `dart format`;
+- generate code, icons, splash screens and translations with `dart run build_runner`, `dart run flutter_launcher_icons`, `dart run flutter_native_splash:create` and `flutter gen-l10n`;
+- clean builds with `flutter clean`, never by deleting `build/` or `.dart_tool/` by hand;
+- run, test and build with `flutter run`, `flutter test` and `flutter build`.
+
+Use the cheat sheet below to pick the right command. For a command or flag it doesn't list, check `flutter help <command>` or the official CLI docs.
+
+### Flutter CLI cheat sheet
+
+#### Essential commands
+
+| Command | Purpose |
+|---|---|
+| `flutter doctor` | Check Flutter installation |
+| `flutter doctor -v` | Detailed diagnostics |
+| `flutter --version` | Show Flutter version |
+| `flutter upgrade` | Upgrade Flutter SDK |
+| `flutter downgrade` | Downgrade Flutter SDK |
+| `flutter channel` | Show current channel |
+| `flutter channel stable` | Switch to stable channel |
+| `flutter precache` | Download development artifacts |
+| `flutter help` | Show available commands |
+| `flutter help run` | Show run command help |
+
+#### Development and running
+
+| Command | Purpose |
+|---|---|
+| `flutter run` | Run application |
+| `flutter run -d chrome` | Run in Chrome |
+| `flutter run -d android` | Run on Android |
+| `flutter run -d ios` | Run on iOS |
+| `flutter run -d windows` | Run on Windows |
+| `flutter run -d linux` | Run on Linux |
+| `flutter run -d macos` | Run on macOS |
+| `flutter run --debug` | Debug mode |
+| `flutter run --profile` | Profile mode |
+| `flutter run --release` | Release mode |
+| `flutter run -v` | Verbose output |
+| `flutter devices` | List connected devices |
+| `flutter emulators` | List available emulators |
+| `flutter emulators --launch <id>` | Launch emulator |
+
+This project currently has the Android, iOS and web platforms only. The desktop targets (`windows`, `linux`, `macos`) need their platform added first.
+
+Keys while `flutter run` is running:
+
+| Key | Purpose |
+|---|---|
+| `r` | Hot reload |
+| `R` | Hot restart |
+| `h` | Show interactive commands |
+| `q` | Quit |
+| `d` | Detach |
+| `c` | Clear terminal |
+
+#### Dependencies and packages
+
+| Command | Purpose |
+|---|---|
+| `flutter pub get` | Install dependencies |
+| `flutter pub add package_name` | Add package |
+| `flutter pub add dev:package_name` | Add dev dependency |
+| `flutter pub remove package_name` | Remove package |
+| `flutter pub upgrade` | Upgrade dependencies |
+| `flutter pub upgrade --major-versions` | Upgrade major versions |
+| `flutter pub outdated` | Check outdated packages |
+| `flutter pub deps` | Show dependency tree |
+| `flutter pub cache repair` | Repair package cache |
+| `flutter pub cache clean` | Clear package cache |
+
+#### Code quality and formatting
+
+| Command | Purpose |
+|---|---|
+| `flutter analyze` | Analyze Flutter project |
+| `flutter analyze --suggestions` | Show additional suggestions |
+| `dart analyze` | Analyze Dart code |
+| `dart format .` | Format all Dart files |
+| `dart format lib/` | Format lib directory |
+| `dart fix --dry-run` | Preview automated fixes |
+| `dart fix --apply` | Apply automated fixes |
+
+#### Testing and debugging
+
+| Command | Purpose |
+|---|---|
+| `flutter test` | Run all tests |
+| `flutter test test/example_test.dart` | Run specific test |
+| `flutter test --coverage` | Generate coverage |
+| `flutter test integration_test` | Run integration tests |
+| `flutter drive` | Run integration tests with a driver |
+| `flutter logs` | Show device logs |
+| `flutter attach` | Attach to running application |
+| `flutter screenshot` | Capture device screenshot |
+
+#### Build and production
+
+| Command | Purpose |
+|---|---|
+| `flutter build apk` | Build Android APK |
+| `flutter build apk --release` | Release APK |
+| `flutter build apk --split-per-abi` | Separate APK architectures |
+| `flutter build appbundle` | Build Android AAB |
+| `flutter build ios` | Build iOS application |
+| `flutter build ipa` | Build iOS IPA |
+| `flutter build web` | Build web application |
+| `flutter build windows` | Build Windows application |
+| `flutter build linux` | Build Linux application |
+| `flutter build macos` | Build macOS application |
+
+Advanced build options:
+
+```
+flutter build apk --obfuscate --split-debug-info=build/symbols
+flutter build appbundle --release
+flutter build web --release
+flutter build apk --dart-define=API_URL=https://api.example.com
+```
+
+#### Cleaning and maintenance
+
+| Command | Purpose |
+|---|---|
+| `flutter clean` | Remove build artifacts |
+| `flutter pub get` | Restore dependencies |
+| `flutter precache` | Download development artifacts |
+| `flutter upgrade` | Upgrade Flutter |
+| `flutter doctor` | Diagnose environment |
+
+#### Device and emulator management
+
+| Command | Purpose |
+|---|---|
+| `flutter devices` | List devices |
+| `flutter emulators` | List emulators |
+| `flutter emulators --launch <id>` | Launch emulator |
+| `flutter run -d <device-id>` | Run on specific device |
+| `flutter install` | Install application |
+| `flutter attach -d <device-id>` | Attach to device |
+
+Android ADB commands (this app's id is `com.example.dgte_degrees` until it is changed):
+
+```
+adb devices
+adb install build/app/outputs/flutter-apk/app-release.apk
+adb uninstall com.example.dgte_degrees
+adb logcat
+adb shell
+adb reboot
+```
+
+#### Code generation
+
+For Freezed, json_serializable, injectable and build_runner:
+
+```
+dart run build_runner build
+dart run build_runner build --delete-conflicting-outputs
+dart run build_runner watch
+```
+
+Other generators:
+
+```
+dart run flutter_launcher_icons
+dart run flutter_native_splash:create
+flutter gen-l10n
+```
+
+#### Environment and configuration
+
+| Command | Purpose |
+|---|---|
+| `flutter config` | View Flutter configuration |
+| `flutter config --enable-web` | Enable web |
+| `flutter config --enable-windows-desktop` | Enable Windows |
+| `flutter config --enable-macos-desktop` | Enable macOS |
+| `flutter config --enable-linux-desktop` | Enable Linux |
+| `flutter config --no-analytics` | Disable analytics |
+| `flutter config --list` | List configuration |
+| `flutter channel stable` | Switch to stable channel |
+
+#### Dart CLI commands
+
+| Command | Purpose |
+|---|---|
+| `dart --version` | Show Dart version |
+| `dart --help` | Show Dart commands |
+| `dart analyze` | Analyze code |
+| `dart format .` | Format Dart files |
+| `dart fix --apply` | Apply fixes |
+| `dart pub get` | Get dependencies |
+| `dart pub upgrade` | Upgrade dependencies |
+| `dart run` | Run Dart program |
+| `dart compile exe bin/main.dart` | Compile native executable |
+| `dart compile js bin/main.dart` | Compile JavaScript |
+| `dart compile wasm bin/main.dart` | Compile WebAssembly |
+
+In a Flutter project, prefer `flutter pub` over `dart pub`.
+
+#### Advanced Flutter commands
+
+| Command | Purpose |
+|---|---|
+| `flutter symbolize` | Decode obfuscated stack traces |
+| `flutter assemble` | Low-level build operation |
+| `flutter custom-devices list` | List custom devices |
+| `flutter custom-devices add` | Add custom device |
+| `flutter custom-devices delete` | Delete custom device |
+| `flutter bash-completion` | Generate Bash autocomplete |
+| `flutter help --verbose` | Detailed CLI reference |
+
+#### Recommended workflows
+
+Start development:
+
+```
+flutter doctor
+flutter pub get
+flutter devices
+flutter run
+```
+
+Add a dependency:
+
+```
+flutter pub add dio
+flutter pub get
+```
+
+Before ending a task or committing: run the checks in `.ai/rules/github.md` (*Checks before ending a task and before every commit*).
+
+Production build:
+
+```
+flutter clean
+flutter pub get
+flutter test
+flutter build appbundle --release
+```
+
+Troubleshooting:
+
+```
+flutter doctor -v
+flutter clean
+flutter pub get
+flutter run -v
+```
+
+#### Official documentation
+
+- Flutter CLI: https://docs.flutter.dev/reference/flutter-cli
+- Dart CLI: https://dart.dev/tools/dart-tool
+- Flutter testing: https://docs.flutter.dev/testing
+- Flutter deployment: https://docs.flutter.dev/deployment
+
+## 8. Everything else
 
 For any Flutter topic not covered above (navigation, accessibility, internationalization, testing, platform integration, deployment), follow the official Flutter documentation: https://docs.flutter.dev
