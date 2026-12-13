@@ -78,6 +78,7 @@ Report the result of each check. If a check couldn't run, say which one and why.
 
 - When a dependency changes, commit `pubspec.yaml` and `pubspec.lock` together in one `build(deps)` commit. This is an app, so `pubspec.lock` is always committed.
 - Never commit build output or local tool state: `build/`, `.dart_tool/`, `.flutter-plugins-dependencies`, IDE folders. `.gitignore` already covers these; don't force-add them.
+- Never commit the local planning files `PLAN.md`, `TODO.md` and `PROGRESS.md`. They are gitignored; never force-add them or remove them from `.gitignore`.
 - Never commit signing or secret files: `android/key.properties`, keystores (`*.jks`, `*.keystore`), iOS certificates and provisioning profiles, `.env` files, API keys. Warn the user if one is staged.
 - Generated code (`*.g.dart`, `*.freezed.dart`): follow the project's choice once one is made, and keep it consistent.
 
