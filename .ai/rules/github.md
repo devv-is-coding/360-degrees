@@ -90,7 +90,7 @@ Report the result of each check that ran. Say which checks were not needed and w
 - Never commit build output or local tool state: `build/`, `.dart_tool/`, `.flutter-plugins-dependencies`, IDE folders. `.gitignore` already covers these; don't force-add them.
 - Never commit the local planning files `PLAN.md`, `TODO.md` and `PROGRESS.md`. They are gitignored; never force-add them or remove them from `.gitignore`.
 - Never commit signing or secret files: `android/key.properties`, keystores (`*.jks`, `*.keystore`), iOS certificates and provisioning profiles, `.env` files, API keys. Warn the user if one is staged.
-- Generated code (`*.g.dart`, `*.freezed.dart`): follow the project's choice once one is made, and keep it consistent.
+- Generated code (`*.g.dart`, `*.freezed.dart`) is committed (`docs/adr/0001-riverpod-dio-freezed-committed-codegen.md`). Regenerate it with `dart run build_runner build --delete-conflicting-outputs` and commit it in the same commit as the source it comes from. It must match `build_runner`'s output exactly: never edit it by hand. CI checks this (check 0 in *Checks for Flutter code changes*).
 
 ## Pull request titles
 
