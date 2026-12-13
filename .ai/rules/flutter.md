@@ -72,8 +72,9 @@ Use Flutter's own development run command to run and try the app.
 
 ## 6. Tests
 
-Test as much as is reasonable, and double-check that the code really works.
+Test the Flutter code a change touches, and double-check that it really works. Work that doesn't change Flutter code (docs, rule files, `.gitignore`) needs no tests or checks: see *Checks for Flutter code changes* in `.ai/rules/github.md`.
 
+- Run only the tests the change needs: the tests for the changed code, plus the full suite only when the change reaches shared code or dependencies (same section in `.ai/rules/github.md`).
 - Write tests alongside every feature and bug fix:
   - **unit tests** for logic, models, repositories and state;
   - **widget tests** for screens and widgets, covering loading, empty, error and success states;
@@ -81,7 +82,7 @@ Test as much as is reasonable, and double-check that the code really works.
 - For every bug fix, add a test that fails without the fix and passes with it.
 - Cover edge cases as well as the happy path: null and empty data, failed network calls, long text, small and large screens.
 - Mock or fake outside dependencies (network, storage, platform channels) so tests are fast and reliable.
-- Double-check: a green test run is not enough on its own. Also run the app and try the change by hand (section 5) before calling it done.
+- Double-check: when a change alters what the app shows or does, a green test run is not enough on its own. Also run the app and try the change by hand (section 5) before calling it done.
 - Never delete, skip or weaken a test just to make the suite pass.
 
 ## 7. Always use Flutter commands
@@ -320,7 +321,7 @@ flutter pub add dio
 flutter pub get
 ```
 
-Before ending a task or committing: run the checks in `.ai/rules/github.md` (*Checks before ending a task and before every commit*).
+Before ending a task or committing work that changes Flutter code: run the checks that change needs, as listed in `.ai/rules/github.md` (*Checks for Flutter code changes*).
 
 Production build:
 
