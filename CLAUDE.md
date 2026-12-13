@@ -1,3 +1,10 @@
+# Rules
+
+Follow these rule files. Each one is imported below, so it loads with this file.
+
+- Flutter / Dart: @.ai/rules/flutter.md
+- GitHub (commits, branches, pushes, pull requests): @.ai/rules/github.md
+
 # Skills: use each only for its marked specialty
 
 Each skill below is used **only** for the job marked next to it. Do not use a skill outside its specialty, even when its own description claims a wider scope.
