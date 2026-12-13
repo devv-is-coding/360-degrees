@@ -147,3 +147,13 @@ Applies to every branch, push and pull request.
   - bring its *Last updated* line up to date;
   - bring its *At a glance* row up to date: branch, number of commits, pushed, pull request or not yet.
 - Never stage or commit `PROGRESS.md`, and never remove it from `.gitignore`.
+
+## TODO.md and PLAN.md
+
+`PLAN.md` (the plan) and `TODO.md` (the list of open work, built from the plan) at the project root are local files. They are gitignored, so they are never committed (the user's rule, 2026-12-13).
+- **Both hold open work only.** When a task or item is done, remove it from both files at once. Never leave it ticked (`- [x]`) or keep a "done" section.
+- When the last task of a phase or the last item under a heading is done, remove that phase or heading too.
+- `PLAN.md` keeps what still guides open work: its goal, the decisions table, the constraints, the review focus and the remaining tasks. Remove anything that only described finished work.
+- Nothing is lost by removing items: `PROGRESS.md` records the work, commit by commit, when it is pushed, and the code, tests, glossary and ADRs hold what was built.
+- Add new open work as it comes up, to `PLAN.md` under the phase it belongs to and as an item in `TODO.md`.
+- Never stage or commit either file, and never remove them from `.gitignore`.
