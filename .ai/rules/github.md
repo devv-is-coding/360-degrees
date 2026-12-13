@@ -65,12 +65,13 @@ Applies to every commit and every push (the user's rule, 2026-12-13).
 
 Run these checks only when the work changes Flutter code, and run only the ones that change needs (the user's rule, 2026-12-13). Never run them for a task that doesn't touch Flutter code.
 
-**Flutter code** is: `lib/`, `test/`, `integration_test/`, `pubspec.yaml` and `pubspec.lock`, `analysis_options.yaml`, assets and translations, and the platform folders `android/`, `ios/` and `web/`. The Flutter checks script and workflow (`.github/scripts/flutter-checks.sh`, `.github/workflows/flutter-ci.yml`) count too, since a change to them must be shown to work.
+**Flutter code** is: `lib/`, `test/`, `integration_test/`, `pubspec.yaml` and `pubspec.lock`, `analysis_options.yaml`, `build.yaml` (code generation settings), assets and translations, and the platform folders `android/`, `ios/` and `web/`. The Flutter checks script and workflow (`.github/scripts/flutter-checks.sh`, `.github/workflows/flutter-ci.yml`) count too, since a change to them must be shown to work.
 
 **Not Flutter code**: documentation and rule files (`*.md`, `.ai/`, `CLAUDE.md`), `.gitignore`, `.gitattributes`, `.claude/`, and the conventions CI (`check-conventions.sh`, `conventions.yml`). For these, run none of the Flutter checks. Verify the change in the way that fits it instead, e.g. run `check-conventions.sh` after editing it.
 
 The checks, and when each one is needed:
 
+0. Generated code is current: `dart run build_runner build --delete-conflicting-outputs` changes no `*.g.dart` or `*.freezed.dart` file. Needed when a file with generated parts, a generator package or its settings changed. `flutter-checks.sh` checks it by regenerating and comparing.
 1. `dart format --set-exit-if-changed .`: the code is formatted. Needed when a Dart file changed.
 2. `flutter analyze --fatal-infos --fatal-warnings`: no errors, warnings or infos. Needed whenever Flutter code changed.
 3. Tests: run only the tests the change needs.
@@ -78,7 +79,7 @@ The checks, and when each one is needed:
    - Run the full suite (`flutter test`) only when the change can reach many features: shared code (`lib/app/`, `lib/core/`, `lib/shared/`, `lib/main.dart`), dependencies, `analysis_options.yaml`, or the Flutter checks script or workflow.
 4. `flutter run` on a device or emulator: the app starts, the changed screens and flows work as intended, and the run log shows no exceptions, overflow errors or failed assertions. Needed only when the change alters what the app shows or does at runtime: screens, widgets, flows, startup, assets, platform configuration or a runtime dependency. Not needed for test-only or analysis-only changes.
 
-`bash .github/scripts/flutter-checks.sh` runs checks 1–3 with the full suite, as CI does. Use it when the full suite is needed.
+`bash .github/scripts/flutter-checks.sh` runs checks 0–3 with the full suite, as CI does. Use it when the full suite is needed.
 
 Never end a task, and never commit, until every needed check passes. If one fails, fix it and run the needed checks again.
 
@@ -110,7 +111,7 @@ The CI enforces this file, and runs the same scripts used locally, so a mistake 
 
 | Rule in this file | Script | CI workflow |
 |---|---|---|
-| *Checks for Flutter code changes*, checks 1–3 | `.github/scripts/flutter-checks.sh` | `flutter-ci.yml` (job *Format, analyze and test*) |
+| *Checks for Flutter code changes*, checks 0–3 | `.github/scripts/flutter-checks.sh` | `flutter-ci.yml` (job *Format, analyze and test*) |
 | *Commit messages follow Conventional Commits* and *Every commit has a detailed body* | `.github/scripts/check-conventions.sh commits <base> <head>` | `conventions.yml` (job *Commit messages*) |
 | *Pull request titles* | `.github/scripts/check-conventions.sh title "<title>"`, and `suggest-title <branch> [<base> <head>]` to rename a broken title | `conventions.yml` (job *PR title*: renames a broken title, then checks it) |
 
