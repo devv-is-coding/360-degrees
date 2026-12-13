@@ -1,0 +1,45 @@
+# Enforces the pull request title and commit message rules in .ai/rules/github.md.
+# Both jobs run .github/scripts/check-conventions.sh, the same script used locally,
+# which reads the allowed commit types from the rules file itself.
+
+name: Conventions
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+concurrency:
+  group: conventions-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  pr-title:
+    name: PR title
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check PR title
+        env:
+          # Passed through env, never inlined into the script, so a title can't run as shell code.
+          TITLE: ${{ github.event.pull_request.title }}
+        run: bash .github/scripts/check-conventions.sh title "$TITLE"
+
+  commit-messages:
+    name: Commit messages
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check every commit in the pull request
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: bash .github/scripts/check-conventions.sh commits "$BASE_SHA" "$HEAD_SHA"

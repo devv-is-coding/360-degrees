@@ -43,3 +43,6 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Local progress log, updated before each push (never committed)
+PROGRESS.md
