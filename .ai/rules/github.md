@@ -56,28 +56,39 @@ Chrome.
 ## Never commit or push without the user's command
 
 Applies to every commit and every push (the user's rule, 2026-12-13).
-- Never commit or push automatically, at the end of a task, or because the task seems to need it. Finish the work, run the checks, report, and then wait for the user's command.
+- Never commit or push automatically, at the end of a task, or because the task seems to need it. Finish the work, run the checks it needs, report, and then wait for the user's command.
 - Commit only when the user's message explicitly says to commit. Push only when it explicitly says to push. A command to commit is not a command to push.
 - A command covers only the work it names, at the time it is given. It does not carry over to later work: ask again next time.
 - If the user says to wait, stop, or not commit or push, stop before the next git step, even in the middle of a commit or push sequence.
 
-## Checks before ending a task and before every commit
+## Checks for Flutter code changes
 
-Never end a task, and never commit, until every check below passes. If one fails, fix it and run all of them again.
+Run these checks only when the work changes Flutter code, and run only the ones that change needs (the user's rule, 2026-12-13). Never run them for a task that doesn't touch Flutter code.
 
-Checks 1–3 run together with `bash .github/scripts/flutter-checks.sh`, the same script CI runs.
+**Flutter code** is: `lib/`, `test/`, `integration_test/`, `pubspec.yaml` and `pubspec.lock`, `analysis_options.yaml`, assets and translations, and the platform folders `android/`, `ios/` and `web/`. The Flutter checks script and workflow (`.github/scripts/flutter-checks.sh`, `.github/workflows/flutter-ci.yml`) count too, since a change to them must be shown to work.
 
-1. `dart format --set-exit-if-changed .`: the code is formatted.
-2. `flutter analyze --fatal-infos --fatal-warnings`: no errors, warnings or infos.
-3. `flutter test`: every test passes.
-4. `flutter run` on a device or emulator: the app starts, the changed screens and flows work as intended, and the run log shows no exceptions, overflow errors or failed assertions.
+**Not Flutter code**: documentation and rule files (`*.md`, `.ai/`, `CLAUDE.md`), `.gitignore`, `.gitattributes`, `.claude/`, and the conventions CI (`check-conventions.sh`, `conventions.yml`). For these, run none of the Flutter checks. Verify the change in the way that fits it instead, e.g. run `check-conventions.sh` after editing it.
 
-Report the result of each check. If a check couldn't run, say which one and why. Never present unverified work as done, and never commit it.
+The checks, and when each one is needed:
+
+1. `dart format --set-exit-if-changed .`: the code is formatted. Needed when a Dart file changed.
+2. `flutter analyze --fatal-infos --fatal-warnings`: no errors, warnings or infos. Needed whenever Flutter code changed.
+3. Tests: run only the tests the change needs.
+   - By default, run the test files that cover the changed code, e.g. `flutter test test/features/auth/` for a change in `lib/features/auth/`, plus any test that was added or changed.
+   - Run the full suite (`flutter test`) only when the change can reach many features: shared code (`lib/app/`, `lib/core/`, `lib/shared/`, `lib/main.dart`), dependencies, `analysis_options.yaml`, or the Flutter checks script or workflow.
+4. `flutter run` on a device or emulator: the app starts, the changed screens and flows work as intended, and the run log shows no exceptions, overflow errors or failed assertions. Needed only when the change alters what the app shows or does at runtime: screens, widgets, flows, startup, assets, platform configuration or a runtime dependency. Not needed for test-only or analysis-only changes.
+
+`bash .github/scripts/flutter-checks.sh` runs checks 1–3 with the full suite, as CI does. Use it when the full suite is needed.
+
+Never end a task, and never commit, until every needed check passes. If one fails, fix it and run the needed checks again.
+
+Report the result of each check that ran. Say which checks were not needed and why (e.g. "no Flutter code changed"). If a needed check couldn't run, say which one and why. Never present unverified work as done, and never commit it.
 
 ## What goes into a commit
 
 - When a dependency changes, commit `pubspec.yaml` and `pubspec.lock` together in one `build(deps)` commit. This is an app, so `pubspec.lock` is always committed.
 - Never commit build output or local tool state: `build/`, `.dart_tool/`, `.flutter-plugins-dependencies`, IDE folders. `.gitignore` already covers these; don't force-add them.
+- Never commit the local planning files `PLAN.md`, `TODO.md` and `PROGRESS.md`. They are gitignored; never force-add them or remove them from `.gitignore`.
 - Never commit signing or secret files: `android/key.properties`, keystores (`*.jks`, `*.keystore`), iOS certificates and provisioning profiles, `.env` files, API keys. Warn the user if one is staged.
 - Generated code (`*.g.dart`, `*.freezed.dart`): follow the project's choice once one is made, and keep it consistent.
 
@@ -89,6 +100,9 @@ Applies to every pull request (the user's rule, 2026-12-13).
 - Don't keep the title GitHub fills in from the branch name (e.g. `Chore/ai rules and ci`): replace it with a title in this format.
 - Mark breaking changes with `!`, as in commits. Keep it concise, preferably under 72 characters.
 - CI enforces this on every pull request (see *Rules and CI stay connected*). A pull request whose title fails it is not ready to merge.
+- A title that breaks these rules must never stay on a pull request (the user's rule, 2026-12-13). Two safeguards:
+  - **CI renames it.** When a pull request is opened, edited, reopened or updated with a title that breaks these rules, the *PR title* job renames it, then checks the new title. The new title is the only commit's subject when the pull request has one commit, otherwise one made from the branch name: `chore/ignore-planning-files` becomes `chore: ignore planning files` (`feature/` → `feat`, `hotfix/` → `fix`, other branch types keep their word, an issue number is dropped). The job still fails when it can't rename: a fork without write access, or a branch name that doesn't start with a known type.
+  - **Links open with the title filled in.** When giving the user a link to open a pull request, never give the `pull/new/<branch>` link that `git push` prints, since GitHub fills in the branch name as the title. Give the compare link with the title set, after checking the title with `check-conventions.sh title`: `https://github.com/<owner>/<repo>/compare/main...<branch>?quick_pull=1&title=<url-encoded title>`.
 
 ## Rules and CI stay connected
 
@@ -96,14 +110,15 @@ The CI enforces this file, and runs the same scripts used locally, so a mistake 
 
 | Rule in this file | Script | CI workflow |
 |---|---|---|
-| *Checks before ending a task and before every commit*, checks 1–3 | `.github/scripts/flutter-checks.sh` | `flutter-ci.yml` (job *Format, analyze and test*) |
+| *Checks for Flutter code changes*, checks 1–3 | `.github/scripts/flutter-checks.sh` | `flutter-ci.yml` (job *Format, analyze and test*) |
 | *Commit messages follow Conventional Commits* and *Every commit has a detailed body* | `.github/scripts/check-conventions.sh commits <base> <head>` | `conventions.yml` (job *Commit messages*) |
-| *Pull request titles* | `.github/scripts/check-conventions.sh title "<title>"` | `conventions.yml` (job *PR title*) |
+| *Pull request titles* | `.github/scripts/check-conventions.sh title "<title>"`, and `suggest-title <branch> [<base> <head>]` to rename a broken title | `conventions.yml` (job *PR title*: renames a broken title, then checks it) |
 
 - Run the scripts locally before CI would:
-  - `bash .github/scripts/flutter-checks.sh` before every commit (with check 4 by hand);
+  - the checks a Flutter code change needs, before committing it (see *Checks for Flutter code changes*); `bash .github/scripts/flutter-checks.sh` when the full suite is needed;
   - `bash .github/scripts/check-conventions.sh commits origin/main HEAD` before every push;
   - `bash .github/scripts/check-conventions.sh title "<title>"` before creating or renaming a pull request.
+- `flutter-ci.yml` runs only on pushes and pull requests that touch Flutter code, through its `paths` list. Keep that list the same as the *Flutter code* list in *Checks for Flutter code changes*.
 - `check-conventions.sh` reads the allowed commit types from the *Types* list in this file. Keep that list in its current form (`` - `type`: description ``), one type per line, and the types change in CI at the same time.
 - When a rule that CI enforces changes, update its script or workflow in the same branch, and the other way round. Never let the rules and CI disagree.
 - Never weaken, skip or bypass a CI check to make it pass. Fix the commit, the title or the code instead.
@@ -112,7 +127,7 @@ The CI enforces this file, and runs the same scripts used locally, so a mistake 
 
 Applies to every branch, push and pull request.
 
-- Name branches `<type>/<short-description>`, or `<type>/<issue-number>-<short-description>` when the work tracks a GitHub issue: lowercase, words separated by hyphens, concise and specific (`feature/42-athlete-profile`), no spaces, vague names or unnecessary dates.
+- Name branches `<type>/<short-description>`, or `<type>/<issue-number>-<short-description>` when the work tracks a GitHub issue: lowercase, words separated by hyphens, concise and specific (`feature/42-athlete-profile`), no spaces, vague names or unnecessary dates. CI makes a pull request title from the branch name when one is needed (see *Pull request titles*), so keep the type and description accurate.
 - Types: `feature/`, `fix/`, `hotfix/` (urgent production fixes), `refactor/`, `docs/`, `test/`, `chore/` (maintenance, dependencies, tooling), `style/`, `perf/`. `main` is stable, production-ready code; `develop` exists only if the project uses that workflow. Branch and commit prefixes differ: branch `feature/athlete-profile`, commit `feat(profile): add athlete profile screen`.
 - **Never commit to or push to `main`** (the user's rule, 2026-12-13). Every push goes to a sub-branch off `main`, and work reaches `main` only through a pull request. This holds even for small changes.
 - **Multiple commits, each easy to identify:** split the work on the branch into several commits, one per distinct piece of work (rules, CI, a feature, a fix, dependency updates…), each with its own Conventional Commit message. Never squash unrelated work into one commit.

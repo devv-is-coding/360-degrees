@@ -1,6 +1,7 @@
 # Enforces the pull request title and commit message rules in .ai/rules/github.md.
 # Both jobs run .github/scripts/check-conventions.sh, the same script used locally,
 # which reads the allowed commit types from the rules file itself.
+# The PR title job first renames a pull request whose title breaks the rules.
 
 name: Conventions
 
@@ -20,13 +21,52 @@ jobs:
     name: PR title
     runs-on: ubuntu-latest
     timeout-minutes: 3
+    # Write access only here, to rename a pull request whose title breaks the rules.
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Check PR title
+      # A title that breaks the rules (e.g. the one GitHub fills in from the branch name,
+      # "Chore/ignore planning files") is replaced with one made by
+      # check-conventions.sh suggest-title. A rename with the workflow token starts no new run,
+      # so the next step checks the new title in this same run.
+      - name: Fix PR title
+        id: title
         env:
           # Passed through env, never inlined into the script, so a title can't run as shell code.
           TITLE: ${{ github.event.pull_request.title }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title=$TITLE
+          if ! bash .github/scripts/check-conventions.sh title "$title" > /dev/null; then
+            if new=$(bash .github/scripts/check-conventions.sh suggest-title "$BRANCH" "$BASE_SHA" "$HEAD_SHA"); then
+              if gh api --method PATCH "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" -f title="$new" > /dev/null; then
+                echo "::notice::Renamed the PR title to '$new' (.ai/rules/github.md, Pull request titles)."
+                title=$new
+              else
+                echo "::warning::Couldn't rename the PR (no write access, e.g. from a fork). Rename it to: $new"
+              fi
+            else
+              echo "::warning::Couldn't make a valid title from the branch name '$BRANCH'. Rename the PR by hand."
+            fi
+          fi
+          {
+            echo 'title<<__PR_TITLE_EOF__'
+            printf '%s\n' "$title"
+            echo '__PR_TITLE_EOF__'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Check PR title
+        env:
+          TITLE: ${{ steps.title.outputs.title }}
         run: bash .github/scripts/check-conventions.sh title "$TITLE"
 
   commit-messages:
