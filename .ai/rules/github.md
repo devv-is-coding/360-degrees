@@ -65,12 +65,13 @@ Applies to every commit and every push (the user's rule, 2026-12-13).
 
 Run these checks only when the work changes Flutter code, and run only the ones that change needs (the user's rule, 2026-12-13). Never run them for a task that doesn't touch Flutter code.
 
-**Flutter code** is: `lib/`, `test/`, `integration_test/`, `pubspec.yaml` and `pubspec.lock`, `analysis_options.yaml`, assets and translations, and the platform folders `android/`, `ios/` and `web/`. The Flutter checks script and workflow (`.github/scripts/flutter-checks.sh`, `.github/workflows/flutter-ci.yml`) count too, since a change to them must be shown to work.
+**Flutter code** is: `lib/`, `test/`, `integration_test/`, `pubspec.yaml` and `pubspec.lock`, `analysis_options.yaml`, `build.yaml` (code generation settings), assets and translations, and the platform folders `android/`, `ios/` and `web/`. The Flutter checks script and workflow (`.github/scripts/flutter-checks.sh`, `.github/workflows/flutter-ci.yml`) count too, since a change to them must be shown to work.
 
 **Not Flutter code**: documentation and rule files (`*.md`, `.ai/`, `CLAUDE.md`), `.gitignore`, `.gitattributes`, `.claude/`, and the conventions CI (`check-conventions.sh`, `conventions.yml`). For these, run none of the Flutter checks. Verify the change in the way that fits it instead, e.g. run `check-conventions.sh` after editing it.
 
 The checks, and when each one is needed:
 
+0. Generated code is current: `dart run build_runner build --delete-conflicting-outputs` changes no `*.g.dart` or `*.freezed.dart` file. Needed when a file with generated parts, a generator package or its settings changed. `flutter-checks.sh` checks it by regenerating and comparing.
 1. `dart format --set-exit-if-changed .`: the code is formatted. Needed when a Dart file changed.
 2. `flutter analyze --fatal-infos --fatal-warnings`: no errors, warnings or infos. Needed whenever Flutter code changed.
 3. Tests: run only the tests the change needs.
@@ -78,7 +79,7 @@ The checks, and when each one is needed:
    - Run the full suite (`flutter test`) only when the change can reach many features: shared code (`lib/app/`, `lib/core/`, `lib/shared/`, `lib/main.dart`), dependencies, `analysis_options.yaml`, or the Flutter checks script or workflow.
 4. `flutter run` on a device or emulator: the app starts, the changed screens and flows work as intended, and the run log shows no exceptions, overflow errors or failed assertions. Needed only when the change alters what the app shows or does at runtime: screens, widgets, flows, startup, assets, platform configuration or a runtime dependency. Not needed for test-only or analysis-only changes.
 
-`bash .github/scripts/flutter-checks.sh` runs checks 1–3 with the full suite, as CI does. Use it when the full suite is needed.
+`bash .github/scripts/flutter-checks.sh` runs checks 0–3 with the full suite, as CI does. Use it when the full suite is needed.
 
 Never end a task, and never commit, until every needed check passes. If one fails, fix it and run the needed checks again.
 
@@ -90,7 +91,7 @@ Report the result of each check that ran. Say which checks were not needed and w
 - Never commit build output or local tool state: `build/`, `.dart_tool/`, `.flutter-plugins-dependencies`, IDE folders. `.gitignore` already covers these; don't force-add them.
 - Never commit the local planning files `PLAN.md`, `TODO.md` and `PROGRESS.md`. They are gitignored; never force-add them or remove them from `.gitignore`.
 - Never commit signing or secret files: `android/key.properties`, keystores (`*.jks`, `*.keystore`), iOS certificates and provisioning profiles, `.env` files, API keys. Warn the user if one is staged.
-- Generated code (`*.g.dart`, `*.freezed.dart`): follow the project's choice once one is made, and keep it consistent.
+- Generated code (`*.g.dart`, `*.freezed.dart`) is committed (`docs/adr/0001-riverpod-dio-freezed-committed-codegen.md`). Regenerate it with `dart run build_runner build --delete-conflicting-outputs` and commit it in the same commit as the source it comes from. It must match `build_runner`'s output exactly: never edit it by hand. CI checks this (check 0 in *Checks for Flutter code changes*).
 
 ## Pull request titles
 
@@ -110,7 +111,7 @@ The CI enforces this file, and runs the same scripts used locally, so a mistake 
 
 | Rule in this file | Script | CI workflow |
 |---|---|---|
-| *Checks for Flutter code changes*, checks 1–3 | `.github/scripts/flutter-checks.sh` | `flutter-ci.yml` (job *Format, analyze and test*) |
+| *Checks for Flutter code changes*, checks 0–3 | `.github/scripts/flutter-checks.sh` | `flutter-ci.yml` (job *Format, analyze and test*) |
 | *Commit messages follow Conventional Commits* and *Every commit has a detailed body* | `.github/scripts/check-conventions.sh commits <base> <head>` | `conventions.yml` (job *Commit messages*) |
 | *Pull request titles* | `.github/scripts/check-conventions.sh title "<title>"`, and `suggest-title <branch> [<base> <head>]` to rename a broken title | `conventions.yml` (job *PR title*: renames a broken title, then checks it) |
 
@@ -147,3 +148,13 @@ Applies to every branch, push and pull request.
   - bring its *Last updated* line up to date;
   - bring its *At a glance* row up to date: branch, number of commits, pushed, pull request or not yet.
 - Never stage or commit `PROGRESS.md`, and never remove it from `.gitignore`.
+
+## TODO.md and PLAN.md
+
+`PLAN.md` (the plan) and `TODO.md` (the list of open work, built from the plan) at the project root are local files. They are gitignored, so they are never committed (the user's rule, 2026-12-13).
+- **Both hold open work only.** When a task or item is done, remove it from both files at once. Never leave it ticked (`- [x]`) or keep a "done" section.
+- When the last task of a phase or the last item under a heading is done, remove that phase or heading too.
+- `PLAN.md` keeps what still guides open work: its goal, the decisions table, the constraints, the review focus and the remaining tasks. Remove anything that only described finished work.
+- Nothing is lost by removing items: `PROGRESS.md` records the work, commit by commit, when it is pushed, and the code, tests, glossary and ADRs hold what was built.
+- Add new open work as it comes up, to `PLAN.md` under the phase it belongs to and as an item in `TODO.md`.
+- Never stage or commit either file, and never remove them from `.gitignore`.

@@ -1,4 +1,4 @@
-package com.example.dgte_degrees
+package world.devvtravels.dumaguete
 
 import io.flutter.embedding.android.FlutterActivity
 

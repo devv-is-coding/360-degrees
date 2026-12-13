@@ -1,0 +1,24 @@
+# Weekly dependency update pull requests (free on GitHub).
+# Commit messages and PR titles follow .ai/rules/github.md, so the Conventions checks pass:
+# "build(deps): bump <package> from x to y" for Dart packages (dev ones too, as the rules ask:
+# one build(deps) commit with pubspec.yaml and pubspec.lock), "ci: bump <action> from x to y"
+# for GitHub Actions. Each update still needs review and the Flutter checks before merging.
+
+version: 2
+updates:
+  - package-ecosystem: pub
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: build(deps)
+      prefix-development: build(deps)
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: ci

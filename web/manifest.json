@@ -1,11 +1,11 @@
 {
-    "name": "dgte_degrees",
-    "short_name": "dgte_degrees",
+    "name": "360 Degrees Travel & Tours",
+    "short_name": "360 Degrees",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Book tours, hotel stays and visa services with 360 Degrees Travel & Tours in Dumaguete.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
