@@ -231,12 +231,12 @@ flutter build apk --dart-define=API_URL=https://api.example.com
 | `flutter install` | Install application |
 | `flutter attach -d <device-id>` | Attach to device |
 
-Android ADB commands (this app's id is `com.example.dgte_degrees` until it is changed):
+Android ADB commands (this app's id is `world.devvtravels.dumaguete`):
 
 ```
 adb devices
 adb install build/app/outputs/flutter-apk/app-release.apk
-adb uninstall com.example.dgte_degrees
+adb uninstall world.devvtravels.dumaguete
 adb logcat
 adb shell
 adb reboot
