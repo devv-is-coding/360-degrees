@@ -23,6 +23,36 @@ Applies to every commit, branch, push and pull request in this Flutter project, 
 - More examples: `perf(feed): build list items lazily`, `build(deps): upgrade go_router to 14.x`, `build(android): raise minsdk to 23`, `test(auth): add login form widget tests`.
 - Follow the branch rules below when committing.
 
+### Every commit has a detailed body
+
+Applies to every commit (the user's rule, 2026-12-13). The subject line above is the summary. The body, after one blank line, gives the details.
+- Write the body from the actual staged changes: read `git diff --staged` first, and describe only what that commit contains.
+- Say **what** changed, file by file or area by area, as a short bullet list: the files, screens, widgets, classes, packages or settings added, changed or removed.
+- Say **why**, when the reason isn't obvious from the change: the bug it fixes, the requirement it meets, the decision behind it.
+- Mention anything a reviewer must know: breaking changes (also as a `BREAKING CHANGE: <what breaks>` line), new dependencies and their versions, migrations or manual steps, and what was tested (the checks run, the device used).
+- Wrap body lines at about 72 characters. Lowercase is not required in the body, and plain sentences are fine.
+- Never leave the body empty, and never pad it with generic text ("various changes", "updated files"). A short commit still gets at least one specific line.
+- Keep the trailer lines (such as `Co-Authored-By`) last, after the body.
+- CI enforces the subject format and a non-empty body on every commit in a pull request (see *Rules and CI stay connected*).
+
+Example:
+
+```
+feat(auth): add google sign-in
+
+- add google_sign_in 6.2.1 with `flutter pub add google_sign_in`
+- add GoogleAuthRepository in lib/features/auth/data/ to wrap the
+  sign-in flow and map errors to AuthFailure
+- add a "continue with google" button to LoginScreen, with loading
+  and error states
+- add unit tests for GoogleAuthRepository and widget tests for the
+  new button states
+
+Needed so users can sign in without creating a password.
+Tested: dart format, flutter analyze, flutter test, flutter run on
+Chrome.
+```
+
 ## Never commit or push without the user's command
 
 Applies to every commit and every push (the user's rule, 2026-12-13).
@@ -35,8 +65,10 @@ Applies to every commit and every push (the user's rule, 2026-12-13).
 
 Never end a task, and never commit, until every check below passes. If one fails, fix it and run all of them again.
 
+Checks 1–3 run together with `bash .github/scripts/flutter-checks.sh`, the same script CI runs.
+
 1. `dart format --set-exit-if-changed .`: the code is formatted.
-2. `flutter analyze`: no errors, warnings or infos.
+2. `flutter analyze --fatal-infos --fatal-warnings`: no errors, warnings or infos.
 3. `flutter test`: every test passes.
 4. `flutter run` on a device or emulator: the app starts, the changed screens and flows work as intended, and the run log shows no exceptions, overflow errors or failed assertions.
 
@@ -48,6 +80,33 @@ Report the result of each check. If a check couldn't run, say which one and why.
 - Never commit build output or local tool state: `build/`, `.dart_tool/`, `.flutter-plugins-dependencies`, IDE folders. `.gitignore` already covers these; don't force-add them.
 - Never commit signing or secret files: `android/key.properties`, keystores (`*.jks`, `*.keystore`), iOS certificates and provisioning profiles, `.env` files, API keys. Warn the user if one is staged.
 - Generated code (`*.g.dart`, `*.freezed.dart`): follow the project's choice once one is made, and keep it consistent.
+
+## Pull request titles
+
+Applies to every pull request (the user's rule, 2026-12-13).
+- Same format as a commit message: `<type>(<scope>): <short description>`, with the same types and scopes, e.g. `chore: add ai rules and ci`, `feat(auth): add google sign-in`.
+- **No capital letters anywhere in the title**, not in the type, scope or description, and not at the start.
+- Don't keep the title GitHub fills in from the branch name (e.g. `Chore/ai rules and ci`): replace it with a title in this format.
+- Mark breaking changes with `!`, as in commits. Keep it concise, preferably under 72 characters.
+- CI enforces this on every pull request (see *Rules and CI stay connected*). A pull request whose title fails it is not ready to merge.
+
+## Rules and CI stay connected
+
+The CI enforces this file, and runs the same scripts used locally, so a mistake is caught before the push instead of in CI (the user's rule, 2026-12-13).
+
+| Rule in this file | Script | CI workflow |
+|---|---|---|
+| *Checks before ending a task and before every commit*, checks 1–3 | `.github/scripts/flutter-checks.sh` | `flutter-ci.yml` (job *Format, analyze and test*) |
+| *Commit messages follow Conventional Commits* and *Every commit has a detailed body* | `.github/scripts/check-conventions.sh commits <base> <head>` | `conventions.yml` (job *Commit messages*) |
+| *Pull request titles* | `.github/scripts/check-conventions.sh title "<title>"` | `conventions.yml` (job *PR title*) |
+
+- Run the scripts locally before CI would:
+  - `bash .github/scripts/flutter-checks.sh` before every commit (with check 4 by hand);
+  - `bash .github/scripts/check-conventions.sh commits origin/main HEAD` before every push;
+  - `bash .github/scripts/check-conventions.sh title "<title>"` before creating or renaming a pull request.
+- `check-conventions.sh` reads the allowed commit types from the *Types* list in this file. Keep that list in its current form (`` - `type`: description ``), one type per line, and the types change in CI at the same time.
+- When a rule that CI enforces changes, update its script or workflow in the same branch, and the other way round. Never let the rules and CI disagree.
+- Never weaken, skip or bypass a CI check to make it pass. Fix the commit, the title or the code instead.
 
 ## Branch names and branch workflow
 
