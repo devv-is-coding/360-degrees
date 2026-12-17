@@ -1,0 +1,14 @@
+{
+  "data": {
+    "agency": { "name": "Dumaguete Branch", "status": "active", "read_only": false, "notice": null },
+    "branding": {
+      "display_name": "Dumaguete Tours",
+      "logo_url": "https://dumaguete.example/tenancy/assets/branding/3fJ8kQ.png",
+      "primary_color": "#0E7490",
+      "accent_color": "#F59E0B"
+    },
+    "contacts": { "email": "hello@example.com", "phone": "+63 35 123 4567" },
+    "currency": "PHP",
+    "features": ["catalog", "inventory", "bookings", "branded_app", "notifications", "team", "audit_log", "qr_check_in"]
+  }
+}
