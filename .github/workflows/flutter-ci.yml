@@ -53,7 +53,7 @@ permissions:
 
 env:
   # Keep in step with the Flutter version used locally (flutter --version).
-  FLUTTER_VERSION: '3.44.5'
+  FLUTTER_VERSION: '3.50.3'
   FLUTTER_CHANNEL: stable
 
 jobs:

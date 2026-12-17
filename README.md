@@ -19,15 +19,46 @@ It talks only to the agency's own REST API, on the travel-agency platform (the `
 
 ## Getting started
 
-Requirements: Flutter 3.44.5 (stable, Dart 3.12.2), the Android SDK, and an emulator or Android phone. iOS builds need a Mac: here they run in CI only.
+Requirements: Flutter 3.50.3 (stable, Dart 3.14.3), the Android SDK, and an emulator or Android phone. iOS builds need a Mac: here they run in CI only.
 
 ```sh
 flutter pub get
 flutter devices
-flutter run -d <device-id>
 ```
 
 Development uses the backend's local Docker stack (the `tenant-platform` repository) first, and the live API later: see [ADR 0003](docs/adr/0003-local-docker-backend-first.md).
+
+The app is told which agency to talk to with `--dart-define`s; it refuses to start without `AGENCY_DOMAIN`.
+
+| Define | Value |
+|---|---|
+| `AGENCY_DOMAIN` | Required. The agency's host, with its port if any, no scheme or path |
+| `API_SCHEME` | `https` (default), or `http` for the local Docker stack |
+| `DEV_CONNECT_HOST` | Debug and profile builds only. The host the connection is opened to, while requests keep the agency domain |
+
+A release build refuses `API_SCHEME=http` and `DEV_CONNECT_HOST`.
+
+Against the local Docker stack, on an Android emulator or phone (`adb reverse` makes the computer's port 8000 the device's `127.0.0.1:8000`):
+
+```sh
+adb reverse tcp:8000 tcp:8000
+flutter run -d <device-id> --dart-define=AGENCY_DOMAIN=dumaguete.localhost:8000 --dart-define=API_SCHEME=http --dart-define=DEV_CONNECT_HOST=127.0.0.1
+```
+
+Against the live API:
+
+```sh
+flutter run -d <device-id> --dart-define=AGENCY_DOMAIN=dumaguete.devv-travels.world
+```
+
+`flutter clean` also deletes the generated localizations in `lib/l10n/`: run `flutter gen-l10n` after it.
+
+### Firebase
+
+The app uses the platform's Firebase project, `devv-travels`. Its config files (`lib/firebase_options.dart`, `android/app/google-services.json`, `firebase.json`) were written by `flutterfire configure` and hold only public identifiers, so they are committed. Rerun `flutterfire configure` after adding a platform or a Firebase package that needs a Gradle plugin.
+
+- Crashlytics reports crashes from profile and release builds only; debug builds send nothing.
+- App Check uses Play Integrity and App Attest in release builds. Debug builds use the debug provider, which prints a debug token to the device log (`DebugAppCheckProvider`); register it in the Firebase console (App Check, *Manage debug tokens*) once App Check is enforced.
 
 ### The API contract
 

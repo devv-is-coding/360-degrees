@@ -1,0 +1,59 @@
+{
+  "@@locale": "en",
+  "appTitle": "360 Degrees",
+  "@appTitle": {
+    "description": "The app's short name, shown in the task switcher until the agency's own display name is loaded."
+  },
+  "tabExplore": "Explore",
+  "@tabExplore": {
+    "description": "Bottom navigation tab: browse tours, hotel stays and visa services."
+  },
+  "tabBookings": "Bookings",
+  "@tabBookings": {
+    "description": "Bottom navigation tab: the customer's bookings."
+  },
+  "tabNotifications": "Notifications",
+  "@tabNotifications": {
+    "description": "Bottom navigation tab: news from the agency."
+  },
+  "tabAccount": "Account",
+  "@tabAccount": {
+    "description": "Bottom navigation tab: the customer's account and settings."
+  },
+  "signInTitle": "Sign in",
+  "@signInTitle": {
+    "description": "Title of the sign-in screen."
+  },
+  "comingSoon": "Coming soon",
+  "@comingSoon": {
+    "description": "Shown on a screen that is not built yet."
+  },
+  "loading": "Loading",
+  "@loading": {
+    "description": "Screen reader label of the progress indicator while something loads."
+  },
+  "retry": "Try again",
+  "@retry": {
+    "description": "Button that repeats a request that failed."
+  },
+  "errorOffline": "You're offline. Check your connection and try again.",
+  "@errorOffline": {
+    "description": "Shown when the app cannot reach the agency at all."
+  },
+  "readOnlyFallback": "The agency is not taking changes right now. You can still look around.",
+  "@readOnlyFallback": {
+    "description": "Shown when the agency is read-only but sent no notice of its own."
+  },
+  "errorUnexpected": "Something went wrong. Please try again.",
+  "@errorUnexpected": {
+    "description": "Shown when the agency's answer could not be read."
+  },
+  "missingSettingsTitle": "This build is missing its settings",
+  "@missingSettingsTitle": {
+    "description": "Title shown when the app was built or started without the settings that say which agency to connect to (a developer mistake, not something customers see)."
+  },
+  "missingSettingsBody": "It doesn't know which agency to connect to. Start it with flutter run and the --dart-define values in README.md.",
+  "@missingSettingsBody": {
+    "description": "Explains the missing-settings screen to the developer and how to start the app properly. 'flutter run' and '--dart-define' are commands: do not translate them."
+  }
+}

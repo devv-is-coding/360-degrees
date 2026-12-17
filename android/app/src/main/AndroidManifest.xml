@@ -1,5 +1,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The app talks to the agency's API, so every build (release too) needs the network. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- No cloud backups. On Android 12+ this does not stop a device-to-device transfer, but the
+         session token is encrypted with a key that never leaves this device's Keystore, so a
+         copy cannot be read and the new phone starts signed out (secure_token_store.dart). -->
     <application
+        android:allowBackup="false"
+        android:fullBackupContent="false"
         android:label="360 Degrees"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
