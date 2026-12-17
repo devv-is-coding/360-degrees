@@ -8,10 +8,12 @@ set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
 
-# Every generated file in the project (outside .dart_tool and build).
+# Every generated file in the project (outside .dart_tool and build): build_runner output, and
+# the localizations flutter gen-l10n writes into lib/l10n (see l10n.yaml).
 generated_files() {
   find . \( -path ./.dart_tool -o -path ./build \) -prune -o \
-    \( -name '*.g.dart' -o -name '*.freezed.dart' \) -type f -print | LC_ALL=C sort
+    \( -name '*.g.dart' -o -name '*.freezed.dart' -o -path './lib/l10n/app_localizations*.dart' \) \
+    -type f -print | LC_ALL=C sort
 }
 
 # Every generated file with its hash, so a regeneration can be compared.
@@ -22,27 +24,35 @@ generated_hashes() {
   done
 }
 
+# Hash the generated files as they are on disk (as committed, in CI) before anything runs:
+# flutter pub get regenerates the localizations itself (generate: true in pubspec.yaml), which
+# would hide a hand-edited or stale localization file from check 0.
+generated_before=$(generated_hashes)
+
 echo "== dependencies: flutter pub get"
 flutter pub get
 
 # Generated code is committed (docs/adr/0001-riverpod-dio-freezed-committed-codegen.md), so it must
-# be exactly what build_runner makes from the current sources. Every generated file is deleted
-# first, then regenerated: an edited file changes, and a leftover file whose source is gone
-# (build_runner never deletes those) goes missing. Both fail. If the build itself fails, rerun
-# build_runner to bring the generated files back.
-if grep -Eq '^[[:space:]]+build_runner:' pubspec.yaml; then
-  echo "== check 0/3: generated code matches build_runner"
-  before=$(generated_hashes)
+# be exactly what flutter gen-l10n and build_runner make from the current sources. Every
+# generated file is deleted first, then regenerated: an edited file changes, and a leftover file
+# whose source is gone (build_runner never deletes those) goes missing. Both fail. If a
+# generator itself fails, rerun it to bring the generated files back.
+uses_build_runner=false
+grep -Eq '^[[:space:]]+build_runner:' pubspec.yaml && uses_build_runner=true
+if [ "$uses_build_runner" = true ] || [ -f l10n.yaml ]; then
+  echo "== check 0/3: generated code matches flutter gen-l10n and build_runner"
+  before=$generated_before
   generated_files | while IFS= read -r file; do rm -f -- "$file"; done
-  dart run build_runner build --delete-conflicting-outputs
+  if [ -f l10n.yaml ]; then flutter gen-l10n; fi
+  if [ "$uses_build_runner" = true ]; then dart run build_runner build --delete-conflicting-outputs; fi
   after=$(generated_hashes)
   if [ "$before" != "$after" ]; then
-    echo "::error::Generated code is out of date or was edited by hand. Run 'dart run build_runner build --delete-conflicting-outputs' and commit the result with its source. Changed files:"
+    echo "::error::Generated code is out of date or was edited by hand. Run 'flutter gen-l10n' and 'dart run build_runner build --delete-conflicting-outputs', then commit the result with its source. Changed files:"
     diff <(printf '%s\n' "$before") <(printf '%s\n' "$after") || true
     exit 1
   fi
 else
-  echo "== check 0/3: skipped, no build_runner in pubspec.yaml yet"
+  echo "== check 0/3: skipped, no build_runner or l10n.yaml yet"
 fi
 
 echo "== check 1/3: dart format --output=none --set-exit-if-changed ."
