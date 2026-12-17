@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "947417984316",
+    "project_id": "devv-travels",
+    "storage_bucket": "devv-travels.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:947417984316:android:f9c6dd290b8ee3dd0b4239",
+        "android_client_info": {
+          "package_name": "world.devvtravels.dumaguete"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "947417984316-gkojick9h3548v7akhn33vbks68t10c3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBtKW7P_xaDd1SK0nICgwu8Mr2wYTTVZt0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "947417984316-gkojick9h3548v7akhn33vbks68t10c3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
