@@ -5,12 +5,21 @@
 # The recommended lints for Flutter apps.
 include: package:flutter_lints/flutter.yaml
 
+# Riverpod's own lints (provider scope, provider parameters, notifier rules), run by the
+# analyzer as a plugin, so `flutter analyze` and the IDE both report them.
+plugins:
+  riverpod_lint: ^3.2.0
+
 analyzer:
   # Generated code (committed, see docs/adr/0001-riverpod-dio-freezed-committed-codegen.md)
   # is checked by matching build_runner's output, not by hand-written-code lints.
   exclude:
     - "**/*.g.dart"
     - "**/*.freezed.dart"
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
   language:
     # No implicit dynamic casts, no inference falling back to dynamic, no raw generic types.
     strict-casts: true
@@ -45,7 +54,6 @@ linter:
     directives_ordering: true
     prefer_single_quotes: true
     sort_child_properties_last: true
-    unnecessary_await_in_return: true
     unnecessary_lambdas: true
     use_named_constants: true
     use_super_parameters: true

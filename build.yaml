@@ -1,0 +1,11 @@
+# Code generation settings. Every API key is snake_case (docs/API.md), so models name their
+# fields in Dart style and json_serializable maps them; `checked` gives decode errors that
+# name the bad key.
+targets:
+  $default:
+    builders:
+      json_serializable:
+        options:
+          field_rename: snake
+          explicit_to_json: true
+          checked: true

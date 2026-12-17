@@ -1,0 +1,8 @@
+# Localization (flutter gen-l10n). English only for now; every user-facing string goes
+# through AppLocalizations, so adding a language later means adding an .arb file.
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+# AppLocalizations.of(context) never returns null.
+nullable-getter: false
