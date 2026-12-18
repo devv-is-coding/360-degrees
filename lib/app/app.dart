@@ -15,7 +15,7 @@ class App extends ConsumerWidget {
     final branding = ref.watch(
       appConfigProvider.select((c) => c.value?.branding),
     );
-    final theme = branding ?? platformBranding;
+    final theme = branding ?? builtInBranding;
     return MaterialApp.router(
       onGenerateTitle: (context) =>
           branding?.displayName ?? AppLocalizations.of(context).appTitle,

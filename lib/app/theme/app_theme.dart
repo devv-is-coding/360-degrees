@@ -31,11 +31,14 @@ Color _readableOn(Color background) {
   return withWhite >= withBlack ? _white : _black;
 }
 
-/// The platform's own branding (docs/API.md, *GET app-config*: maroon `#5B1626`, navy
-/// `#1D2B4F`), used only until the agency's config has loaded.
-const Branding platformBranding = Branding(
-  displayName: '360 Degrees',
+/// This build's own branding: 360 Degrees Travel & Tours, with its logo's plum magenta (the
+/// "360" and the wordmark) and indigo (the sky band). Used until the agency's config has
+/// loaded, and on the web landing page when it cannot load. Once loaded, the agency's
+/// branding from the console (`GET app-config`) wins, including the platform's maroon and
+/// navy when the agency sets no colours or its plan lacks the branded app.
+const Branding builtInBranding = Branding(
+  displayName: '360 Degrees Travel & Tours',
   logoUrl: null,
-  primaryColor: Color(0xFF5B1626),
-  accentColor: Color(0xFF1D2B4F),
+  primaryColor: Color(0xFFA43263),
+  accentColor: Color(0xFF453E68),
 );
