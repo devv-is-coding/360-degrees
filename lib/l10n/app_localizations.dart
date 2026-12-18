@@ -175,6 +175,120 @@ abstract class AppLocalizations {
   /// **'It doesn\'t know which agency to connect to. Start it with flutter run and the --dart-define values in README.md.'**
   String get missingSettingsBody;
 
+  /// Top bar button on the web landing page: scrolls to the section about installing the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the app'**
+  String get landingGetTheApp;
+
+  /// Small line above a store name on a store button, while the app is not in that store yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon on'**
+  String get landingStoreComingSoon;
+
+  /// The Android app store's name. Do not translate.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play'**
+  String get landingGooglePlay;
+
+  /// The iPhone app store's name, as it reads after 'Coming soon on'.
+  ///
+  /// In en, this message translates to:
+  /// **'App Store'**
+  String get landingAppStore;
+
+  /// Shown when a visitor taps a store button whose app is not out yet. {store} is Google Play or App Store.
+  ///
+  /// In en, this message translates to:
+  /// **'{store}: coming soon. The app isn\'t out yet.'**
+  String landingStoreNotOutYet(String store);
+
+  /// Screen reader label of a store button while the app is not in that store yet.
+  ///
+  /// In en, this message translates to:
+  /// **'{store}: coming soon'**
+  String landingStoreComingSoonLabel(String store);
+
+  /// Title of the app benefit: browsing the catalogue.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse every trip'**
+  String get landingBenefitBrowseTitle;
+
+  /// Body of the browsing benefit.
+  ///
+  /// In en, this message translates to:
+  /// **'Tours, hotel stays and visa services, with prices up front.'**
+  String get landingBenefitBrowseBody;
+
+  /// Title of the app benefit: booking.
+  ///
+  /// In en, this message translates to:
+  /// **'Book in minutes'**
+  String get landingBenefitBookTitle;
+
+  /// Body of the booking benefit.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your dates and guests, and book straight from the app.'**
+  String get landingBenefitBookBody;
+
+  /// Title of the app benefit: paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay your way'**
+  String get landingBenefitPayTitle;
+
+  /// Body of the paying benefit when the agency takes card payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay securely by card, or settle the balance at the agency.'**
+  String get landingBenefitPayCardBody;
+
+  /// Body of the paying benefit when the agency does not take card payments.
+  ///
+  /// In en, this message translates to:
+  /// **'See what you owe in the app and settle it at the agency.'**
+  String get landingBenefitPayAgencyBody;
+
+  /// Title of the app benefit: chatting with a travel agent.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk to the agency'**
+  String get landingBenefitChatTitle;
+
+  /// Body of the chat benefit.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with a travel agent about your plans, right in the app.'**
+  String get landingBenefitChatBody;
+
+  /// Title of the app benefit: QR check-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in with a QR code'**
+  String get landingBenefitCheckInTitle;
+
+  /// Body of the QR check-in benefit.
+  ///
+  /// In en, this message translates to:
+  /// **'Show your booking code at the hotel, or scan in at a tour stop.'**
+  String get landingBenefitCheckInBody;
+
+  /// Link that scrolls to the install section.
+  ///
+  /// In en, this message translates to:
+  /// **'See when it lands'**
+  String get landingListingsFooterLink;
+
+  /// Screen reader label of a listing's rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rated {average} out of 5 from {count, plural, =1{1 review} other{{count} reviews}}'**
+  String landingRatingLabel(String average, int count);
+
   /// A listing type.
   ///
   /// In en, this message translates to:
@@ -198,6 +312,294 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Listing'**
   String get listingTypeOther;
+
+  /// Header button that scrolls to the section with the agency's contacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Book with us'**
+  String get landingBookWithUs;
+
+  /// Title of the section with the agency's contacts, and links to it.
+  ///
+  /// In en, this message translates to:
+  /// **'Book with us now'**
+  String get landingBookTitle;
+
+  /// Button that opens the agency's Facebook Messenger chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Message us on Messenger'**
+  String get landingBookMessenger;
+
+  /// Label before the agency's office address.
+  ///
+  /// In en, this message translates to:
+  /// **'Office'**
+  String get landingBookAddressLabel;
+
+  /// Label before the agency's opening hours.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening hours'**
+  String get landingBookHoursLabel;
+
+  /// Body of the section with the agency's contacts.
+  ///
+  /// In en, this message translates to:
+  /// **'The app isn\'t out yet, but you can book any trip with {agencyName} today. Message us, call or visit the office.'**
+  String landingBookBody(String agencyName);
+
+  /// First line of the install heading, before landingInstallAccent.
+  ///
+  /// In en, this message translates to:
+  /// **'The world is'**
+  String get landingInstallTitle;
+
+  /// Paragraph of the install section.
+  ///
+  /// In en, this message translates to:
+  /// **'The {agencyName} app is coming soon to Android and iPhone. Turn your “one day” into a departure date.'**
+  String landingInstallBody(String agencyName);
+
+  /// Footer copyright line.
+  ///
+  /// In en, this message translates to:
+  /// **'© {year} {agencyName}'**
+  String landingCopyright(String year, String agencyName);
+
+  /// Screen reader label of the agency's email link.
+  ///
+  /// In en, this message translates to:
+  /// **'Email {email}'**
+  String landingEmailLabel(String email);
+
+  /// Screen reader label of the agency's phone link.
+  ///
+  /// In en, this message translates to:
+  /// **'Call {phone}'**
+  String landingPhoneLabel(String phone);
+
+  /// Screen reader label of the agency's logo.
+  ///
+  /// In en, this message translates to:
+  /// **'{agencyName} logo'**
+  String landingLogoLabel(String agencyName);
+
+  /// Small line above a store name on a store button, once the app is in that store.
+  ///
+  /// In en, this message translates to:
+  /// **'Get it on'**
+  String get landingStoreGetItOn;
+
+  /// Small line above the landing page headline. {year} is the year the agency opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {year} · Made for the journey'**
+  String landingHeroEyebrow(String year);
+
+  /// First line of the landing page headline, before landingHeroAccent.
+  ///
+  /// In en, this message translates to:
+  /// **'See the world'**
+  String get landingHeroTitle;
+
+  /// Second line of the landing page headline, set in the accent typeface.
+  ///
+  /// In en, this message translates to:
+  /// **'your way.'**
+  String get landingHeroAccent;
+
+  /// Paragraph under the landing page headline. It advertises the mobile app.
+  ///
+  /// In en, this message translates to:
+  /// **'Beautiful places, brilliant people, and one easy way to book them. {agencyName}, your travel agency in Dumaguete City, is bringing its tours, hotel stays and visa services to an app.'**
+  String landingHeroBody(String agencyName);
+
+  /// Hero button that scrolls to the newest trips.
+  ///
+  /// In en, this message translates to:
+  /// **'See the trips'**
+  String get landingSeeTheTrips;
+
+  /// Hero button that scrolls to the section about the agency, when there are no trips to show.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet the agency'**
+  String get landingMeetUs;
+
+  /// After the average rating in the hero, e.g. "4.8 from 12 reviews". Real reviews only.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{from 1 review} other{from {count} reviews}}'**
+  String landingReviewsFrom(int count);
+
+  /// Label of the hero card naming the trip that leaves soonest.
+  ///
+  /// In en, this message translates to:
+  /// **'Next departure'**
+  String get landingNextDeparture;
+
+  /// Title of a small decorative card in the hero.
+  ///
+  /// In en, this message translates to:
+  /// **'Make more memories'**
+  String get landingMemoriesTitle;
+
+  /// Line under landingMemoriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One trip at a time'**
+  String get landingMemoriesBody;
+
+  /// Decorative words under "360°" in the hero.
+  ///
+  /// In en, this message translates to:
+  /// **'of wonder'**
+  String get landingWonder;
+
+  /// Small line above the trips heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Go where you feel most alive'**
+  String get landingTripsEyebrow;
+
+  /// First line of the trips heading, before landingTripsAccent.
+  ///
+  /// In en, this message translates to:
+  /// **'There\'s a whole'**
+  String get landingTripsTitle;
+
+  /// Second line of the trips heading, in the accent typeface.
+  ///
+  /// In en, this message translates to:
+  /// **'world out there.'**
+  String get landingTripsAccent;
+
+  /// Paragraph beside the trips heading, when real trips show.
+  ///
+  /// In en, this message translates to:
+  /// **'From your first flight to your fiftieth, we make it easier to find the places that stay with you.'**
+  String get landingTripsIntro;
+
+  /// Small line above the about heading.
+  ///
+  /// In en, this message translates to:
+  /// **'A better way to get away'**
+  String get landingAboutEyebrow;
+
+  /// First line of the about heading, before landingAboutAccent.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel more'**
+  String get landingAboutTitle;
+
+  /// Second line of the about heading, in the accent typeface.
+  ///
+  /// In en, this message translates to:
+  /// **'meaningfully.'**
+  String get landingAboutAccent;
+
+  /// Paragraph of the about section, before the list of what the app does.
+  ///
+  /// In en, this message translates to:
+  /// **'The best trips aren\'t just about where you go. They\'re about how you feel when you get there: looked after, inspired, and fully in the moment. Soon, all of it fits in your pocket.'**
+  String get landingAboutBody;
+
+  /// Under a customer review: the trip it is about.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewed {listing}'**
+  String landingQuoteReviewed(String listing);
+
+  /// Screen reader label of a review's stars.
+  ///
+  /// In en, this message translates to:
+  /// **'Rated {rating} out of 5'**
+  String landingQuoteStars(int rating);
+
+  /// Small line above the install heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next chapter starts here'**
+  String get landingInstallEyebrow;
+
+  /// Second line of the install heading, in the accent typeface.
+  ///
+  /// In en, this message translates to:
+  /// **'waiting.'**
+  String get landingInstallAccent;
+
+  /// Text on the drawing of the app on a phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Where will you go next?'**
+  String get landingPhoneScreenTitle;
+
+  /// Button text on the drawing of the app on a phone (not a real button).
+  ///
+  /// In en, this message translates to:
+  /// **'Start exploring'**
+  String get landingPhoneScreenButton;
+
+  /// Footer tagline. {year} is the year the agency opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Go further. Feel more. Since {year}.'**
+  String landingFooterTagline(String year);
+
+  /// Landing page trips card: the agency's tours
+  ///
+  /// In en, this message translates to:
+  /// **'Tours'**
+  String get landingServiceTours;
+
+  /// Landing page trips card: the line above Tours
+  ///
+  /// In en, this message translates to:
+  /// **'For the curious'**
+  String get landingServiceToursKicker;
+
+  /// Landing page trips card: what tours are
+  ///
+  /// In en, this message translates to:
+  /// **'Trips with set dates and prices up front, booked in the app.'**
+  String get landingServiceToursBody;
+
+  /// Landing page trips card: the agency's hotel stays
+  ///
+  /// In en, this message translates to:
+  /// **'Hotel stays'**
+  String get landingServiceHotels;
+
+  /// Landing page trips card: the line above Hotel stays
+  ///
+  /// In en, this message translates to:
+  /// **'For slow mornings'**
+  String get landingServiceHotelsKicker;
+
+  /// Landing page trips card: what hotel stays are
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms by the night, chosen by the agency, booked in the app.'**
+  String get landingServiceHotelsBody;
+
+  /// Landing page trips card: the agency's visa services
+  ///
+  /// In en, this message translates to:
+  /// **'Visa services'**
+  String get landingServiceVisas;
+
+  /// Landing page trips card: the line above Visa services
+  ///
+  /// In en, this message translates to:
+  /// **'For trips abroad'**
+  String get landingServiceVisasKicker;
+
+  /// Landing page trips card: what visa services are
+  ///
+  /// In en, this message translates to:
+  /// **'Help with your visa papers, from the agency that books your trip.'**
+  String get landingServiceVisasBody;
 
   /// Explore: the type chip that shows every type
   ///

@@ -56,6 +56,102 @@
   "@missingSettingsBody": {
     "description": "Explains the missing-settings screen to the developer and how to start the app properly. 'flutter run' and '--dart-define' are commands: do not translate them."
   },
+  "landingGetTheApp": "Get the app",
+  "@landingGetTheApp": {
+    "description": "Top bar button on the web landing page: scrolls to the section about installing the app."
+  },
+  "landingStoreComingSoon": "Coming soon on",
+  "@landingStoreComingSoon": {
+    "description": "Small line above a store name on a store button, while the app is not in that store yet."
+  },
+  "landingGooglePlay": "Google Play",
+  "@landingGooglePlay": {
+    "description": "The Android app store's name. Do not translate."
+  },
+  "landingAppStore": "App Store",
+  "@landingAppStore": {
+    "description": "The iPhone app store's name, as it reads after 'Coming soon on'."
+  },
+  "landingStoreNotOutYet": "{store}: coming soon. The app isn't out yet.",
+  "@landingStoreNotOutYet": {
+    "description": "Shown when a visitor taps a store button whose app is not out yet. {store} is Google Play or App Store.",
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "landingStoreComingSoonLabel": "{store}: coming soon",
+  "@landingStoreComingSoonLabel": {
+    "description": "Screen reader label of a store button while the app is not in that store yet.",
+    "placeholders": {
+      "store": {
+        "type": "String",
+        "example": "Google Play"
+      }
+    }
+  },
+  "landingBenefitBrowseTitle": "Browse every trip",
+  "@landingBenefitBrowseTitle": {
+    "description": "Title of the app benefit: browsing the catalogue."
+  },
+  "landingBenefitBrowseBody": "Tours, hotel stays and visa services, with prices up front.",
+  "@landingBenefitBrowseBody": {
+    "description": "Body of the browsing benefit."
+  },
+  "landingBenefitBookTitle": "Book in minutes",
+  "@landingBenefitBookTitle": {
+    "description": "Title of the app benefit: booking."
+  },
+  "landingBenefitBookBody": "Pick your dates and guests, and book straight from the app.",
+  "@landingBenefitBookBody": {
+    "description": "Body of the booking benefit."
+  },
+  "landingBenefitPayTitle": "Pay your way",
+  "@landingBenefitPayTitle": {
+    "description": "Title of the app benefit: paying."
+  },
+  "landingBenefitPayCardBody": "Pay securely by card, or settle the balance at the agency.",
+  "@landingBenefitPayCardBody": {
+    "description": "Body of the paying benefit when the agency takes card payments."
+  },
+  "landingBenefitPayAgencyBody": "See what you owe in the app and settle it at the agency.",
+  "@landingBenefitPayAgencyBody": {
+    "description": "Body of the paying benefit when the agency does not take card payments."
+  },
+  "landingBenefitChatTitle": "Talk to the agency",
+  "@landingBenefitChatTitle": {
+    "description": "Title of the app benefit: chatting with a travel agent."
+  },
+  "landingBenefitChatBody": "Chat with a travel agent about your plans, right in the app.",
+  "@landingBenefitChatBody": {
+    "description": "Body of the chat benefit."
+  },
+  "landingBenefitCheckInTitle": "Check in with a QR code",
+  "@landingBenefitCheckInTitle": {
+    "description": "Title of the app benefit: QR check-in."
+  },
+  "landingBenefitCheckInBody": "Show your booking code at the hotel, or scan in at a tour stop.",
+  "@landingBenefitCheckInBody": {
+    "description": "Body of the QR check-in benefit."
+  },
+  "landingListingsFooterLink": "See when it lands",
+  "@landingListingsFooterLink": {
+    "description": "Link that scrolls to the install section."
+  },
+  "landingRatingLabel": "Rated {average} out of 5 from {count, plural, =1{1 review} other{{count} reviews}}",
+  "@landingRatingLabel": {
+    "description": "Screen reader label of a listing's rating.",
+    "placeholders": {
+      "average": {
+        "type": "String",
+        "example": "4.5"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "listingTypeTour": "Tour",
   "@listingTypeTour": {
     "description": "A listing type."
@@ -71,6 +167,272 @@
   "listingTypeOther": "Listing",
   "@listingTypeOther": {
     "description": "A listing whose type the app does not know."
+  },
+  "landingBookWithUs": "Book with us",
+  "@landingBookWithUs": {
+    "description": "Header button that scrolls to the section with the agency's contacts."
+  },
+  "landingBookTitle": "Book with us now",
+  "@landingBookTitle": {
+    "description": "Title of the section with the agency's contacts, and links to it."
+  },
+  "landingBookMessenger": "Message us on Messenger",
+  "@landingBookMessenger": {
+    "description": "Button that opens the agency's Facebook Messenger chat."
+  },
+  "landingBookAddressLabel": "Office",
+  "@landingBookAddressLabel": {
+    "description": "Label before the agency's office address."
+  },
+  "landingBookHoursLabel": "Opening hours",
+  "@landingBookHoursLabel": {
+    "description": "Label before the agency's opening hours."
+  },
+  "landingBookBody": "The app isn't out yet, but you can book any trip with {agencyName} today. Message us, call or visit the office.",
+  "@landingBookBody": {
+    "description": "Body of the section with the agency's contacts.",
+    "placeholders": {
+      "agencyName": {
+        "type": "String",
+        "example": "360 Degrees Travel & Tours"
+      }
+    }
+  },
+  "landingInstallTitle": "The world is",
+  "@landingInstallTitle": {
+    "description": "First line of the install heading, before landingInstallAccent."
+  },
+  "landingInstallBody": "The {agencyName} app is coming soon to Android and iPhone. Turn your “one day” into a departure date.",
+  "@landingInstallBody": {
+    "description": "Paragraph of the install section.",
+    "placeholders": {
+      "agencyName": {
+        "type": "String",
+        "example": "360 Degrees Travel & Tours"
+      }
+    }
+  },
+  "landingCopyright": "© {year} {agencyName}",
+  "@landingCopyright": {
+    "description": "Footer copyright line.",
+    "placeholders": {
+      "year": {
+        "type": "String",
+        "example": "2026"
+      },
+      "agencyName": {
+        "type": "String",
+        "example": "360 Degrees"
+      }
+    }
+  },
+  "landingEmailLabel": "Email {email}",
+  "@landingEmailLabel": {
+    "description": "Screen reader label of the agency's email link.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "hello@example.com"
+      }
+    }
+  },
+  "landingPhoneLabel": "Call {phone}",
+  "@landingPhoneLabel": {
+    "description": "Screen reader label of the agency's phone link.",
+    "placeholders": {
+      "phone": {
+        "type": "String",
+        "example": "+63 35 123 4567"
+      }
+    }
+  },
+  "landingLogoLabel": "{agencyName} logo",
+  "@landingLogoLabel": {
+    "description": "Screen reader label of the agency's logo.",
+    "placeholders": {
+      "agencyName": {
+        "type": "String",
+        "example": "360 Degrees"
+      }
+    }
+  },
+  "landingStoreGetItOn": "Get it on",
+  "@landingStoreGetItOn": {
+    "description": "Small line above a store name on a store button, once the app is in that store."
+  },
+  "landingHeroEyebrow": "Since {year} · Made for the journey",
+  "@landingHeroEyebrow": {
+    "description": "Small line above the landing page headline. {year} is the year the agency opened.",
+    "placeholders": {
+      "year": {
+        "type": "String",
+        "example": "2004"
+      }
+    }
+  },
+  "landingHeroTitle": "See the world",
+  "@landingHeroTitle": {
+    "description": "First line of the landing page headline, before landingHeroAccent."
+  },
+  "landingHeroAccent": "your way.",
+  "@landingHeroAccent": {
+    "description": "Second line of the landing page headline, set in the accent typeface."
+  },
+  "landingHeroBody": "Beautiful places, brilliant people, and one easy way to book them. {agencyName}, your travel agency in Dumaguete City, is bringing its tours, hotel stays and visa services to an app.",
+  "@landingHeroBody": {
+    "description": "Paragraph under the landing page headline. It advertises the mobile app.",
+    "placeholders": {
+      "agencyName": {
+        "type": "String",
+        "example": "360 Degrees Travel & Tours"
+      }
+    }
+  },
+  "landingSeeTheTrips": "See the trips",
+  "@landingSeeTheTrips": {
+    "description": "Hero button that scrolls to the newest trips."
+  },
+  "landingMeetUs": "Meet the agency",
+  "@landingMeetUs": {
+    "description": "Hero button that scrolls to the section about the agency, when there are no trips to show."
+  },
+  "landingReviewsFrom": "{count, plural, =1{from 1 review} other{from {count} reviews}}",
+  "@landingReviewsFrom": {
+    "description": "After the average rating in the hero, e.g. \"4.8 from 12 reviews\". Real reviews only.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "landingNextDeparture": "Next departure",
+  "@landingNextDeparture": {
+    "description": "Label of the hero card naming the trip that leaves soonest."
+  },
+  "landingMemoriesTitle": "Make more memories",
+  "@landingMemoriesTitle": {
+    "description": "Title of a small decorative card in the hero."
+  },
+  "landingMemoriesBody": "One trip at a time",
+  "@landingMemoriesBody": {
+    "description": "Line under landingMemoriesTitle."
+  },
+  "landingWonder": "of wonder",
+  "@landingWonder": {
+    "description": "Decorative words under \"360°\" in the hero."
+  },
+  "landingTripsEyebrow": "Go where you feel most alive",
+  "@landingTripsEyebrow": {
+    "description": "Small line above the trips heading."
+  },
+  "landingTripsTitle": "There's a whole",
+  "@landingTripsTitle": {
+    "description": "First line of the trips heading, before landingTripsAccent."
+  },
+  "landingTripsAccent": "world out there.",
+  "@landingTripsAccent": {
+    "description": "Second line of the trips heading, in the accent typeface."
+  },
+  "landingTripsIntro": "From your first flight to your fiftieth, we make it easier to find the places that stay with you.",
+  "@landingTripsIntro": {
+    "description": "Paragraph beside the trips heading, when real trips show."
+  },
+  "landingAboutEyebrow": "A better way to get away",
+  "@landingAboutEyebrow": {
+    "description": "Small line above the about heading."
+  },
+  "landingAboutTitle": "Travel more",
+  "@landingAboutTitle": {
+    "description": "First line of the about heading, before landingAboutAccent."
+  },
+  "landingAboutAccent": "meaningfully.",
+  "@landingAboutAccent": {
+    "description": "Second line of the about heading, in the accent typeface."
+  },
+  "landingAboutBody": "The best trips aren't just about where you go. They're about how you feel when you get there: looked after, inspired, and fully in the moment. Soon, all of it fits in your pocket.",
+  "@landingAboutBody": {
+    "description": "Paragraph of the about section, before the list of what the app does."
+  },
+  "landingQuoteReviewed": "Reviewed {listing}",
+  "@landingQuoteReviewed": {
+    "description": "Under a customer review: the trip it is about.",
+    "placeholders": {
+      "listing": {
+        "type": "String",
+        "example": "Apo Island Day Trip"
+      }
+    }
+  },
+  "landingQuoteStars": "Rated {rating} out of 5",
+  "@landingQuoteStars": {
+    "description": "Screen reader label of a review's stars.",
+    "placeholders": {
+      "rating": {
+        "type": "int"
+      }
+    }
+  },
+  "landingInstallEyebrow": "Your next chapter starts here",
+  "@landingInstallEyebrow": {
+    "description": "Small line above the install heading."
+  },
+  "landingInstallAccent": "waiting.",
+  "@landingInstallAccent": {
+    "description": "Second line of the install heading, in the accent typeface."
+  },
+  "landingPhoneScreenTitle": "Where will you go next?",
+  "@landingPhoneScreenTitle": {
+    "description": "Text on the drawing of the app on a phone."
+  },
+  "landingPhoneScreenButton": "Start exploring",
+  "@landingPhoneScreenButton": {
+    "description": "Button text on the drawing of the app on a phone (not a real button)."
+  },
+  "landingFooterTagline": "Go further. Feel more. Since {year}.",
+  "@landingFooterTagline": {
+    "description": "Footer tagline. {year} is the year the agency opened.",
+    "placeholders": {
+      "year": {
+        "type": "String",
+        "example": "2004"
+      }
+    }
+  },
+  "landingServiceTours": "Tours",
+  "@landingServiceTours": {
+    "description": "Landing page trips card: the agency's tours"
+  },
+  "landingServiceToursKicker": "For the curious",
+  "@landingServiceToursKicker": {
+    "description": "Landing page trips card: the line above Tours"
+  },
+  "landingServiceToursBody": "Trips with set dates and prices up front, booked in the app.",
+  "@landingServiceToursBody": {
+    "description": "Landing page trips card: what tours are"
+  },
+  "landingServiceHotels": "Hotel stays",
+  "@landingServiceHotels": {
+    "description": "Landing page trips card: the agency's hotel stays"
+  },
+  "landingServiceHotelsKicker": "For slow mornings",
+  "@landingServiceHotelsKicker": {
+    "description": "Landing page trips card: the line above Hotel stays"
+  },
+  "landingServiceHotelsBody": "Rooms by the night, chosen by the agency, booked in the app.",
+  "@landingServiceHotelsBody": {
+    "description": "Landing page trips card: what hotel stays are"
+  },
+  "landingServiceVisas": "Visa services",
+  "@landingServiceVisas": {
+    "description": "Landing page trips card: the agency's visa services"
+  },
+  "landingServiceVisasKicker": "For trips abroad",
+  "@landingServiceVisasKicker": {
+    "description": "Landing page trips card: the line above Visa services"
+  },
+  "landingServiceVisasBody": "Help with your visa papers, from the agency that books your trip.",
+  "@landingServiceVisasBody": {
+    "description": "Landing page trips card: what visa services are"
   },
   "catalogAll": "All",
   "@catalogAll": {

@@ -55,6 +55,81 @@ class AppLocalizationsEn extends AppLocalizations {
       'It doesn\'t know which agency to connect to. Start it with flutter run and the --dart-define values in README.md.';
 
   @override
+  String get landingGetTheApp => 'Get the app';
+
+  @override
+  String get landingStoreComingSoon => 'Coming soon on';
+
+  @override
+  String get landingGooglePlay => 'Google Play';
+
+  @override
+  String get landingAppStore => 'App Store';
+
+  @override
+  String landingStoreNotOutYet(String store) {
+    return '$store: coming soon. The app isn\'t out yet.';
+  }
+
+  @override
+  String landingStoreComingSoonLabel(String store) {
+    return '$store: coming soon';
+  }
+
+  @override
+  String get landingBenefitBrowseTitle => 'Browse every trip';
+
+  @override
+  String get landingBenefitBrowseBody =>
+      'Tours, hotel stays and visa services, with prices up front.';
+
+  @override
+  String get landingBenefitBookTitle => 'Book in minutes';
+
+  @override
+  String get landingBenefitBookBody =>
+      'Pick your dates and guests, and book straight from the app.';
+
+  @override
+  String get landingBenefitPayTitle => 'Pay your way';
+
+  @override
+  String get landingBenefitPayCardBody =>
+      'Pay securely by card, or settle the balance at the agency.';
+
+  @override
+  String get landingBenefitPayAgencyBody =>
+      'See what you owe in the app and settle it at the agency.';
+
+  @override
+  String get landingBenefitChatTitle => 'Talk to the agency';
+
+  @override
+  String get landingBenefitChatBody =>
+      'Chat with a travel agent about your plans, right in the app.';
+
+  @override
+  String get landingBenefitCheckInTitle => 'Check in with a QR code';
+
+  @override
+  String get landingBenefitCheckInBody =>
+      'Show your booking code at the hotel, or scan in at a tour stop.';
+
+  @override
+  String get landingListingsFooterLink => 'See when it lands';
+
+  @override
+  String landingRatingLabel(String average, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reviews',
+      one: '1 review',
+    );
+    return 'Rated $average out of 5 from $_temp0';
+  }
+
+  @override
   String get listingTypeTour => 'Tour';
 
   @override
@@ -65,6 +140,185 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listingTypeOther => 'Listing';
+
+  @override
+  String get landingBookWithUs => 'Book with us';
+
+  @override
+  String get landingBookTitle => 'Book with us now';
+
+  @override
+  String get landingBookMessenger => 'Message us on Messenger';
+
+  @override
+  String get landingBookAddressLabel => 'Office';
+
+  @override
+  String get landingBookHoursLabel => 'Opening hours';
+
+  @override
+  String landingBookBody(String agencyName) {
+    return 'The app isn\'t out yet, but you can book any trip with $agencyName today. Message us, call or visit the office.';
+  }
+
+  @override
+  String get landingInstallTitle => 'The world is';
+
+  @override
+  String landingInstallBody(String agencyName) {
+    return 'The $agencyName app is coming soon to Android and iPhone. Turn your “one day” into a departure date.';
+  }
+
+  @override
+  String landingCopyright(String year, String agencyName) {
+    return '© $year $agencyName';
+  }
+
+  @override
+  String landingEmailLabel(String email) {
+    return 'Email $email';
+  }
+
+  @override
+  String landingPhoneLabel(String phone) {
+    return 'Call $phone';
+  }
+
+  @override
+  String landingLogoLabel(String agencyName) {
+    return '$agencyName logo';
+  }
+
+  @override
+  String get landingStoreGetItOn => 'Get it on';
+
+  @override
+  String landingHeroEyebrow(String year) {
+    return 'Since $year · Made for the journey';
+  }
+
+  @override
+  String get landingHeroTitle => 'See the world';
+
+  @override
+  String get landingHeroAccent => 'your way.';
+
+  @override
+  String landingHeroBody(String agencyName) {
+    return 'Beautiful places, brilliant people, and one easy way to book them. $agencyName, your travel agency in Dumaguete City, is bringing its tours, hotel stays and visa services to an app.';
+  }
+
+  @override
+  String get landingSeeTheTrips => 'See the trips';
+
+  @override
+  String get landingMeetUs => 'Meet the agency';
+
+  @override
+  String landingReviewsFrom(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'from $count reviews',
+      one: 'from 1 review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get landingNextDeparture => 'Next departure';
+
+  @override
+  String get landingMemoriesTitle => 'Make more memories';
+
+  @override
+  String get landingMemoriesBody => 'One trip at a time';
+
+  @override
+  String get landingWonder => 'of wonder';
+
+  @override
+  String get landingTripsEyebrow => 'Go where you feel most alive';
+
+  @override
+  String get landingTripsTitle => 'There\'s a whole';
+
+  @override
+  String get landingTripsAccent => 'world out there.';
+
+  @override
+  String get landingTripsIntro =>
+      'From your first flight to your fiftieth, we make it easier to find the places that stay with you.';
+
+  @override
+  String get landingAboutEyebrow => 'A better way to get away';
+
+  @override
+  String get landingAboutTitle => 'Travel more';
+
+  @override
+  String get landingAboutAccent => 'meaningfully.';
+
+  @override
+  String get landingAboutBody =>
+      'The best trips aren\'t just about where you go. They\'re about how you feel when you get there: looked after, inspired, and fully in the moment. Soon, all of it fits in your pocket.';
+
+  @override
+  String landingQuoteReviewed(String listing) {
+    return 'Reviewed $listing';
+  }
+
+  @override
+  String landingQuoteStars(int rating) {
+    return 'Rated $rating out of 5';
+  }
+
+  @override
+  String get landingInstallEyebrow => 'Your next chapter starts here';
+
+  @override
+  String get landingInstallAccent => 'waiting.';
+
+  @override
+  String get landingPhoneScreenTitle => 'Where will you go next?';
+
+  @override
+  String get landingPhoneScreenButton => 'Start exploring';
+
+  @override
+  String landingFooterTagline(String year) {
+    return 'Go further. Feel more. Since $year.';
+  }
+
+  @override
+  String get landingServiceTours => 'Tours';
+
+  @override
+  String get landingServiceToursKicker => 'For the curious';
+
+  @override
+  String get landingServiceToursBody =>
+      'Trips with set dates and prices up front, booked in the app.';
+
+  @override
+  String get landingServiceHotels => 'Hotel stays';
+
+  @override
+  String get landingServiceHotelsKicker => 'For slow mornings';
+
+  @override
+  String get landingServiceHotelsBody =>
+      'Rooms by the night, chosen by the agency, booked in the app.';
+
+  @override
+  String get landingServiceVisas => 'Visa services';
+
+  @override
+  String get landingServiceVisasKicker => 'For trips abroad';
+
+  @override
+  String get landingServiceVisasBody =>
+      'Help with your visa papers, from the agency that books your trip.';
 
   @override
   String get catalogAll => 'All';
