@@ -1,0 +1,11 @@
+{
+  "slug": "apo-island",
+  "name": "Apo Island Day Trip",
+  "type": "tour",
+  "summary": "Snorkel with sea turtles…",
+  "from_price": { "amount_minor": 129900, "currency": "PHP", "formatted": "₱1,299.00" },
+  "image_url": "https://…/apo.jpg",
+  "rating": { "average": 4.5, "count": 12 },
+  "departs_on": "2027-03-10",
+  "returns_on": "2027-03-13"
+}

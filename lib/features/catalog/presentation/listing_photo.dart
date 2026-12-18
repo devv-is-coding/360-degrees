@@ -1,0 +1,54 @@
+import 'package:material_ui/material_ui.dart';
+
+/// A listing's photo filling its box, decoded at the size shown. Without a photo, or when it
+/// fails to load, the [placeholder] (a quiet tinted box by default) takes its place. Screen readers hear the
+/// [description], or skip the photo without one.
+class ListingPhoto extends StatelessWidget {
+  const ListingPhoto({
+    required this.url,
+    this.description,
+    this.placeholder,
+    super.key,
+  });
+
+  final Uri? url;
+  final String? description;
+  final Widget? placeholder;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final placeholder =
+        this.placeholder ??
+        ColoredBox(
+          color: scheme.surfaceContainerHighest,
+          child: Center(
+            child: Icon(
+              Icons.landscape_outlined,
+              color: scheme.onSurfaceVariant,
+            ),
+          ),
+        );
+    final url = this.url;
+    if (url == null) return placeholder;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth.isFinite
+            ? constraints.maxWidth
+            : 600;
+        return Image.network(
+          url.toString(),
+          fit: BoxFit.cover,
+          width: double.infinity,
+          height: double.infinity,
+          cacheWidth: (width * MediaQuery.devicePixelRatioOf(context)).round(),
+          semanticLabel: description,
+          excludeFromSemantics: description == null,
+          loadingBuilder: (context, child, progress) =>
+              progress == null ? child : placeholder,
+          errorBuilder: (context, error, stackTrace) => placeholder,
+        );
+      },
+    );
+  }
+}

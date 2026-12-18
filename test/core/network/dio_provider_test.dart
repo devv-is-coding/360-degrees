@@ -93,4 +93,49 @@ void main() {
     expect(result, 'ok');
     expect(api.requests, hasLength(2));
   });
+  test(
+    'a GET sends no Content-Type, so a browser needs no CORS preflight',
+    () async {
+      final container = containerFor(
+        AppEnvironment.fromValues(
+          agencyDomain: 'dumaguete.devv-travels.world',
+          isRelease: true,
+        ),
+      );
+      final api = FakeApi();
+      container.read(dioProvider).httpClientAdapter = api;
+      api.on('GET', 'listings', [
+        const FakeReply.json(200, {'data': 'ok'}),
+      ]);
+
+      await container.read(apiClientProvider).get('listings', decode: (d) => d);
+
+      final headers = api.requests.single.headers;
+      expect(
+        headers.keys.map((k) => k.toLowerCase()),
+        isNot(contains('content-type')),
+      );
+      expect(api.requests.single.contentType, isNull);
+    },
+  );
+
+  test('a request with a body sends Content-Type json', () async {
+    final container = containerFor(
+      AppEnvironment.fromValues(
+        agencyDomain: 'dumaguete.devv-travels.world',
+        isRelease: true,
+      ),
+    );
+    final api = FakeApi();
+    container.read(dioProvider).httpClientAdapter = api;
+    api.on('POST', 'auth/login', [
+      const FakeReply.json(200, {'data': 'ok'}),
+    ]);
+
+    await container
+        .read(apiClientProvider)
+        .post('auth/login', body: {'email': 'a@b.c'}, decode: (d) => d);
+
+    expect(api.requests.single.contentType, startsWith('application/json'));
+  });
 }

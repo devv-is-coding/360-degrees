@@ -14,8 +14,8 @@ class MissingSettingsApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: buildAppTheme(platformBranding, Brightness.light),
-      darkTheme: buildAppTheme(platformBranding, Brightness.dark),
+      theme: buildAppTheme(builtInBranding, Brightness.light),
+      darkTheme: buildAppTheme(builtInBranding, Brightness.dark),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: _MissingSettingsScreen(detail: detail),

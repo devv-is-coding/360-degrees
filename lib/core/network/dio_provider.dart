@@ -27,7 +27,9 @@ Dio dio(Ref ref) {
       connectTimeout: const Duration(seconds: 15),
       sendTimeout: const Duration(seconds: 30),
       receiveTimeout: const Duration(seconds: 30),
-      contentType: Headers.jsonContentType,
+      // No default Content-Type: dio sets `application/json` on a request with a JSON body
+      // only (docs/API.md, *Headers*). On a GET it would make a browser send a CORS preflight
+      // before every request on the web landing page.
     ),
   );
   dio.transformer = FusedTransformer(

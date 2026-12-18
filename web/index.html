@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <!--
     If you are serving your web app in a path other than the root, change the
@@ -18,7 +18,16 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Book tours, hotel stays and visa services with 360 Degrees Travel &amp; Tours in Dumaguete.">
+  <title>360 Degrees Travel &amp; Tours: tours, hotel stays and visas in one app</title>
+  <meta name="description" content="Browse tours, hotel stays and visa services from 360 Degrees Travel &amp; Tours, book in minutes and keep every trip in one app. Coming soon to Google Play and the App Store.">
+  <meta name="theme-color" content="#A43263">
+
+  <!-- Link previews (chat apps, social posts). -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="360 Degrees Travel &amp; Tours">
+  <meta property="og:title" content="360 Degrees Travel &amp; Tours: your next trip, booked from your phone">
+  <meta property="og:description" content="Tours, hotel stays and visa services in one app. Coming soon to Google Play and the App Store.">
+  <meta name="twitter:card" content="summary">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -26,21 +35,98 @@
   <meta name="apple-mobile-web-app-title" content="360 Degrees">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
+  <!--
+    Everything the first frame needs, fetched at once instead of one after another. Flutter asks
+    for these with fetch(), so the preloads must be as="fetch" to be used.
+  -->
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="assets/FontManifest.json" as="fetch" crossorigin>
+  <link rel="preload" href="assets/AssetManifest.bin.json" as="fetch" crossorigin>
+  <link rel="preload" href="assets/fonts/MaterialIcons-Regular.otf" as="fetch" crossorigin>
+  <link rel="preload" href="assets/assets/fonts/DMSans-Regular.ttf" as="fetch" crossorigin>
+  <link rel="preload" href="assets/assets/fonts/DMSans-Medium.ttf" as="fetch" crossorigin>
+  <link rel="preload" href="assets/assets/fonts/DMSans-SemiBold.ttf" as="fetch" crossorigin>
+  <link rel="preload" href="assets/assets/fonts/Fraunces-SemiBold.ttf" as="fetch" crossorigin>
+  <link rel="preload" href="assets/assets/branding/logo_large.jpg" as="fetch" crossorigin>
+  <script>
+    {{flutter_build_config}}
+    // The program itself, for the browsers that run the WebAssembly build (Chrome, Edge and the
+    // like), or the JavaScript build for the others (Safari, Firefox).
+    (function () {
+      var config = window._flutter && _flutter.buildConfig;
+      // `flutter run` builds neither of these.
+      var released = config && (config.builds || []).some(function (b) { return b.renderer === 'skwasm'; });
+      if (!released) return;
+      function early(rel, href, as) {
+        var link = document.createElement('link');
+        link.rel = rel; link.href = href;
+        if (as) link.as = as;
+        if (as !== 'script') link.crossOrigin = 'anonymous';
+        document.head.appendChild(link);
+      }
+      if (_flutter.supportsDart2Wasm && 'v8BreakIterator' in Intl && window.ImageDecoder) {
+        var engine = 'https://www.gstatic.com/flutter-canvaskit/' + config.engineRevision + '/skwasm';
+        early('preload', 'main.dart.wasm', 'fetch');
+        early('modulepreload', 'main.dart.mjs');
+        early('preload', engine + '.wasm', 'fetch');
+        early('modulepreload', engine + '.js');
+      } else {
+        early('preload', 'main.dart.js', 'script');
+      }
+    })();
+  </script>
+
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>360 Degrees Travel &amp; Tours</title>
   <link rel="manifest" href="manifest.json">
+
+  <!--
+    The splash shows at once, in the logo's colours, while Flutter loads; it is removed on
+    Flutter's first frame (the flutter-first-frame event). CSS only, so it costs nothing.
+  -->
+  <style>
+    html, body { margin: 0; height: 100%; background: #A43263; }
+    #splash {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 20px;
+      background: #A43263; color: #FFFFFF;
+      font: 600 20px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      text-align: center; padding: 24px; box-sizing: border-box;
+      transition: opacity 200ms ease-out;
+    }
+    #splash img { width: 96px; height: 96px; border-radius: 50%; }
+    #splash.gone { opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      #splash img { animation: splash-pulse 1.6s ease-in-out infinite; }
+      @keyframes splash-pulse { 50% { transform: scale(0.94); } }
+    }
+    noscript p { max-width: 36em; margin: 0 auto 12px; font-weight: 400; font-size: 17px; }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
-  <script src="flutter_bootstrap.js" async></script>
+  <div id="splash" aria-busy="true">
+    <img src="assets/assets/branding/logo.jpg" alt="">
+    <span>360 Degrees Travel &amp; Tours</span>
+    <noscript>
+      <p>Browse tours, hotel stays and visa services from 360 Degrees Travel &amp; Tours, book in minutes and keep every trip in one app.</p>
+      <p>The app is coming soon to Google Play and the App Store. Turn on JavaScript to see this page.</p>
+    </noscript>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var splash = document.getElementById('splash');
+      if (!splash) return;
+      splash.classList.add('gone');
+      setTimeout(function () { splash.remove(); }, 250);
+    });
+  </script>
+  <!-- Flutter's loader, inline to save a request:
+       https://docs.flutter.dev/platform-integration/web/initialization -->
+  <script>
+    {{flutter_js}}
+    _flutter.loader.load();
+  </script>
 </body>
 </html>

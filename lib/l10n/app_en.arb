@@ -55,5 +55,749 @@
   "missingSettingsBody": "It doesn't know which agency to connect to. Start it with flutter run and the --dart-define values in README.md.",
   "@missingSettingsBody": {
     "description": "Explains the missing-settings screen to the developer and how to start the app properly. 'flutter run' and '--dart-define' are commands: do not translate them."
+  },
+  "landingGetTheApp": "Get the app",
+  "@landingGetTheApp": {
+    "description": "Top bar button on the web landing page: scrolls to the section about installing the app."
+  },
+  "landingStoreComingSoon": "Coming soon on",
+  "@landingStoreComingSoon": {
+    "description": "Small line above a store name on a store button, while the app is not in that store yet."
+  },
+  "landingGooglePlay": "Google Play",
+  "@landingGooglePlay": {
+    "description": "The Android app store's name. Do not translate."
+  },
+  "landingAppStore": "App Store",
+  "@landingAppStore": {
+    "description": "The iPhone app store's name, as it reads after 'Coming soon on'."
+  },
+  "landingStoreNotOutYet": "{store}: coming soon. The app isn't out yet.",
+  "@landingStoreNotOutYet": {
+    "description": "Shown when a visitor taps a store button whose app is not out yet. {store} is Google Play or App Store.",
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "landingStoreComingSoonLabel": "{store}: coming soon",
+  "@landingStoreComingSoonLabel": {
+    "description": "Screen reader label of a store button while the app is not in that store yet.",
+    "placeholders": {
+      "store": {
+        "type": "String",
+        "example": "Google Play"
+      }
+    }
+  },
+  "landingBenefitBrowseTitle": "Browse every trip",
+  "@landingBenefitBrowseTitle": {
+    "description": "Title of the app benefit: browsing the catalogue."
+  },
+  "landingBenefitBrowseBody": "Tours, hotel stays and visa services, with prices up front.",
+  "@landingBenefitBrowseBody": {
+    "description": "Body of the browsing benefit."
+  },
+  "landingBenefitBookTitle": "Book in minutes",
+  "@landingBenefitBookTitle": {
+    "description": "Title of the app benefit: booking."
+  },
+  "landingBenefitBookBody": "Pick your dates and guests, and book straight from the app.",
+  "@landingBenefitBookBody": {
+    "description": "Body of the booking benefit."
+  },
+  "landingBenefitPayTitle": "Pay your way",
+  "@landingBenefitPayTitle": {
+    "description": "Title of the app benefit: paying."
+  },
+  "landingBenefitPayCardBody": "Pay securely by card, or settle the balance at the agency.",
+  "@landingBenefitPayCardBody": {
+    "description": "Body of the paying benefit when the agency takes card payments."
+  },
+  "landingBenefitPayAgencyBody": "See what you owe in the app and settle it at the agency.",
+  "@landingBenefitPayAgencyBody": {
+    "description": "Body of the paying benefit when the agency does not take card payments."
+  },
+  "landingBenefitChatTitle": "Talk to the agency",
+  "@landingBenefitChatTitle": {
+    "description": "Title of the app benefit: chatting with a travel agent."
+  },
+  "landingBenefitChatBody": "Chat with a travel agent about your plans, right in the app.",
+  "@landingBenefitChatBody": {
+    "description": "Body of the chat benefit."
+  },
+  "landingBenefitCheckInTitle": "Check in with a QR code",
+  "@landingBenefitCheckInTitle": {
+    "description": "Title of the app benefit: QR check-in."
+  },
+  "landingBenefitCheckInBody": "Show your booking code at the hotel, or scan in at a tour stop.",
+  "@landingBenefitCheckInBody": {
+    "description": "Body of the QR check-in benefit."
+  },
+  "landingListingsFooterLink": "See when it lands",
+  "@landingListingsFooterLink": {
+    "description": "Link that scrolls to the install section."
+  },
+  "landingRatingLabel": "Rated {average} out of 5 from {count, plural, =1{1 review} other{{count} reviews}}",
+  "@landingRatingLabel": {
+    "description": "Screen reader label of a listing's rating.",
+    "placeholders": {
+      "average": {
+        "type": "String",
+        "example": "4.5"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listingTypeTour": "Tour",
+  "@listingTypeTour": {
+    "description": "A listing type."
+  },
+  "listingTypeHotel": "Hotel stay",
+  "@listingTypeHotel": {
+    "description": "A listing type."
+  },
+  "listingTypeVisa": "Visa service",
+  "@listingTypeVisa": {
+    "description": "A listing type."
+  },
+  "listingTypeOther": "Listing",
+  "@listingTypeOther": {
+    "description": "A listing whose type the app does not know."
+  },
+  "landingBookWithUs": "Book with us",
+  "@landingBookWithUs": {
+    "description": "Header button that scrolls to the section with the agency's contacts."
+  },
+  "landingBookTitle": "Book with us now",
+  "@landingBookTitle": {
+    "description": "Title of the section with the agency's contacts, and links to it."
+  },
+  "landingBookMessenger": "Message us on Messenger",
+  "@landingBookMessenger": {
+    "description": "Button that opens the agency's Facebook Messenger chat."
+  },
+  "landingBookAddressLabel": "Office",
+  "@landingBookAddressLabel": {
+    "description": "Label before the agency's office address."
+  },
+  "landingBookHoursLabel": "Opening hours",
+  "@landingBookHoursLabel": {
+    "description": "Label before the agency's opening hours."
+  },
+  "landingBookBody": "The app isn't out yet, but you can book any trip with {agencyName} today. Message us, call or visit the office.",
+  "@landingBookBody": {
+    "description": "Body of the section with the agency's contacts.",
+    "placeholders": {
+      "agencyName": {
+        "type": "String",
+        "example": "360 Degrees Travel & Tours"
+      }
+    }
+  },
+  "landingInstallTitle": "The world is",
+  "@landingInstallTitle": {
+    "description": "First line of the install heading, before landingInstallAccent."
+  },
+  "landingInstallBody": "The {agencyName} app is coming soon to Android and iPhone. Turn your “one day” into a departure date.",
+  "@landingInstallBody": {
+    "description": "Paragraph of the install section.",
+    "placeholders": {
+      "agencyName": {
+        "type": "String",
+        "example": "360 Degrees Travel & Tours"
+      }
+    }
+  },
+  "landingCopyright": "© {year} {agencyName}",
+  "@landingCopyright": {
+    "description": "Footer copyright line.",
+    "placeholders": {
+      "year": {
+        "type": "String",
+        "example": "2026"
+      },
+      "agencyName": {
+        "type": "String",
+        "example": "360 Degrees"
+      }
+    }
+  },
+  "landingEmailLabel": "Email {email}",
+  "@landingEmailLabel": {
+    "description": "Screen reader label of the agency's email link.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "hello@example.com"
+      }
+    }
+  },
+  "landingPhoneLabel": "Call {phone}",
+  "@landingPhoneLabel": {
+    "description": "Screen reader label of the agency's phone link.",
+    "placeholders": {
+      "phone": {
+        "type": "String",
+        "example": "+63 35 123 4567"
+      }
+    }
+  },
+  "landingLogoLabel": "{agencyName} logo",
+  "@landingLogoLabel": {
+    "description": "Screen reader label of the agency's logo.",
+    "placeholders": {
+      "agencyName": {
+        "type": "String",
+        "example": "360 Degrees"
+      }
+    }
+  },
+  "landingStoreGetItOn": "Get it on",
+  "@landingStoreGetItOn": {
+    "description": "Small line above a store name on a store button, once the app is in that store."
+  },
+  "landingHeroEyebrow": "Since {year} · Made for the journey",
+  "@landingHeroEyebrow": {
+    "description": "Small line above the landing page headline. {year} is the year the agency opened.",
+    "placeholders": {
+      "year": {
+        "type": "String",
+        "example": "2004"
+      }
+    }
+  },
+  "landingHeroTitle": "See the world",
+  "@landingHeroTitle": {
+    "description": "First line of the landing page headline, before landingHeroAccent."
+  },
+  "landingHeroAccent": "your way.",
+  "@landingHeroAccent": {
+    "description": "Second line of the landing page headline, set in the accent typeface."
+  },
+  "landingHeroBody": "Beautiful places, brilliant people, and one easy way to book them. {agencyName}, your travel agency in Dumaguete City, is bringing its tours, hotel stays and visa services to an app.",
+  "@landingHeroBody": {
+    "description": "Paragraph under the landing page headline. It advertises the mobile app.",
+    "placeholders": {
+      "agencyName": {
+        "type": "String",
+        "example": "360 Degrees Travel & Tours"
+      }
+    }
+  },
+  "landingSeeTheTrips": "See the trips",
+  "@landingSeeTheTrips": {
+    "description": "Hero button that scrolls to the newest trips."
+  },
+  "landingMeetUs": "Meet the agency",
+  "@landingMeetUs": {
+    "description": "Hero button that scrolls to the section about the agency, when there are no trips to show."
+  },
+  "landingReviewsFrom": "{count, plural, =1{from 1 review} other{from {count} reviews}}",
+  "@landingReviewsFrom": {
+    "description": "After the average rating in the hero, e.g. \"4.8 from 12 reviews\". Real reviews only.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "landingNextDeparture": "Next departure",
+  "@landingNextDeparture": {
+    "description": "Label of the hero card naming the trip that leaves soonest."
+  },
+  "landingMemoriesTitle": "Make more memories",
+  "@landingMemoriesTitle": {
+    "description": "Title of a small decorative card in the hero."
+  },
+  "landingMemoriesBody": "One trip at a time",
+  "@landingMemoriesBody": {
+    "description": "Line under landingMemoriesTitle."
+  },
+  "landingWonder": "of wonder",
+  "@landingWonder": {
+    "description": "Decorative words under \"360°\" in the hero."
+  },
+  "landingTripsEyebrow": "Go where you feel most alive",
+  "@landingTripsEyebrow": {
+    "description": "Small line above the trips heading."
+  },
+  "landingTripsTitle": "There's a whole",
+  "@landingTripsTitle": {
+    "description": "First line of the trips heading, before landingTripsAccent."
+  },
+  "landingTripsAccent": "world out there.",
+  "@landingTripsAccent": {
+    "description": "Second line of the trips heading, in the accent typeface."
+  },
+  "landingTripsIntro": "From your first flight to your fiftieth, we make it easier to find the places that stay with you.",
+  "@landingTripsIntro": {
+    "description": "Paragraph beside the trips heading, when real trips show."
+  },
+  "landingAboutEyebrow": "A better way to get away",
+  "@landingAboutEyebrow": {
+    "description": "Small line above the about heading."
+  },
+  "landingAboutTitle": "Travel more",
+  "@landingAboutTitle": {
+    "description": "First line of the about heading, before landingAboutAccent."
+  },
+  "landingAboutAccent": "meaningfully.",
+  "@landingAboutAccent": {
+    "description": "Second line of the about heading, in the accent typeface."
+  },
+  "landingAboutBody": "The best trips aren't just about where you go. They're about how you feel when you get there: looked after, inspired, and fully in the moment. Soon, all of it fits in your pocket.",
+  "@landingAboutBody": {
+    "description": "Paragraph of the about section, before the list of what the app does."
+  },
+  "landingQuoteReviewed": "Reviewed {listing}",
+  "@landingQuoteReviewed": {
+    "description": "Under a customer review: the trip it is about.",
+    "placeholders": {
+      "listing": {
+        "type": "String",
+        "example": "Apo Island Day Trip"
+      }
+    }
+  },
+  "landingQuoteStars": "Rated {rating} out of 5",
+  "@landingQuoteStars": {
+    "description": "Screen reader label of a review's stars.",
+    "placeholders": {
+      "rating": {
+        "type": "int"
+      }
+    }
+  },
+  "landingInstallEyebrow": "Your next chapter starts here",
+  "@landingInstallEyebrow": {
+    "description": "Small line above the install heading."
+  },
+  "landingInstallAccent": "waiting.",
+  "@landingInstallAccent": {
+    "description": "Second line of the install heading, in the accent typeface."
+  },
+  "landingPhoneScreenTitle": "Where will you go next?",
+  "@landingPhoneScreenTitle": {
+    "description": "Text on the drawing of the app on a phone."
+  },
+  "landingPhoneScreenButton": "Start exploring",
+  "@landingPhoneScreenButton": {
+    "description": "Button text on the drawing of the app on a phone (not a real button)."
+  },
+  "landingFooterTagline": "Go further. Feel more. Since {year}.",
+  "@landingFooterTagline": {
+    "description": "Footer tagline. {year} is the year the agency opened.",
+    "placeholders": {
+      "year": {
+        "type": "String",
+        "example": "2004"
+      }
+    }
+  },
+  "landingServiceTours": "Tours",
+  "@landingServiceTours": {
+    "description": "Landing page trips card: the agency's tours"
+  },
+  "landingServiceToursKicker": "For the curious",
+  "@landingServiceToursKicker": {
+    "description": "Landing page trips card: the line above Tours"
+  },
+  "landingServiceToursBody": "Trips with set dates and prices up front, booked in the app.",
+  "@landingServiceToursBody": {
+    "description": "Landing page trips card: what tours are"
+  },
+  "landingServiceHotels": "Hotel stays",
+  "@landingServiceHotels": {
+    "description": "Landing page trips card: the agency's hotel stays"
+  },
+  "landingServiceHotelsKicker": "For slow mornings",
+  "@landingServiceHotelsKicker": {
+    "description": "Landing page trips card: the line above Hotel stays"
+  },
+  "landingServiceHotelsBody": "Rooms by the night, chosen by the agency, booked in the app.",
+  "@landingServiceHotelsBody": {
+    "description": "Landing page trips card: what hotel stays are"
+  },
+  "landingServiceVisas": "Visa services",
+  "@landingServiceVisas": {
+    "description": "Landing page trips card: the agency's visa services"
+  },
+  "landingServiceVisasKicker": "For trips abroad",
+  "@landingServiceVisasKicker": {
+    "description": "Landing page trips card: the line above Visa services"
+  },
+  "landingServiceVisasBody": "Help with your visa papers, from the agency that books your trip.",
+  "@landingServiceVisasBody": {
+    "description": "Landing page trips card: what visa services are"
+  },
+  "catalogAll": "All",
+  "@catalogAll": {
+    "description": "Explore: the type chip that shows every type"
+  },
+  "catalogTours": "Tours",
+  "@catalogTours": {
+    "description": "Explore: the type chip for tours"
+  },
+  "catalogHotels": "Hotel stays",
+  "@catalogHotels": {
+    "description": "Explore: the type chip for hotels"
+  },
+  "catalogVisas": "Visa services",
+  "@catalogVisas": {
+    "description": "Explore: the type chip for visas"
+  },
+  "catalogFromPrice": "from {price}",
+  "@catalogFromPrice": {
+    "description": "A listing's cheapest price",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogRating": "{average} ({count})",
+  "@catalogRating": {
+    "description": "A listing's average rating and number of reviews",
+    "placeholders": {
+      "average": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogRatingLabel": "Rated {average} out of 5, from {count, plural, =1{1 review} other{{count} reviews}}",
+  "@catalogRatingLabel": {
+    "description": "What a screen reader says for a rating",
+    "placeholders": {
+      "average": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogEmpty": "Nothing here yet",
+  "@catalogEmpty": {
+    "description": "Explore: the agency has no listings"
+  },
+  "catalogNoMatch": "Nothing matches these filters",
+  "@catalogNoMatch": {
+    "description": "Explore: no listing matches the filters"
+  },
+  "catalogClearFilters": "Clear filters",
+  "@catalogClearFilters": {
+    "description": "Button that removes every filter"
+  },
+  "catalogSort": "Sort",
+  "@catalogSort": {
+    "description": "Button that opens the orders to sort by"
+  },
+  "catalogSortNewest": "Newest",
+  "@catalogSortNewest": {
+    "description": "Sort order"
+  },
+  "catalogSortPriceLow": "Lowest price",
+  "@catalogSortPriceLow": {
+    "description": "Sort order"
+  },
+  "catalogSortPriceHigh": "Highest price",
+  "@catalogSortPriceHigh": {
+    "description": "Sort order"
+  },
+  "catalogSortRating": "Best rated",
+  "@catalogSortRating": {
+    "description": "Sort order"
+  },
+  "catalogSortName": "Name",
+  "@catalogSortName": {
+    "description": "Sort order"
+  },
+  "catalogSortDeparture": "Leaving soonest",
+  "@catalogSortDeparture": {
+    "description": "Sort order"
+  },
+  "catalogFilters": "Filters",
+  "@catalogFilters": {
+    "description": "Button that opens the filters, and their title"
+  },
+  "catalogMinPrice": "Lowest price",
+  "@catalogMinPrice": {
+    "description": "Filter field"
+  },
+  "catalogMaxPrice": "Highest price",
+  "@catalogMaxPrice": {
+    "description": "Filter field"
+  },
+  "catalogPriceOrder": "Must be at least the lowest price",
+  "@catalogPriceOrder": {
+    "description": "Error under the highest price"
+  },
+  "catalogPlace": "Place",
+  "@catalogPlace": {
+    "description": "Filter field: part of a tour stop's name"
+  },
+  "catalogPlaceHelp": "A town, island or country code on the tour",
+  "@catalogPlaceHelp": {
+    "description": "Help under the place filter"
+  },
+  "catalogDeparture": "Tours leaving between",
+  "@catalogDeparture": {
+    "description": "Button that picks departure dates"
+  },
+  "catalogClearDates": "Clear dates",
+  "@catalogClearDates": {
+    "description": "Button that removes the departure dates"
+  },
+  "catalogShowResults": "Show results",
+  "@catalogShowResults": {
+    "description": "Button that applies the filters"
+  },
+  "listingPhotoCount": "{index} of {count}",
+  "@listingPhotoCount": {
+    "description": "Which photo shows",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listingVideo": "Video",
+  "@listingVideo": {
+    "description": "A listing's video with no description"
+  },
+  "listingDocument": "Document",
+  "@listingDocument": {
+    "description": "A listing's document with no description"
+  },
+  "listingLinkFailed": "This file couldn't be opened.",
+  "@listingLinkFailed": {
+    "description": "Shown when a video or document does not open"
+  },
+  "listingAbout": "About",
+  "@listingAbout": {
+    "description": "Title above a listing's description"
+  },
+  "listingAdults": "{adults, plural, =1{Up to 1 adult} other{Up to {adults} adults}}",
+  "@listingAdults": {
+    "description": "How many adults it takes",
+    "placeholders": {
+      "adults": {
+        "type": "int"
+      }
+    }
+  },
+  "listingAdultsAndKids": "{adults, plural, =1{Up to 1 adult} other{Up to {adults} adults}} and {kids, plural, =1{1 kid} other{{kids} kids}}",
+  "@listingAdultsAndKids": {
+    "description": "How many adults and kids it takes",
+    "placeholders": {
+      "adults": {
+        "type": "int"
+      },
+      "kids": {
+        "type": "int"
+      }
+    }
+  },
+  "listingBaggage": "{kg} kg of baggage",
+  "@listingBaggage": {
+    "description": "A tour's baggage allowance",
+    "placeholders": {
+      "kg": {
+        "type": "int"
+      }
+    }
+  },
+  "listingMeetAt": "Meet at {place}",
+  "@listingMeetAt": {
+    "description": "A tour's meeting point",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "listingCheckIn": "Check in from {time}",
+  "@listingCheckIn": {
+    "description": "A hotel's check-in time",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "listingCheckOut": "Check out by {time}",
+  "@listingCheckOut": {
+    "description": "A hotel's check-out time",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "listingProcessing": "{days, plural, =1{Ready in 1 day} other{Ready in {days} days}}",
+  "@listingProcessing": {
+    "description": "How long a visa takes",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "listingProcessingRange": "Ready in {min}–{max} days",
+  "@listingProcessingRange": {
+    "description": "How long a visa takes",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "listingValidity": "{days, plural, =1{Valid for 1 day} other{Valid for {days} days}}",
+  "@listingValidity": {
+    "description": "How long a visa is valid",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "listingInclusions": "What's included",
+  "@listingInclusions": {
+    "description": "Title above what a tour includes"
+  },
+  "listingAmenities": "Amenities",
+  "@listingAmenities": {
+    "description": "Title above a hotel's amenities"
+  },
+  "listingRequirements": "What you need",
+  "@listingRequirements": {
+    "description": "Title above a visa's requirements"
+  },
+  "listingOptions": "Options",
+  "@listingOptions": {
+    "description": "Title above what can be booked"
+  },
+  "listingPerNight": "{price} a night",
+  "@listingPerNight": {
+    "description": "A room's price",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "listingSeatsLeft": "{count, plural, =0{Sold out} =1{1 seat left} other{{count} seats left}}",
+  "@listingSeatsLeft": {
+    "description": "What is left on a tour",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listingRoomsLeft": "{count, plural, =0{Full on these dates} =1{1 room left} other{{count} rooms left}}",
+  "@listingRoomsLeft": {
+    "description": "What is left in a hotel",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listingNightsBetween": "Stays of {min}–{max} nights only",
+  "@listingNightsBetween": {
+    "description": "How long a stay may be",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "listingNightsAtLeast": "{min, plural, =1{Stays of 1 night or more only} other{Stays of {min} nights or more only}}",
+  "@listingNightsAtLeast": {
+    "description": "How long a stay must be",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "listingNightsAtMost": "{max, plural, =1{Stays of 1 night only} other{Stays of up to {max} nights only}}",
+  "@listingNightsAtMost": {
+    "description": "How long a stay may be",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "listingCheckDates": "Check dates",
+  "@listingCheckDates": {
+    "description": "Button that picks the nights of a stay"
+  },
+  "listingStay": "{dates} · {nights, plural, =1{1 night} other{{nights} nights}}",
+  "@listingStay": {
+    "description": "The nights picked",
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      },
+      "nights": {
+        "type": "int"
+      }
+    }
+  },
+  "listingTourLeft": "This tour has already left.",
+  "@listingTourLeft": {
+    "description": "Shown on a tour whose departure has passed"
+  },
+  "listingAvailabilityFailed": "We couldn't check what's available.",
+  "@listingAvailabilityFailed": {
+    "description": "Shown when availability did not load"
+  },
+  "listingItinerary": "Where you'll go",
+  "@listingItinerary": {
+    "description": "Title above a tour's stops"
+  },
+  "listingStop": "{place}, {country}",
+  "@listingStop": {
+    "description": "A tour stop with its country code",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "listingReviews": "Reviews",
+  "@listingReviews": {
+    "description": "Title above a listing's reviews"
+  },
+  "listingStars": "{rating, plural, =1{1 star} other{{rating} stars}} out of 5",
+  "@listingStars": {
+    "description": "What a screen reader says for a review's stars",
+    "placeholders": {
+      "rating": {
+        "type": "int"
+      }
+    }
   }
 }

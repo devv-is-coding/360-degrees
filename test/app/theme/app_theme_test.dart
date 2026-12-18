@@ -61,4 +61,11 @@ void main() {
       }
     }
   });
+
+  test('built-in branding uses the 360 Degrees logo colours', () {
+    expect(builtInBranding.displayName, '360 Degrees Travel & Tours');
+    expect(builtInBranding.logoUrl, isNull);
+    expect(builtInBranding.primaryColor, const Color(0xFFA43263));
+    expect(builtInBranding.accentColor, const Color(0xFF453E68));
+  });
 }

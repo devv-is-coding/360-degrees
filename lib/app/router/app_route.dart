@@ -21,6 +21,10 @@ enum AppRoute {
   final Feature? feature;
   final bool requiresSignIn;
 
+  /// The path of one listing's page, under [explore].
+  static String listingPath(String slug) =>
+      '${explore.path}/${Uri.encodeComponent(slug)}';
+
   /// The home tabs, in order.
   static const List<AppRoute> homeTabs = [
     explore,

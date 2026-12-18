@@ -3,6 +3,8 @@ import 'package:dgte_degrees/app/router/app_route.dart';
 import 'package:dgte_degrees/app/startup/startup_screen.dart';
 import 'package:dgte_degrees/core/app_config/app_config_provider.dart';
 import 'package:dgte_degrees/core/auth/session_controller.dart';
+import 'package:dgte_degrees/features/catalog/presentation/explore_screen.dart';
+import 'package:dgte_degrees/features/catalog/presentation/listing_screen.dart';
 import 'package:dgte_degrees/features/home/presentation/home_screen.dart';
 import 'package:dgte_degrees/features/home/presentation/home_tab_label.dart';
 import 'package:dgte_degrees/shared/widgets/placeholder_screen.dart';
@@ -51,12 +53,25 @@ GoRouter appRouter(Ref ref) {
           for (final tab in AppRoute.homeTabs)
             StatefulShellBranch(
               routes: [
-                GoRoute(
-                  path: tab.path,
-                  builder: (context, state) => PlaceholderScreen(
-                    title: (l10n) => homeTabLabel(tab, l10n),
+                if (tab == AppRoute.explore)
+                  GoRoute(
+                    path: tab.path,
+                    builder: (context, state) => const ExploreScreen(),
+                    routes: [
+                      GoRoute(
+                        path: ':slug',
+                        builder: (context, state) =>
+                            ListingScreen(slug: state.pathParameters['slug']!),
+                      ),
+                    ],
+                  )
+                else
+                  GoRoute(
+                    path: tab.path,
+                    builder: (context, state) => PlaceholderScreen(
+                      title: (l10n) => homeTabLabel(tab, l10n),
+                    ),
                   ),
-                ),
               ],
             ),
         ],

@@ -19,6 +19,7 @@ on:
       - 'pubspec.lock'
       - 'analysis_options.yaml'
       - 'build.yaml'
+      - 'flutter_launcher_icons.yaml'
       - 'android/**'
       - 'ios/**'
       - 'web/**'
@@ -36,6 +37,7 @@ on:
       - 'pubspec.lock'
       - 'analysis_options.yaml'
       - 'build.yaml'
+      - 'flutter_launcher_icons.yaml'
       - 'android/**'
       - 'ios/**'
       - 'web/**'
@@ -55,6 +57,8 @@ env:
   # Keep in step with the Flutter version used locally (flutter --version).
   FLUTTER_VERSION: '3.50.3'
   FLUTTER_CHANNEL: stable
+  # The agency the web landing page reads (app-config and listings), over HTTPS.
+  LANDING_AGENCY_DOMAIN: dumaguete.devv-travels.world
 
 jobs:
   checks:
@@ -90,11 +94,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # android/app/build.gradle.kts targets Java 17.
-      - uses: actions/setup-java@v4
+      # Gradle runs on JDK 21: AGP 9.3's lint calls Java 21 APIs and crashes on 17
+      # (NoSuchMethodError: List.removeLast in :firebase_core:lintVitalAnalyzeRelease).
+      # android/app/build.gradle.kts still compiles to Java 17 bytecode.
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
           cache: gradle
 
       - uses: subosito/flutter-action@v2
@@ -140,8 +146,14 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Build web release
-        run: flutter build web --release
+      # The web target is the landing page (lib/main_landing.dart), not the customer app.
+      # --wasm: smaller first load (docs/adr/0006); its loader falls back to the JS build in
+      # browsers without WasmGC.
+      - name: Build the landing page
+        run: >-
+          flutter build web --release --wasm
+          -t lib/main_landing.dart
+          --dart-define=AGENCY_DOMAIN=${{ env.LANDING_AGENCY_DOMAIN }}
 
       - name: Upload web build
         uses: actions/upload-artifact@v4
@@ -149,6 +161,45 @@ jobs:
           name: web-release
           path: build/web
           retention-days: 7
+
+  # Publishes the landing page to Cloudflare Pages (free plan) on every push to main.
+  # Needs the repository secrets CLOUDFLARE_API_TOKEN (permission: Cloudflare Pages, Edit)
+  # and CLOUDFLARE_ACCOUNT_ID, and the Pages project 360-degrees (README.md, Landing page).
+  # Without the secrets it skips with a notice instead of failing.
+  deploy-landing:
+    name: Deploy landing page
+    needs: build-web
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check for the Cloudflare secrets
+        id: cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice title=Landing page not deployed::Add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets to deploy it."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download web build
+        if: steps.cloudflare.outputs.ready == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: web-release
+          path: build/web
+
+      - name: Deploy to Cloudflare Pages
+        if: steps.cloudflare.outputs.ready == 'true'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy build/web --project-name=360-degrees --branch=main
 
   build-ios:
     name: Build iOS (no code signing)

@@ -348,6 +348,15 @@ flutter run -v
 - Flutter testing: https://docs.flutter.dev/testing
 - Flutter deployment: https://docs.flutter.dev/deployment
 
-## 8. Everything else
+## 8. Data always comes from the API
+
+Everything the app and the landing page show as data comes from the API (`docs/API.md`): listings, photos, prices, dates, reviews, ratings, contacts, branding. Never use mock data (the user's rule, 2026-12-18).
+
+- Never ship mock, sample, placeholder or made-up data, or content that stands in for it: no example listings or cards, stock photos, invented reviews, ratings, prices, dates or contact details.
+- When the API has nothing to show, or the call fails, hide that part or show an honest empty or error state. Never fill the gap with invented content.
+- When a screen needs data the API doesn't give, don't make it up: tell the user, and add a plain English line for the backend to `frontend_needs.md`. The backend comes first.
+- Tests are the only place for stand-in data: they fake the API with fixtures copied from `docs/API.md` or from the local backend's real answers (section 6). Test data never goes into `lib/`.
+
+## 9. Everything else
 
 For any Flutter topic not covered above (navigation, accessibility, internationalization, testing, platform integration, deployment), follow the official Flutter documentation: https://docs.flutter.dev

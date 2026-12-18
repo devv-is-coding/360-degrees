@@ -1,0 +1,12 @@
+# Web icons and favicon from the 360 Degrees logo: `dart run flutter_launcher_icons`.
+# Android and iOS launcher icons are not generated here yet (a separate decision).
+flutter_launcher_icons:
+  android: false
+  ios: false
+  image_path: "assets/branding/logo_source.png"
+  web:
+    generate: true
+    image_path: "assets/branding/logo_source.png"
+    # The logo's sun yellow behind the icon, and its plum magenta for the browser's toolbar.
+    background_color: "#FDF288"
+    theme_color: "#A43263"
