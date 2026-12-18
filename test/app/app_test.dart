@@ -14,6 +14,7 @@ import '../support/app_config_fixture.dart';
 import '../support/fake_api.dart';
 import '../support/memory_app_config_cache.dart';
 import '../support/memory_token_store.dart';
+import '../support/pump_app.dart';
 import '../support/test_container.dart';
 
 const unavailable = FakeReply.json(503, {
@@ -28,7 +29,9 @@ Future<ProviderContainer> startApp(
   List<FakeReply> appConfigReplies, {
   String? token,
 }) async {
-  final api = FakeApi()..on('GET', 'app-config', appConfigReplies);
+  final api = FakeApi()
+    ..on('GET', 'app-config', appConfigReplies)
+    ..on('GET', 'listings', [listingsPage([])]);
   final container = testContainer(
     overrides: [
       appEnvironmentProvider.overrideWithValue(
