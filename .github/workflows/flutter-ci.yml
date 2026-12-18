@@ -80,7 +80,7 @@ jobs:
 
       - name: Upload coverage report
         if: always() && hashFiles('coverage/lcov.info') != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage
           path: coverage/lcov.info
@@ -121,7 +121,7 @@ jobs:
         run: flutter build appbundle --release
 
       - name: Upload Android builds
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: android-release
           path: |
@@ -156,7 +156,7 @@ jobs:
           --dart-define=AGENCY_DOMAIN=${{ env.LANDING_AGENCY_DOMAIN }}
 
       - name: Upload web build
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: web-release
           path: build/web
