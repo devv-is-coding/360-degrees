@@ -6,7 +6,7 @@ The app runs on Android and iOS. The web build is a landing page for the agency:
 
 It talks only to the agency's own REST API, on the travel-agency platform (the `tenant-platform` repository), and uses the platform's shared Firebase project for sign-in, chat messages and the AI assistant.
 
-> **Status:** groundwork. The app is still Flutter's starter screen. The API layer, app shell and features are built next, phase by phase.
+> **Status:** the API layer, app shell and web landing page are built, and the first version of the app's catalog (browsing and listing pages). The other features are built next, phase by phase.
 
 ## Identity
 
@@ -59,6 +59,40 @@ The app uses the platform's Firebase project, `devv-travels`. Its config files (
 
 - Crashlytics reports crashes from profile and release builds only; debug builds send nothing.
 - App Check uses Play Integrity and App Attest in release builds. Debug builds use the debug provider, which prints a debug token to the device log (`DebugAppCheckProvider`); register it in the Firebase console (App Check, *Manage debug tokens*) once App Check is enforced.
+
+### The web landing page
+
+The web build is the landing page, a second entry point (`lib/main_landing.dart`) that reuses the app's API layer and branding ([ADR 0006](docs/adr/0006-landing-page-in-flutter-web.md)). It reads the agency's app config, its newest tour, hotel and visa listing, and their photos and reviews (one request per listing, `GET listings/{slug}`). Each of the three trip cards shows its listing's featured photo, or a plain coloured box without one. When the API can't be reached the page still shows, in the 360 Degrees logo colours. It needs no Firebase and no sign-in.
+
+Run it in Chrome against the local Docker stack (the API allows any origin), or against live:
+
+```sh
+flutter run -d chrome -t lib/main_landing.dart --dart-define=AGENCY_DOMAIN=dumaguete.localhost:8000 --dart-define=API_SCHEME=http
+flutter run -d chrome -t lib/main_landing.dart --dart-define=AGENCY_DOMAIN=dumaguete.devv-travels.world
+```
+
+Build it as CI does:
+
+```sh
+flutter build web --release --wasm -t lib/main_landing.dart --dart-define=AGENCY_DOMAIN=dumaguete.devv-travels.world
+```
+
+What keeps it fast (check it again with a release build after changing any of these):
+
+- `web/index.html` fetches the program, fonts and logo at once instead of one after another. `test/web/index_html_test.dart` fails when a font is added or renamed without it.
+- `web/_headers` (read by Cloudflare Pages) turns on cross-origin isolation, so Flutter draws on its own thread, and keeps fonts and the logo for a week: give a changed logo a new file name, or returning visitors see the old one until then.
+- The first frame draws only the header and hero; the other sections follow in the next one.
+- The echoing rings share one clock of 30 steps a second and rest out of sight, so an idle page does almost nothing.
+
+CI deploys every push to `main` to Cloudflare Pages (free plan, [ADR 0004](docs/adr/0004-free-forever-services.md)), at `https://360-degrees.pages.dev`. Set up once, in the Cloudflare dashboard and the GitHub repository:
+
+1. Create a Pages project named `360-degrees` with *Direct Upload* (upload any placeholder file to create it).
+2. Create an API token with the permission *Account, Cloudflare Pages, Edit*.
+3. Add the repository secrets `CLOUDFLARE_API_TOKEN` (the token) and `CLOUDFLARE_ACCOUNT_ID` (the account id from the dashboard's sidebar).
+
+Until both secrets exist, the deploy job skips with a notice instead of failing.
+
+The site icons in `web/` come from `assets/branding/logo_source.png`: after changing it or `flutter_launcher_icons.yaml`, run `dart run flutter_launcher_icons`.
 
 ### The API contract
 
