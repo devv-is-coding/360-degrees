@@ -53,10 +53,21 @@ class FakeApi implements HttpClientAdapter {
   final List<RequestOptions> requests = [];
 
   final Map<String, List<FakeReply>> _routes = {};
+  final Map<String, FakeReply Function(RequestOptions request)> _answers = {};
 
   /// Queues [replies] for `method path`, e.g. `on('GET', 'app-config', ...)`.
   void on(String method, String path, List<FakeReply> replies) {
     _routes['${method.toUpperCase()} $path'] = [...replies];
+  }
+
+  /// Answers every request to `method path` with what [reply] makes of it, e.g. by its query.
+  /// Takes precedence over replies queued with [on].
+  void answer(
+    String method,
+    String path,
+    FakeReply Function(RequestOptions request) reply,
+  ) {
+    _answers['${method.toUpperCase()} $path'] = reply;
   }
 
   /// The requests received for `method path`.
@@ -81,11 +92,16 @@ class FakeApi implements HttpClientAdapter {
   ) async {
     requests.add(options);
     final route = _routeOf(options);
+    final answer = _answers[route];
     final queue = _routes[route];
-    if (queue == null || queue.isEmpty) {
+    final FakeReply reply;
+    if (answer != null) {
+      reply = answer(options);
+    } else if (queue == null || queue.isEmpty) {
       return ResponseBody.fromString('No fake reply for $route', 599);
+    } else {
+      reply = queue.length > 1 ? queue.removeAt(0) : queue.single;
     }
-    final reply = queue.length > 1 ? queue.removeAt(0) : queue.single;
     switch (reply) {
       case _JsonReply(:final status, :final body, :final headers):
         return ResponseBody.fromString(

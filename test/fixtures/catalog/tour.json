@@ -1,0 +1,132 @@
+{
+  "slug": "japan-discovery",
+  "name": "Japan Discovery: Tokyo, Hokkaido & Okinawa",
+  "type": "tour",
+  "summary": "A 12-day loop through Tokyo, Hokkaido and Okinawa, with an English-speaking guide throughout.",
+  "from_price": {
+    "amount_minor": 49900,
+    "currency": "PHP",
+    "formatted": "₱499.00"
+  },
+  "image_url": "https://ik.imagekit.io/DevvImageKit/local/tenantdumaguete/items/japan-discovery/tokyo-skyline.jpg",
+  "rating": {
+    "average": null,
+    "count": 0
+  },
+  "departs_on": "2026-12-01",
+  "returns_on": "2026-12-12",
+  "description": "A 12-day loop through Tokyo, Hokkaido and Okinawa, with an English-speaking guide throughout.",
+  "profile": {
+    "max_adults": 4,
+    "max_kids": 2,
+    "baggage_allowance_kg": 20,
+    "meeting_point": "NAIA Terminal 3, Manila",
+    "inclusions": [
+      "Return airfare",
+      "Hotel accommodation",
+      "Daily breakfast",
+      "English-speaking guide"
+    ],
+    "departs_on": "2026-12-01",
+    "returns_on": "2026-12-12"
+  },
+  "options": [
+    {
+      "id": 1,
+      "name": "Solo",
+      "description": null,
+      "availability": "capacity",
+      "price": {
+        "amount_minor": 49900,
+        "currency": "PHP",
+        "formatted": "₱499.00"
+      },
+      "min_nights": null,
+      "max_nights": null
+    },
+    {
+      "id": 2,
+      "name": "Couple",
+      "description": null,
+      "availability": "capacity",
+      "price": {
+        "amount_minor": 69900,
+        "currency": "PHP",
+        "formatted": "₱699.00"
+      },
+      "min_nights": null,
+      "max_nights": null
+    },
+    {
+      "id": 3,
+      "name": "Family (5)",
+      "description": null,
+      "availability": "capacity",
+      "price": {
+        "amount_minor": 99900,
+        "currency": "PHP",
+        "formatted": "₱999.00"
+      },
+      "min_nights": null,
+      "max_nights": null
+    }
+  ],
+  "media": [
+    {
+      "url": "https://ik.imagekit.io/DevvImageKit/local/tenantdumaguete/items/japan-discovery/tokyo-skyline.jpg",
+      "type": "image",
+      "description": "Tokyo Tower lit up among the city's towers at night",
+      "featured": true
+    },
+    {
+      "url": "https://ik.imagekit.io/DevvImageKit/local/tenantdumaguete/items/japan-discovery/okinawa-beach.jpg",
+      "type": "image",
+      "description": "White sand and turquoise water on an Okinawa beach",
+      "featured": false
+    }
+  ],
+  "reviews": [],
+  "booking_questions": [],
+  "itinerary": {
+    "stops": [
+      {
+        "sequence": 1,
+        "location": "Tokyo",
+        "country_code": "JP",
+        "starts_on": "2026-12-01",
+        "ends_on": "2026-12-04"
+      },
+      {
+        "sequence": 2,
+        "location": "Hokkaido",
+        "country_code": "JP",
+        "starts_on": "2026-12-05",
+        "ends_on": "2026-12-08"
+      },
+      {
+        "sequence": 3,
+        "location": "Okinawa",
+        "country_code": "JP",
+        "starts_on": "2026-12-09",
+        "ends_on": "2026-12-12"
+      }
+    ],
+    "route": [
+      {
+        "sequence": 1,
+        "latitude": 35.6762,
+        "longitude": 139.6503
+      },
+      {
+        "sequence": 2,
+        "latitude": 43.0618,
+        "longitude": 141.3545
+      },
+      {
+        "sequence": 3,
+        "latitude": 26.2124,
+        "longitude": 127.6809
+      }
+    ]
+  }
+}

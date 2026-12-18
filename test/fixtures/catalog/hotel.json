@@ -1,0 +1,83 @@
+{
+  "slug": "hotel-palwa",
+  "name": "Hotel Palwa Dumaguete",
+  "type": "hotel",
+  "summary": "A boulevard-front hotel in Dumaguete City, five minutes from Silliman University.",
+  "from_price": {
+    "amount_minor": 16000,
+    "currency": "PHP",
+    "formatted": "₱160.00"
+  },
+  "image_url": "https://ik.imagekit.io/DevvImageKit/local/tenantdumaguete/items/hotel-palwa/lobby.jpg",
+  "rating": {
+    "average": null,
+    "count": 0
+  },
+  "departs_on": null,
+  "returns_on": null,
+  "description": "A boulevard-front hotel in Dumaguete City, five minutes from Silliman University.",
+  "profile": {
+    "max_adults": 2,
+    "amenities": [
+      "Wi-Fi",
+      "Air conditioning",
+      "Hot shower",
+      "Breakfast included"
+    ],
+    "check_in_time": "14:00:00",
+    "check_out_time": "12:00:00"
+  },
+  "options": [
+    {
+      "id": 4,
+      "name": "Room 101",
+      "description": null,
+      "availability": "nightly",
+      "price": {
+        "amount_minor": 19900,
+        "currency": "PHP",
+        "formatted": "₱199.00"
+      },
+      "min_nights": 1,
+      "max_nights": 30
+    },
+    {
+      "id": 5,
+      "name": "Standard Double, 2 Queen Beds",
+      "description": null,
+      "availability": "nightly",
+      "price": {
+        "amount_minor": 16000,
+        "currency": "PHP",
+        "formatted": "₱160.00"
+      },
+      "min_nights": 1,
+      "max_nights": 30
+    }
+  ],
+  "media": [
+    {
+      "url": "https://ik.imagekit.io/DevvImageKit/local/tenantdumaguete/items/hotel-palwa/lobby.jpg",
+      "type": "image",
+      "description": "A bright hotel lobby with the reception desk and lounge chairs",
+      "featured": true
+    },
+    {
+      "url": "https://ik.imagekit.io/DevvImageKit/local/tenantdumaguete/items/hotel-palwa/room-101.jpg",
+      "type": "image",
+      "description": "A double bed with white linen between two bedside lamps",
+      "featured": false
+    }
+  ],
+  "reviews": [
+    {
+      "customer_name": "Martina Larry Kassulke",
+      "rating": 5,
+      "title": "Worth every peso",
+      "content": "Hokkaido in December was extraordinary.",
+      "created_at": "2026-12-10T02:17:02+00:00"
+    }
+  ],
+  "booking_questions": [],
+  "itinerary": null
+}
