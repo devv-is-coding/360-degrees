@@ -172,8 +172,9 @@ jobs:
 
   # Publishes the landing page to Cloudflare Pages (free plan) on every push to main.
   # Needs the repository secrets CLOUDFLARE_API_TOKEN (permission: Cloudflare Pages, Edit)
-  # and CLOUDFLARE_ACCOUNT_ID, and the Pages project 360-degrees (README.md, Landing page).
-  # Without the secrets it skips with a notice instead of failing.
+  # and CLOUDFLARE_ACCOUNT_ID, and the Pages project 360-degrees-travel (README.md, Landing page).
+  # Also needs CUSTOMER_API_KEY: a page built without it shows no listings, and must not replace
+  # the live one. Without all three secrets it skips with a warning instead of failing.
   deploy-landing:
     name: Deploy landing page
     needs: build-web
@@ -181,33 +182,38 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Check for the Cloudflare secrets
-        id: cloudflare
+      - name: Check for the secrets
+        id: secrets
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CUSTOMER_API_KEY: ${{ secrets.CUSTOMER_API_KEY }}
         run: |
-          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+          missing=
+          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID CUSTOMER_API_KEY; do
+            if [ -z "${!name}" ]; then missing="$missing $name"; fi
+          done
+          if [ -z "$missing" ]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
-            echo "::notice title=Landing page not deployed::Add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets to deploy it."
+            echo "::warning title=Landing page not deployed::Add these repository secrets to deploy it:$missing"
             echo "ready=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Download web build
-        if: steps.cloudflare.outputs.ready == 'true'
+        if: steps.secrets.outputs.ready == 'true'
         uses: actions/download-artifact@v4
         with:
           name: web-release
           path: build/web
 
       - name: Deploy to Cloudflare Pages
-        if: steps.cloudflare.outputs.ready == 'true'
+        if: steps.secrets.outputs.ready == 'true'
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy build/web --project-name=360-degrees --branch=main
+          command: pages deploy build/web --project-name=360-degrees-travel --branch=main
 
   build-ios:
     name: Build iOS (no code signing)
