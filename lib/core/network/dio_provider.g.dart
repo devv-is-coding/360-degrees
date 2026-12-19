@@ -9,20 +9,20 @@ part of 'dio_provider.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 /// The configured [Dio] behind [ApiClient]: the agency's API base, JSON, bounded timeouts,
-/// the session token, the 429 policy, and in debug the dev connection and a call log.
+/// the app key, the session token, the 429 policy, and in debug the dev connection and a call log.
 /// Nothing outside `lib/core/network` uses it directly.
 
 @ProviderFor(dio)
 final dioProvider = DioProvider._();
 
 /// The configured [Dio] behind [ApiClient]: the agency's API base, JSON, bounded timeouts,
-/// the session token, the 429 policy, and in debug the dev connection and a call log.
+/// the app key, the session token, the 429 policy, and in debug the dev connection and a call log.
 /// Nothing outside `lib/core/network` uses it directly.
 
 final class DioProvider extends $FunctionalProvider<Dio, Dio, Dio>
     with $Provider<Dio> {
   /// The configured [Dio] behind [ApiClient]: the agency's API base, JSON, bounded timeouts,
-  /// the session token, the 429 policy, and in debug the dev connection and a call log.
+  /// the app key, the session token, the 429 policy, and in debug the dev connection and a call log.
   /// Nothing outside `lib/core/network` uses it directly.
   DioProvider._()
     : super(
@@ -57,4 +57,4 @@ final class DioProvider extends $FunctionalProvider<Dio, Dio, Dio>
   }
 }
 
-String _$dioHash() => r'7d5d4753c60c8c88ee3038cf4a072d9334bed0ab';
+String _$dioHash() => r'18c0f37a1168e311cd07c7d6e718de8811617c3b';
