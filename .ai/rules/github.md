@@ -61,13 +61,24 @@ Applies to every commit and every push (the user's rule, 2026-12-13).
 - A command covers only the work it names, at the time it is given. It does not carry over to later work: ask again next time.
 - If the user says to wait, stop, or not commit or push, stop before the next git step, even in the middle of a commit or push sequence.
 
+## Never push sensitive data
+
+Applies to every commit and every push (the user's rule, 2026-12-19). The repository is public: whatever is pushed can be read and copied by anyone, and deleting it later doesn't take it back.
+- Never commit passwords, secret keys, tokens, signing files, `.env` files, the local planning files or `docs/API.md`, nor anyone's personal details (email addresses, phone numbers, private addresses). The only keys allowed are Firebase's public app config, in the files FlutterFire generates.
+- Commits use the GitHub private address (`...@users.noreply.github.com`) as author and committer, never a personal email.
+- `.github/scripts/check-secrets.sh` enforces this in three places: before every commit and every push, through the git hooks in `.githooks/`, and in CI on every pull request. It checks each commit, so a secret removed by a later commit is still caught.
+- The hooks must be on in every clone: `git config core.hooksPath .githooks`. Check it with `git config core.hooksPath` before the first commit of a session.
+- Never bypass the check (`--no-verify`), and never loosen it to let something through. When it stops a commit, remove the data. If it is a false alarm, tell the user and fix the pattern.
+- The script only knows common patterns. Still read `git diff --staged` for private data before every commit.
+- If sensitive data was pushed, tell the user at once. Revoke it and make a new one first; cleaning the history comes second.
+
 ## Checks for Flutter code changes
 
 Run these checks only when the work changes Flutter code, and run only the ones that change needs (the user's rule, 2026-12-13). Never run them for a task that doesn't touch Flutter code.
 
 **Flutter code** is: `lib/`, `test/`, `integration_test/`, `pubspec.yaml` and `pubspec.lock`, `analysis_options.yaml`, `build.yaml` (code generation settings), `flutter_launcher_icons.yaml` (app icon settings), assets and translations, and the platform folders `android/`, `ios/` and `web/`. The Flutter checks script and workflow (`.github/scripts/flutter-checks.sh`, `.github/workflows/flutter-ci.yml`) count too, since a change to them must be shown to work.
 
-**Not Flutter code**: documentation and rule files (`*.md`, `.ai/`, `CLAUDE.md`), `.gitignore`, `.gitattributes`, `.claude/`, and the conventions CI (`check-conventions.sh`, `conventions.yml`). For these, run none of the Flutter checks. Verify the change in the way that fits it instead, e.g. run `check-conventions.sh` after editing it.
+**Not Flutter code**: documentation and rule files (`*.md`, `.ai/`, `CLAUDE.md`), `.gitignore`, `.gitattributes`, `.claude/`, `.githooks/`, and the conventions CI (`check-conventions.sh`, `check-secrets.sh`, `conventions.yml`). For these, run none of the Flutter checks. Verify the change in the way that fits it instead, e.g. run `check-conventions.sh` after editing it.
 
 The checks, and when each one is needed:
 
@@ -114,6 +125,7 @@ The CI enforces this file, and runs the same scripts used locally, so a mistake 
 | *Checks for Flutter code changes*, checks 0–3 | `.github/scripts/flutter-checks.sh` | `flutter-ci.yml` (job *Format, analyze and test*) |
 | *Commit messages follow Conventional Commits* and *Every commit has a detailed body* | `.github/scripts/check-conventions.sh commits <base> <head>` | `conventions.yml` (job *Commit messages*) |
 | *Pull request titles* | `.github/scripts/check-conventions.sh title "<title>"`, and `suggest-title <branch> [<base> <head>]` to rename a broken title | `conventions.yml` (job *PR title*: renames a broken title, then checks it) |
+| *Never push sensitive data* | `.github/scripts/check-secrets.sh commits <base> <head>`; the hooks in `.githooks/` run it with `staged` and `pre-push` | `conventions.yml` (job *Sensitive data*) |
 
 - Run the scripts locally before CI would:
   - the checks a Flutter code change needs, before committing it (see *Checks for Flutter code changes*); `bash .github/scripts/flutter-checks.sh` when the full suite is needed;
