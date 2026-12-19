@@ -22,9 +22,12 @@ It talks only to the agency's own REST API, on the travel-agency platform (the `
 Requirements: Flutter 3.50.3 (stable, Dart 3.14.3), the Android SDK, and an emulator or Android phone. iOS builds need a Mac: here they run in CI only.
 
 ```sh
+git config core.hooksPath .githooks
 flutter pub get
 flutter devices
 ```
+
+The first line turns on the git hooks that stop a commit or push holding sensitive data (`.ai/rules/github.md`, *Never push sensitive data*).
 
 Development uses the backend's local Docker stack (the `tenant-platform` repository) first, and the live API later: see [ADR 0003](docs/adr/0003-local-docker-backend-first.md).
 
