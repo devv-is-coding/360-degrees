@@ -5,6 +5,8 @@ import 'package:flutter/foundation.dart';
 /// - `AGENCY_DOMAIN` (required): the agency's host, with a port when it has one, e.g.
 ///   `360degrees.devv-travels.world` or `dumaguete.localhost:8000`. No scheme, no path.
 /// - `API_SCHEME` (default `https`): `http` only for the local Docker stack.
+/// - `CUSTOMER_API_KEY` (optional until the backend has one set): the key that tells the API the
+///   request comes from this app. Passed in when building, never committed.
 /// - `DEV_CONNECT_HOST` (optional, debug and profile builds only, http only): the host to open the connection to while the
 ///   URL, and so the `Host` header, keeps the agency domain, e.g. `127.0.0.1` with
 ///   `adb reverse tcp:8000 tcp:8000`.
@@ -16,16 +18,18 @@ class AppEnvironment {
   const AppEnvironment._({
     required this.agencyDomain,
     required this.apiBase,
+    required this.appKey,
     required this.devConnectHost,
   });
 
   /// Builds and checks an environment from plain values.
   ///
-  /// Throws [ArgumentError] for a malformed domain, scheme or dev host, and [StateError] when
+  /// Throws [ArgumentError] for a malformed domain, scheme, app key or dev host, and [StateError] when
   /// [isRelease] is true and the values are only allowed in development.
   factory AppEnvironment.fromValues({
     required String agencyDomain,
     String scheme = 'https',
+    String? appKey,
     String? devConnectHost,
     required bool isRelease,
   }) {
@@ -40,6 +44,18 @@ class AppEnvironment {
     }
     if (scheme != 'https' && scheme != 'http') {
       throw ArgumentError.value(scheme, 'scheme', 'must be https or http');
+    }
+    // These errors never hold the value, which would put the key in a log or on the screen.
+    if (appKey != null && appKey.toLowerCase().startsWith('base64:')) {
+      throw ArgumentError(
+        "CUSTOMER_API_KEY looks like the backend's own APP_KEY, its master secret, which must "
+        'never be built into an app',
+      );
+    }
+    if (appKey != null && !_headerValue.hasMatch(appKey)) {
+      throw ArgumentError(
+        'CUSTOMER_API_KEY must be plain letters, digits and symbols, without spaces',
+      );
     }
     if (devConnectHost != null && !_host.hasMatch(devConnectHost)) {
       throw ArgumentError.value(
@@ -67,6 +83,7 @@ class AppEnvironment {
     return AppEnvironment._(
       agencyDomain: domain,
       apiBase: Uri.parse('$scheme://$domain/api/v1/'),
+      appKey: appKey,
       devConnectHost: devConnectHost,
     );
   }
@@ -77,6 +94,7 @@ class AppEnvironment {
   factory AppEnvironment.fromDefines() {
     const domain = String.fromEnvironment('AGENCY_DOMAIN');
     const scheme = String.fromEnvironment('API_SCHEME', defaultValue: 'https');
+    const appKey = String.fromEnvironment('CUSTOMER_API_KEY');
     const devConnectHost = String.fromEnvironment('DEV_CONNECT_HOST');
     if (domain.isEmpty) {
       throw StateError(
@@ -87,6 +105,7 @@ class AppEnvironment {
     return AppEnvironment.fromValues(
       agencyDomain: domain,
       scheme: scheme,
+      appKey: appKey.isEmpty ? null : appKey,
       devConnectHost: devConnectHost.isEmpty ? null : devConnectHost,
       isRelease: kReleaseMode,
     );
@@ -98,8 +117,14 @@ class AppEnvironment {
   /// The base of every API call, ending in `/api/v1/`.
   final Uri apiBase;
 
+  /// The key sent as `X-App-Key` with every API call; null in a build made without one.
+  final String? appKey;
+
   /// The host to connect to instead of [agencyDomain]'s, in debug and profile builds only; usually null.
   final String? devConnectHost;
+
+  // Visible ASCII only, so the key always makes a valid header.
+  static final RegExp _headerValue = RegExp(r'^[\x21-\x7e]+(?![\s\S])');
 
   // A DNS name or IPv4 address: dot-separated labels of letters, digits and inner hyphens.
   static final RegExp _host = RegExp(

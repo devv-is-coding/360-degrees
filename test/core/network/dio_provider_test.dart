@@ -94,7 +94,7 @@ void main() {
     expect(api.requests, hasLength(2));
   });
   test(
-    'a GET sends no Content-Type, so a browser needs no CORS preflight',
+    'a GET sends no Content-Type, so it alone causes no CORS preflight',
     () async {
       final container = containerFor(
         AppEnvironment.fromValues(
@@ -116,6 +116,40 @@ void main() {
         isNot(contains('content-type')),
       );
       expect(api.requests.single.contentType, isNull);
+    },
+  );
+
+  test(
+    'every request carries the app key of the build, if it has one',
+    () async {
+      for (final appKey in ['test-app-key', null]) {
+        final container = containerFor(
+          AppEnvironment.fromValues(
+            agencyDomain: 'dumaguete.devv-travels.world',
+            appKey: appKey,
+            isRelease: true,
+          ),
+        );
+        final api = FakeApi();
+        container.read(dioProvider).httpClientAdapter = api;
+        api
+          ..on('GET', 'app-config', [
+            const FakeReply.json(200, {'data': 'ok'}),
+          ])
+          ..on('POST', 'auth/login', [
+            const FakeReply.json(200, {'data': 'ok'}),
+          ]);
+
+        final client = container.read(apiClientProvider);
+        await client.get('app-config', decode: (d) => d);
+        await client.post('auth/login', body: {'a': 'b'}, decode: (d) => d);
+
+        expect(api.requests, hasLength(2));
+        for (final request in api.requests) {
+          expect(request.headers['X-App-Key'], appKey);
+          expect(request.headers.containsKey('X-App-Key'), appKey != null);
+        }
+      }
     },
   );
 
