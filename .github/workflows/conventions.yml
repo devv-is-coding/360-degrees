@@ -1,6 +1,6 @@
-# Enforces the pull request title and commit message rules in .ai/rules/github.md.
-# Both jobs run .github/scripts/check-conventions.sh, the same script used locally,
-# which reads the allowed commit types from the rules file itself.
+# Enforces the pull request title, commit message and sensitive data rules in
+# .ai/rules/github.md, with the same scripts used locally: check-conventions.sh, which reads
+# the allowed commit types from the rules file itself, and check-secrets.sh.
 # The PR title job first renames a pull request whose title breaks the rules.
 
 name: Conventions
@@ -83,3 +83,20 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: bash .github/scripts/check-conventions.sh commits "$BASE_SHA" "$HEAD_SHA"
+
+  # The last safety net: by now the commits are public, so anything found here must be revoked.
+  # The git hooks in .githooks/ run the same check before the commit and the push.
+  sensitive-data:
+    name: Sensitive data
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check every commit in the pull request
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: bash .github/scripts/check-secrets.sh commits "$BASE_SHA" "$HEAD_SHA"
