@@ -15,7 +15,7 @@ It talks only to the agency's own REST API, on the travel-agency platform (the `
 | Store name | 360 Degrees Travel & Tours |
 | Name under the icon | 360 Degrees |
 | Android application id, iOS bundle id | `world.devvtravels.dumaguete` |
-| Agency API | `https://dumaguete.devv-travels.world/api/v1/` (live), `http://dumaguete.localhost:8000/api/v1/` (local Docker stack) |
+| Agency API | `https://360degrees.devv-travels.world/api/v1/` (live), `http://dumaguete.localhost:8000/api/v1/` (local Docker stack) |
 
 ## Getting started
 
@@ -51,7 +51,7 @@ flutter run -d <device-id> --dart-define=AGENCY_DOMAIN=dumaguete.localhost:8000 
 Against the live API:
 
 ```sh
-flutter run -d <device-id> --dart-define=AGENCY_DOMAIN=dumaguete.devv-travels.world
+flutter run -d <device-id> --dart-define=AGENCY_DOMAIN=360degrees.devv-travels.world
 ```
 
 `flutter clean` also deletes the generated localizations in `lib/l10n/`: run `flutter gen-l10n` after it.
@@ -71,13 +71,13 @@ Run it in Chrome against the local Docker stack (the API allows any origin), or 
 
 ```sh
 flutter run -d chrome -t lib/main_landing.dart --dart-define=AGENCY_DOMAIN=dumaguete.localhost:8000 --dart-define=API_SCHEME=http
-flutter run -d chrome -t lib/main_landing.dart --dart-define=AGENCY_DOMAIN=dumaguete.devv-travels.world
+flutter run -d chrome -t lib/main_landing.dart --dart-define=AGENCY_DOMAIN=360degrees.devv-travels.world
 ```
 
 Build it as CI does:
 
 ```sh
-flutter build web --release --wasm -t lib/main_landing.dart --dart-define=AGENCY_DOMAIN=dumaguete.devv-travels.world
+flutter build web --release --wasm -t lib/main_landing.dart --dart-define=AGENCY_DOMAIN=360degrees.devv-travels.world
 ```
 
 What keeps it fast (check it again with a release build after changing any of these):

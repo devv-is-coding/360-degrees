@@ -58,7 +58,7 @@ env:
   FLUTTER_VERSION: '3.50.3'
   FLUTTER_CHANNEL: stable
   # The agency the web landing page reads (app-config and listings), over HTTPS.
-  LANDING_AGENCY_DOMAIN: dumaguete.devv-travels.world
+  LANDING_AGENCY_DOMAIN: 360degrees.devv-travels.world
 
 jobs:
   checks:

@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart';
 /// Where the app finds its agency's API, read once at startup from `--dart-define`s.
 ///
 /// - `AGENCY_DOMAIN` (required): the agency's host, with a port when it has one, e.g.
-///   `dumaguete.devv-travels.world` or `dumaguete.localhost:8000`. No scheme, no path.
+///   `360degrees.devv-travels.world` or `dumaguete.localhost:8000`. No scheme, no path.
 /// - `API_SCHEME` (default `https`): `http` only for the local Docker stack.
 /// - `DEV_CONNECT_HOST` (optional, debug and profile builds only, http only): the host to open the connection to while the
 ///   URL, and so the `Host` header, keeps the agency domain, e.g. `127.0.0.1` with
