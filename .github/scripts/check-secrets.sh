@@ -74,6 +74,9 @@ check() {
   find_text "OpenAI or Anthropic key" 'sk-(proj-|ant-)[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{32,}'
   find_text "Slack token" 'xox[abeprs]-[0-9A-Za-z-]{10,}'
   find_text "ImageKit private key" 'private_[A-Za-z0-9+/]{20,}='
+  # base64 of 32 bytes: the backend's master secret, APP_KEY.
+  find_text "Laravel APP_KEY" 'base64:[A-Za-z0-9+/]{43}='
+  find_text "app key" 'CUSTOMER_API_KEY=[A-Za-z0-9+/=_.-]{8,}'
   find_text "sign-in token" 'eyJ[A-Za-z0-9_-]{15,}\.eyJ[A-Za-z0-9_-]{15,}|[0-9]+\|[A-Za-z0-9]{40,}'
   find_text "password in a web address" '://[^]/ :@"'"'"'$<>{}[]+:[^]/ :@"'"'"'$<>{}[]+@' '^\.claude/'
   # Written-out passwords and keys. Tests use made-up ones, and .claude/ holds other people's docs.
