@@ -54,3 +54,26 @@ TODO.md
 API.md
 
 prompt.md
+
+# Sensitive files (never committed, .ai/rules/github.md: Never push sensitive data)
+.env
+.env.*
+!.env.example
+!.env.sample
+.envrc
+key.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.p8
+*.pem
+*.key
+*.cer
+*.mobileprovision
+*.provisionprofile
+*service-account*.json
+*service_account*.json
+*serviceAccount*.json
+*adminsdk*.json
+.claude/settings.local.json
