@@ -58,7 +58,7 @@ env:
   FLUTTER_VERSION: '3.50.3'
   FLUTTER_CHANNEL: stable
   # The agency the web landing page reads (app-config and listings), over HTTPS.
-  LANDING_AGENCY_DOMAIN: dumaguete.devv-travels.world
+  LANDING_AGENCY_DOMAIN: 360degrees.devv-travels.world
 
 jobs:
   checks:
@@ -149,11 +149,19 @@ jobs:
       # The web target is the landing page (lib/main_landing.dart), not the customer app.
       # --wasm: smaller first load (docs/adr/0006); its loader falls back to the JS build in
       # browsers without WasmGC.
+      # Only the build that gets deployed has the app key (repository secret CUSTOMER_API_KEY,
+      # README.md). Passed through env, never inlined, so its value can't run as shell code.
       - name: Build the landing page
-        run: >-
-          flutter build web --release --wasm
-          -t lib/main_landing.dart
-          --dart-define=AGENCY_DOMAIN=${{ env.LANDING_AGENCY_DOMAIN }}
+        env:
+          CUSTOMER_API_KEY: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.CUSTOMER_API_KEY || '' }}
+        run: |
+          if [ "$GITHUB_REF" = refs/heads/main ] && [ -z "$CUSTOMER_API_KEY" ]; then
+            echo "::warning title=No app key::Add the CUSTOMER_API_KEY repository secret: the live API refuses requests without it, so this build shows no listings."
+          fi
+          flutter build web --release --wasm \
+            -t lib/main_landing.dart \
+            --dart-define=AGENCY_DOMAIN="$LANDING_AGENCY_DOMAIN" \
+            --dart-define=CUSTOMER_API_KEY="$CUSTOMER_API_KEY"
 
       - name: Upload web build
         uses: actions/upload-artifact@v4

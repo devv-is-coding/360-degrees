@@ -15,7 +15,7 @@ It talks only to the agency's own REST API, on the travel-agency platform (the `
 | Store name | 360 Degrees Travel & Tours |
 | Name under the icon | 360 Degrees |
 | Android application id, iOS bundle id | `world.devvtravels.dumaguete` |
-| Agency API | `https://dumaguete.devv-travels.world/api/v1/` (live), `http://dumaguete.localhost:8000/api/v1/` (local Docker stack) |
+| Agency API | `https://360degrees.devv-travels.world/api/v1/` (live), `http://dumaguete.localhost:8000/api/v1/` (local Docker stack) |
 
 ## Getting started
 
@@ -37,6 +37,7 @@ The app is told which agency to talk to with `--dart-define`s; it refuses to sta
 |---|---|
 | `AGENCY_DOMAIN` | Required. The agency's host, with its port if any, no scheme or path |
 | `API_SCHEME` | `https` (default), or `http` for the local Docker stack |
+| `CUSTOMER_API_KEY` | The key the API asks for, sent as `X-App-Key`. The live API refuses requests without it; a local stack with no key set ignores it. Never commit it, and never use the backend's own `APP_KEY` here: that is its master secret |
 | `DEV_CONNECT_HOST` | Debug and profile builds only. The host the connection is opened to, while requests keep the agency domain |
 
 A release build refuses `API_SCHEME=http` and `DEV_CONNECT_HOST`.
@@ -48,11 +49,13 @@ adb reverse tcp:8000 tcp:8000
 flutter run -d <device-id> --dart-define=AGENCY_DOMAIN=dumaguete.localhost:8000 --dart-define=API_SCHEME=http --dart-define=DEV_CONNECT_HOST=127.0.0.1
 ```
 
-Against the live API:
+Against the live API, copy `.env.example` to `.env` (gitignored), fill in the agency's domain and the key there, then:
 
 ```sh
-flutter run -d <device-id> --dart-define=AGENCY_DOMAIN=dumaguete.devv-travels.world
+flutter run -d <device-id> --dart-define-from-file=.env
 ```
+
+The key keeps casual callers out, nothing more: anyone can read it out of the app or the landing page. What protects a customer's data is signing in.
 
 `flutter clean` also deletes the generated localizations in `lib/l10n/`: run `flutter gen-l10n` after it.
 
@@ -71,13 +74,13 @@ Run it in Chrome against the local Docker stack (the API allows any origin), or 
 
 ```sh
 flutter run -d chrome -t lib/main_landing.dart --dart-define=AGENCY_DOMAIN=dumaguete.localhost:8000 --dart-define=API_SCHEME=http
-flutter run -d chrome -t lib/main_landing.dart --dart-define=AGENCY_DOMAIN=dumaguete.devv-travels.world
+flutter run -d chrome -t lib/main_landing.dart --dart-define-from-file=.env
 ```
 
 Build it as CI does:
 
 ```sh
-flutter build web --release --wasm -t lib/main_landing.dart --dart-define=AGENCY_DOMAIN=dumaguete.devv-travels.world
+flutter build web --release --wasm -t lib/main_landing.dart --dart-define-from-file=.env
 ```
 
 What keeps it fast (check it again with a release build after changing any of these):
@@ -93,7 +96,9 @@ CI deploys every push to `main` to Cloudflare Pages (free plan, [ADR 0004](docs/
 2. Create an API token with the permission *Account, Cloudflare Pages, Edit*.
 3. Add the repository secrets `CLOUDFLARE_API_TOKEN` (the token) and `CLOUDFLARE_ACCOUNT_ID` (the account id from the dashboard's sidebar).
 
-Until both secrets exist, the deploy job skips with a notice instead of failing.
+4. Add the repository secret `CUSTOMER_API_KEY` (the backend's value of the same name). Without it the page builds, but shows no listings.
+
+Until the two Cloudflare secrets exist, the deploy job skips with a notice instead of failing.
 
 The site icons in `web/` come from `assets/branding/logo_source.png`: after changing it or `flutter_launcher_icons.yaml`, run `dart run flutter_launcher_icons`.
 

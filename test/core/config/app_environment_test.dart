@@ -110,6 +110,44 @@ void main() {
     });
   });
 
+  group('AppEnvironment app key', () {
+    AppEnvironment withKey(String? appKey) => AppEnvironment.fromValues(
+      agencyDomain: 'agency.example',
+      appKey: appKey,
+      isRelease: true,
+    );
+
+    test('is kept as given, and may be missing', () {
+      expect(withKey('test-app-key').appKey, 'test-app-key');
+      expect(withKey(null).appKey, isNull);
+    });
+
+    test('refuses the backend master key and values a header cannot hold', () {
+      for (final key in [
+        'base64:bWFkZS11cA==',
+        'BASE64:bWFkZS11cA==',
+        'made up',
+        'made-up\n',
+        'made-üp',
+        '',
+      ]) {
+        expect(() => withKey(key), throwsArgumentError, reason: key);
+      }
+    });
+
+    test('never appears in the error', () {
+      for (final key in ['base64:bWFkZS11cA==', 'made up']) {
+        try {
+          withKey(key);
+          fail('accepted $key');
+        } on ArgumentError catch (error) {
+          expect(error.toString(), isNot(contains(key)));
+          expect(error.toString(), contains('CUSTOMER_API_KEY'));
+        }
+      }
+    });
+  });
+
   group('AppEnvironment.fromDefines', () {
     // `flutter test` runs without --dart-define, so AGENCY_DOMAIN is unset here.
     test('missing domain throws StateError', () {

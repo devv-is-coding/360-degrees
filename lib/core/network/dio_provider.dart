@@ -4,6 +4,7 @@ import 'package:dgte_degrees/core/auth/session_controller.dart';
 import 'package:dgte_degrees/core/auth/session_state.dart';
 import 'package:dgte_degrees/core/config/app_environment_provider.dart';
 import 'package:dgte_degrees/core/network/api_log_interceptor.dart';
+import 'package:dgte_degrees/core/network/app_key_interceptor.dart';
 import 'package:dgte_degrees/core/network/dev_connection.dart';
 import 'package:dgte_degrees/core/network/rate_limit_interceptor.dart';
 import 'package:dio/dio.dart';
@@ -16,7 +17,7 @@ part 'dio_provider.g.dart';
 const int _isolateParseThreshold = 50 * 1024;
 
 /// The configured [Dio] behind [ApiClient]: the agency's API base, JSON, bounded timeouts,
-/// the session token, the 429 policy, and in debug the dev connection and a call log.
+/// the app key, the session token, the 429 policy, and in debug the dev connection and a call log.
 /// Nothing outside `lib/core/network` uses it directly.
 @Riverpod(keepAlive: true)
 Dio dio(Ref ref) {
@@ -28,13 +29,19 @@ Dio dio(Ref ref) {
       sendTimeout: const Duration(seconds: 30),
       receiveTimeout: const Duration(seconds: 30),
       // No default Content-Type: dio sets `application/json` on a request with a JSON body
-      // only (docs/API.md, *Headers*). On a GET it would make a browser send a CORS preflight
-      // before every request on the web landing page.
+      // only (docs/API.md, *Headers*). A GET has none, so it asks a browser for no more than it
+      // must: in a build without an app key, the web landing page needs no CORS preflight.
     ),
   );
   dio.transformer = FusedTransformer(
     contentLengthIsolateThreshold: _isolateParseThreshold,
   );
+  final appKey = env.appKey;
+  if (appKey != null) {
+    dio.interceptors.add(
+      AppKeyInterceptor(apiBase: env.apiBase, appKey: appKey),
+    );
+  }
   dio.interceptors
     ..add(
       AuthInterceptor(

@@ -1,6 +1,6 @@
 # Develop against the local Docker backend first
 
-The app is built and tested against the tenant-platform repository's local Docker stack (`http://dumaguete.localhost:8000/api/v1/`) first, and pointed at the live domain (`https://dumaguete.devv-travels.world`) only at release hardening. When this was decided (2026-12-13), every live agency API answered `500 Server Error` while the local stack answered correctly, and the local stack can be reset and seeded at will.
+The app is built and tested against the tenant-platform repository's local Docker stack (`http://dumaguete.localhost:8000/api/v1/`) first, and pointed at the live domain (`https://360degrees.devv-travels.world`) only at release hardening. When this was decided (2026-12-13), every live agency API answered `500 Server Error` while the local stack answered correctly (live answers since 2026-12-19), and the local stack can be reset and seeded at will.
 
 A phone or emulator cannot resolve `*.localhost` on the development PC. In debug and profile builds (never release), the app's HTTP connection can therefore be pointed at another host (`DEV_CONNECT_HOST=127.0.0.1`, with `adb reverse tcp:8000 tcp:8000`) while the URL, and so the `Host` header, keeps the agency's domain, which the local proxy routes by. Release builds refuse plain HTTP and this override.
 
