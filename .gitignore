@@ -77,3 +77,6 @@ key.properties
 *serviceAccount*.json
 *adminsdk*.json
 .claude/settings.local.json
+
+# Cloudflare upload tool, local state
+.wrangler/

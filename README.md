@@ -90,15 +90,17 @@ What keeps it fast (check it again with a release build after changing any of th
 - The first frame draws only the header and hero; the other sections follow in the next one.
 - The echoing rings share one clock of 30 steps a second and rest out of sight, so an idle page does almost nothing.
 
-CI deploys every push to `main` to Cloudflare Pages (free plan, [ADR 0004](docs/adr/0004-free-forever-services.md)), at `https://360-degrees.pages.dev`. Set up once, in the Cloudflare dashboard and the GitHub repository:
+CI deploys every push to `main` to Cloudflare Pages (free plan, [ADR 0004](docs/adr/0004-free-forever-services.md)), at `https://360-degrees.devv-travels.world` (and `https://360-degrees-travel.pages.dev`; `360-degrees.pages.dev` belongs to another company). Set up once, in the Cloudflare dashboard and the GitHub repository:
 
-1. Create a Pages project named `360-degrees` with *Direct Upload* (upload any placeholder file to create it).
+1. Create a Pages project named `360-degrees-travel` with *Direct Upload* (upload any placeholder file to create it).
 2. Create an API token with the permission *Account, Cloudflare Pages, Edit*.
 3. Add the repository secrets `CLOUDFLARE_API_TOKEN` (the token) and `CLOUDFLARE_ACCOUNT_ID` (the account id from the dashboard's sidebar).
 
-4. Add the repository secret `CUSTOMER_API_KEY` (the backend's value of the same name). Without it the page builds, but shows no listings.
+4. Add the repository secret `CUSTOMER_API_KEY` (the backend's value of the same name). Without it the page would show no listings, so it isn't deployed.
 
-Until the two Cloudflare secrets exist, the deploy job skips with a notice instead of failing.
+Until all three secrets exist, the deploy job skips with a warning instead of failing.
+
+The address `360-degrees.devv-travels.world` is a custom domain of the Pages project, with a CNAME record at the DNS provider (Spaceship) pointing to `360-degrees-travel.pages.dev`. Never add a record under the backend's name (such as `get.360degrees`) unless `360degrees` has its own A record: the domain's catch-all record then stops covering `360degrees`, and the API goes down.
 
 The site icons in `web/` come from `assets/branding/logo_source.png`: after changing it or `flutter_launcher_icons.yaml`, run `dart run flutter_launcher_icons`.
 
