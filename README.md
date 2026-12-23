@@ -66,6 +66,17 @@ The app uses the platform's Firebase project, `devv-travels`. Its config files (
 - Crashlytics reports crashes from profile and release builds only; debug builds send nothing.
 - App Check uses Play Integrity and App Attest in release builds. Debug builds use the debug provider, which prints a debug token to the device log (`DebugAppCheckProvider`); register it in the Firebase console (App Check, *Manage debug tokens*) once App Check is enforced.
 
+#### Google sign-in
+
+"Continue with Google" is hidden until the build is told it can work, because Google only accepts an app whose signing key it knows. To switch it on:
+
+1. Get the SHA-1 of the key the build is signed with: `cd android && ./gradlew signingReport` (`Variant: debug` for `flutter run`; for the store, the app signing key in the Play Console).
+2. Firebase console, project `devv-travels`: *Project settings*, *General*, *Your apps*, the Android app `world.devvtravels.dumaguete`, *Add fingerprint*. In *Authentication*, *Sign-in method*, Google must be enabled.
+3. Download `google-services.json` there and put it in `android/app/`.
+4. Add `--dart-define=GOOGLE_SIGN_IN=true` to the run or build command.
+
+It is on Android only for now.
+
 ### The web landing page
 
 The web build is the landing page, a second entry point (`lib/main_landing.dart`) that reuses the app's API layer and branding ([ADR 0006](docs/adr/0006-landing-page-in-flutter-web.md)). It reads the agency's app config, its newest tour, hotel and visa listing, and their photos and reviews (one request per listing, `GET listings/{slug}`). Each of the three trip cards shows its listing's featured photo, or a plain coloured box without one. When the API can't be reached the page still shows, in the 360 Degrees logo colours. It needs no Firebase and no sign-in.

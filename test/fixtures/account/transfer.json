@@ -1,0 +1,14 @@
+{
+  "data": {
+    "token": "31|Qx8",
+    "transfer": {
+      "id": 7,
+      "status": "pending",
+      "from_agency": { "name": "Dumaguete Branch" },
+      "to_agency": { "name": "Tanjay Branch" },
+      "requested_at": "2026-12-12T03:15:00+00:00",
+      "decided_at": null,
+      "decline_reason": null
+    }
+  }
+}
