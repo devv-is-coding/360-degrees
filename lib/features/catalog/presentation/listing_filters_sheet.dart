@@ -124,12 +124,16 @@ class _ListingFiltersSheetState extends ConsumerState<ListingFiltersSheet> {
     final l10n = AppLocalizations.of(context);
     final from = _from;
     return SingleChildScrollView(
-      // Above the keyboard while it is open.
+      // Above the keyboard while it is open, and above the phone's own buttons.
       padding: EdgeInsets.fromLTRB(
         16,
         0,
         16,
-        16 + MediaQuery.viewInsetsOf(context).bottom,
+        16 +
+            math.max(
+              MediaQuery.viewInsetsOf(context).bottom,
+              MediaQuery.viewPaddingOf(context).bottom,
+            ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -160,8 +164,6 @@ class _ListingFiltersSheetState extends ConsumerState<ListingFiltersSheet> {
               decoration: InputDecoration(
                 labelText: l10n.catalogPlace,
                 helperText: l10n.catalogPlaceHelp,
-                helperMaxLines: 3,
-                border: const OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 16),
@@ -223,8 +225,6 @@ class _PriceField extends StatelessWidget {
       labelText: label,
       prefixText: '$symbol ',
       errorText: error,
-      errorMaxLines: 3,
-      border: const OutlineInputBorder(),
     ),
   );
 }

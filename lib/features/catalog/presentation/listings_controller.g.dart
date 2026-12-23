@@ -17,7 +17,8 @@ final listingsControllerProvider = ListingsControllerFamily._();
 /// The listings a query asks for, page by page. Each query has its own, so an answer to an
 /// earlier filter can never land in a later one's list.
 final class ListingsControllerProvider
-    extends $AsyncNotifierProvider<ListingsController, ListingFeed> {
+    extends
+        $AsyncNotifierProvider<ListingsController, PagedFeed<ListingSummary>> {
   /// The listings a query asks for, page by page. Each query has its own, so an answer to an
   /// earlier filter can never land in a later one's list.
   ListingsControllerProvider._({
@@ -57,7 +58,7 @@ final class ListingsControllerProvider
 }
 
 String _$listingsControllerHash() =>
-    r'e88fa9c13b12d8fe17f29a38a54e2f2b5456e614';
+    r'3885f62f5183c0c81ed54a029cc1eab027ed156c';
 
 /// The listings a query asks for, page by page. Each query has its own, so an answer to an
 /// earlier filter can never land in a later one's list.
@@ -66,9 +67,9 @@ final class ListingsControllerFamily extends $Family
     with
         $ClassFamilyOverride<
           ListingsController,
-          AsyncValue<ListingFeed>,
-          ListingFeed,
-          FutureOr<ListingFeed>,
+          AsyncValue<PagedFeed<ListingSummary>>,
+          PagedFeed<ListingSummary>,
+          FutureOr<PagedFeed<ListingSummary>>,
           ListingQuery
         > {
   ListingsControllerFamily._()
@@ -93,20 +94,29 @@ final class ListingsControllerFamily extends $Family
 /// The listings a query asks for, page by page. Each query has its own, so an answer to an
 /// earlier filter can never land in a later one's list.
 
-abstract class _$ListingsController extends $AsyncNotifier<ListingFeed> {
+abstract class _$ListingsController
+    extends $AsyncNotifier<PagedFeed<ListingSummary>> {
   late final _$args = ref.$arg as ListingQuery;
   ListingQuery get query => _$args;
 
-  FutureOr<ListingFeed> build(ListingQuery query);
+  FutureOr<PagedFeed<ListingSummary>> build(ListingQuery query);
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref = this.ref as $Ref<AsyncValue<ListingFeed>, ListingFeed>;
+    final ref =
+        this.ref
+            as $Ref<
+              AsyncValue<PagedFeed<ListingSummary>>,
+              PagedFeed<ListingSummary>
+            >;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<AsyncValue<ListingFeed>, ListingFeed>,
-              AsyncValue<ListingFeed>,
+              AnyNotifier<
+                AsyncValue<PagedFeed<ListingSummary>>,
+                PagedFeed<ListingSummary>
+              >,
+              AsyncValue<PagedFeed<ListingSummary>>,
               Object?,
               Object?
             >;

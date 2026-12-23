@@ -1,25 +1,33 @@
-import 'package:dgte_degrees/features/catalog/data/itinerary_stop.dart';
+import 'package:dgte_degrees/features/catalog/data/itinerary.dart';
+import 'package:dgte_degrees/features/catalog/data/map_stop.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_dates.dart';
+import 'package:dgte_degrees/features/catalog/presentation/listing_map.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_section.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// A tour's [stops] in order, with the days spent at each.
+/// Where a tour goes: a map, when the agency's plan has one, then the stops in order with the
+/// days spent at each.
 class ListingItinerary extends StatelessWidget {
-  const ListingItinerary({required this.stops, super.key});
+  const ListingItinerary({required this.itinerary, super.key});
 
-  final List<ItineraryStop> stops;
+  final Itinerary itinerary;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final mapStops = MapStop.of(itinerary);
     final locale = Localizations.localeOf(context).toString();
     return ListingSection(
       title: l10n.listingItinerary,
       child: Column(
         children: [
-          for (final (i, stop) in stops.indexed)
+          if (mapStops.isNotEmpty) ...[
+            ListingMap(stops: mapStops),
+            const SizedBox(height: 4),
+          ],
+          for (final (i, stop) in itinerary.stops.indexed)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: Row(

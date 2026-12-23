@@ -45,6 +45,13 @@ abstract class ListingQuery with _$ListingQuery {
     );
   }
 
+  /// This query for tours that stop at [place]; null for any place. A stay or a visa has no
+  /// stops, so looking for a place shows tours.
+  ListingQuery withPlace(String? place) => copyWith(
+    type: place == null || coversTours ? type : ListingType.tour,
+    locality: place,
+  );
+
   /// This query with its type and order, and no filter.
   ListingQuery withoutFilters() => ListingQuery(type: type, sort: sort);
 

@@ -1,3 +1,4 @@
+import 'package:dgte_degrees/app/theme/app_palette.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_option.dart';
 import 'package:dgte_degrees/features/catalog/data/option_availability.dart';
 import 'package:dgte_degrees/features/catalog/data/option_stock.dart';
@@ -10,6 +11,7 @@ class OptionTile extends StatelessWidget {
     required this.option,
     required this.stock,
     required this.nights,
+    this.action,
     super.key,
   });
 
@@ -21,6 +23,9 @@ class OptionTile extends StatelessWidget {
   /// How long a stay the customer picked; null before they do.
   final int? nights;
 
+  /// What can be done with it, at its end.
+  final Widget? action;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -28,34 +33,55 @@ class OptionTile extends StatelessWidget {
     final description = option.description;
     final price = option.price.formatted;
     final status = _status(l10n);
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(option.name, style: theme.textTheme.titleMedium),
-          if (description != null && description.isNotEmpty) Text(description),
-          const SizedBox(height: 4),
-          Wrap(
-            spacing: 16,
-            runSpacing: 4,
-            children: [
-              Text(
-                option.availability == OptionAvailability.nightly
-                    ? l10n.listingPerNight(price)
-                    : price,
-              ),
-              if (status != null)
-                Text(
-                  status,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-            ],
+    final details = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(option.name, style: theme.textTheme.titleMedium),
+        if (description != null && description.isNotEmpty) ...[
+          const SizedBox(height: 2),
+          Text(
+            description,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
           ),
         ],
-      ),
+        const SizedBox(height: 4),
+        Text(
+          option.availability == OptionAvailability.nightly
+              ? l10n.listingPerNight(price)
+              : price,
+          style: theme.textTheme.titleMedium?.copyWith(
+            color: theme.colorScheme.primary,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        if (status != null)
+          Text(
+            status,
+            style: theme.textTheme.labelLarge?.copyWith(
+              color: stock?.left == 0
+                  ? theme.colorScheme.error
+                  : AppPalette.of(context).gold,
+            ),
+          ),
+      ],
+    );
+    final action = this.action;
+    if (action == null) return details;
+    // Large text needs the whole width for the words.
+    if (MediaQuery.textScalerOf(context).scale(1) > 1.3) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [details, const SizedBox(height: 12), action],
+      );
+    }
+    return Row(
+      children: [
+        Expanded(child: details),
+        const SizedBox(width: 12),
+        action,
+      ],
     );
   }
 

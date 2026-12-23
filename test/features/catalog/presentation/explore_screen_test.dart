@@ -1,10 +1,18 @@
+import 'package:dgte_degrees/app/theme/app_palette.dart';
+import 'package:dgte_degrees/features/catalog/presentation/explore_hero.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_card.dart';
+import 'package:dgte_degrees/features/catalog/presentation/listing_photo.dart';
+import 'package:dgte_degrees/features/catalog/presentation/loved_listings.dart';
+import 'package:dgte_degrees/shared/widgets/brand_bar.dart';
+import 'package:dgte_degrees/shared/widgets/status_bar_shade.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../support/fake_api.dart';
 import '../../../support/fixtures.dart';
 import '../../../support/pump_app.dart';
+import '../../../support/real_fonts.dart';
+import '../../../support/whole_words.dart';
 
 const _next = 'https://dumaguete.devv-travels.world/api/v1/listings?page=2';
 
@@ -44,14 +52,78 @@ void main() {
 
     expect(find.byType(ListingCard), findsNWidgets(2));
     expect(find.text('Trip a'), findsOneWidget);
-    expect(find.text('Tour · 10–13 Mar 2027'), findsOneWidget);
+    expect(find.text('10–13 Mar 2027'), findsOneWidget);
+    expect(find.text('4 days'), findsOneWidget);
+    expect(find.text('Tour'), findsOneWidget);
     expect(find.text('Hotel stay'), findsOneWidget);
     expect(find.text('from ₱1,299.00'), findsNWidgets(2));
     // Only the listing someone has reviewed has a rating.
-    expect(find.text('4.5 (12)'), findsOneWidget);
+    expect(find.text('4.5'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(RegExp('Rated 4.5 out of 5, from 12 reviews')),
+      findsOneWidget,
+    );
     expect(
       api.requestsTo('GET', 'listings').single.headers,
       isNot(contains('authorization')),
+    );
+  });
+
+  testWidgets('opens with a heading, and the type chips stay while scrolling', (
+    tester,
+  ) async {
+    api.on('GET', 'listings', [
+      listingsPage([for (var i = 0; i < 10; i++) _item('$i')]),
+    ]);
+    await pumpApp(tester, api);
+    await tester.pumpAndSettle();
+
+    final heading = find.text('Explore the world together', findRichText: true);
+    expect(heading.hitTestable(), findsOneWidget);
+
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -900));
+    await tester.pumpAndSettle();
+
+    expect(heading.hitTestable(), findsNothing);
+    expect(
+      find.widgetWithText(ChoiceChip, 'All').hitTestable(),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('the heading keeps its words whole at 320 px and 200%', (
+    tester,
+  ) async {
+    await tester.runAsync(loadAppFonts);
+    api.on('GET', 'listings', [
+      listingsPage([_item('a')]),
+    ]);
+    await pumpApp(tester, api, size: const Size(320, 640), textScale: 2);
+    await tester.pumpAndSettle();
+
+    expectWholeWords(
+      tester,
+      find.text('Explore the world together', findRichText: true),
+    );
+  });
+
+  testWidgets('the filters clear the phone\'s own buttons', (tester) async {
+    api.on('GET', 'listings', [
+      listingsPage([_item('a')]),
+    ]);
+    await pumpApp(tester, api, size: const Size(400, 500));
+    tester.view.viewPadding = const FakeViewPadding(bottom: 48);
+    tester.view.padding = const FakeViewPadding(bottom: 48);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Filters'));
+    await tester.pumpAndSettle();
+
+    await tester.drag(find.byType(TextField).last, const Offset(0, -600));
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.getRect(find.widgetWithText(FilledButton, 'Show results')).bottom,
+      lessThanOrEqualTo(500 - 48),
     );
   });
 
@@ -122,6 +194,150 @@ void main() {
     expect(lastQuery()['type'], 'hotel');
     expect(find.text('Trip hotel'), findsOneWidget);
     expect(find.text('Trip all'), findsNothing);
+  });
+
+  testWidgets('searching looks for tours by place, and clearing ends it', (
+    tester,
+  ) async {
+    api.answer(
+      'GET',
+      'listings',
+      (r) => listingsPage([_item(r.uri.queryParameters['locality'] ?? 'all')]),
+    );
+    await pumpApp(tester, api);
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), ' Siquijor ');
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pumpAndSettle();
+    expect(lastQuery()['locality'], 'Siquijor');
+    expect(find.text('Trip Siquijor'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Clear search'));
+    await tester.pumpAndSettle();
+    expect(lastQuery(), isNot(contains('locality')));
+    expect(find.text('Siquijor'), findsNothing);
+  });
+
+  testWidgets('searching from the hotels looks for tours', (tester) async {
+    api.on('GET', 'listings', [
+      listingsPage([_item('a')]),
+    ]);
+    await pumpApp(tester, api);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Hotel stays'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Cebu');
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pumpAndSettle();
+    expect(lastQuery(), containsPair('type', 'tour'));
+    expect(lastQuery(), containsPair('locality', 'Cebu'));
+  });
+
+  testWidgets('the search field follows the place set in the filters', (
+    tester,
+  ) async {
+    api.on('GET', 'listings', [
+      listingsPage([_item('a')]),
+    ]);
+    await pumpApp(tester, api);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Filters'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.widgetWithText(TextField, 'Place'), 'Bohol');
+    await tester.tap(find.text('Show results'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(TextField, 'Bohol'), findsOneWidget);
+  });
+
+  testWidgets('well rated listings also show in a row, best first', (
+    tester,
+  ) async {
+    Map<String, Object?> rated(String slug, double average) => _item(slug, {
+      'rating': {'average': average, 'count': 3},
+    });
+    api.answer(
+      'GET',
+      'listings',
+      (r) => listingsPage([
+        rated('good', 4.2),
+        rated('poor', 3.1),
+        rated('best', 4.9),
+        rated('fine', 4),
+      ]),
+    );
+    await pumpApp(tester, api, size: const Size(900, 1600));
+    await tester.pumpAndSettle();
+    final row = find.byType(LovedListings);
+    double x(String slug) => tester
+        .getTopLeft(find.descendant(of: row, matching: find.text('Trip $slug')))
+        .dx;
+    expect(x('best'), lessThan(x('good')));
+    expect(x('good'), lessThan(x('fine')));
+    expect(
+      find.descendant(of: row, matching: find.text('Trip poor')),
+      findsNothing,
+    );
+
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Tours'));
+    await tester.pumpAndSettle();
+    expect(row, findsNothing);
+  });
+
+  testWidgets('the photo runs behind the status bar, the words do not', (
+    tester,
+  ) async {
+    api.on('GET', 'listings', [
+      listingsPage([for (var i = 0; i < 10; i++) _item('$i')]),
+    ]);
+    await pumpApp(tester, api);
+    tester.view.padding = const FakeViewPadding(top: 40);
+    tester.view.viewPadding = const FakeViewPadding(top: 40);
+    await tester.pumpAndSettle();
+    final photo = find.descendant(
+      of: find.byType(ExploreHero),
+      matching: find.byType(ListingPhoto),
+    );
+    expect(tester.getRect(photo).top, 0);
+    expect(tester.getRect(find.byType(BrandBar)).top, greaterThanOrEqualTo(40));
+
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -900));
+    await tester.pumpAndSettle();
+    expect(
+      tester.getRect(find.widgetWithText(ChoiceChip, 'All')).top,
+      greaterThanOrEqualTo(40),
+    );
+  });
+
+  testWidgets('scrolled words are hidden behind the status bar', (
+    tester,
+  ) async {
+    api.on('GET', 'listings', [
+      listingsPage([for (var i = 0; i < 10; i++) _item('$i')]),
+    ]);
+    await pumpApp(tester, api);
+    tester.view.padding = const FakeViewPadding(top: 40);
+    tester.view.viewPadding = const FakeViewPadding(top: 40);
+    await tester.pumpAndSettle();
+    final shade = find.descendant(
+      of: find.byType(StatusBarShade),
+      matching: find.byType(CustomPaint),
+    );
+    expect(shade, paintsNothing, reason: 'the photo shows whole at the top');
+
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -120));
+    await tester.pumpAndSettle();
+
+    // Its own top has scrolled away by as much as the strip has moved down.
+    final top = tester.getRect(shade).top;
+    expect(top, lessThan(-60));
+    expect(
+      shade,
+      paints..rect(
+        rect: Rect.fromLTWH(0, -top, 400, 40),
+        color: AppPalette.dark.paper,
+      ),
+    );
   });
 
   testWidgets('sorting asks for that order', (tester) async {
@@ -279,6 +495,26 @@ void main() {
 
     expect(find.text('Trip new'), findsOneWidget);
     expect(find.text('Trip old'), findsNothing);
+  });
+
+  testWidgets('pulling down without a connection keeps the list', (
+    tester,
+  ) async {
+    api.on('GET', 'listings', [
+      listingsPage([_item('old')]),
+      const FakeReply.connectionError(),
+    ]);
+    await pumpApp(tester, api);
+    await tester.pumpAndSettle();
+
+    await tester.fling(find.text('Trip old'), const Offset(0, 400), 1000);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Trip old'), findsOneWidget);
+    expect(
+      find.text("You're offline. Check your connection and try again."),
+      findsOneWidget,
+    );
   });
 
   testWidgets('without the catalog feature nothing is asked for', (
