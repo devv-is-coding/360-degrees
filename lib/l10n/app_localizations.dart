@@ -112,7 +112,7 @@ abstract class AppLocalizations {
   /// Bottom navigation tab: news from the agency.
   ///
   /// In en, this message translates to:
-  /// **'Notifications'**
+  /// **'Alerts'**
   String get tabNotifications;
 
   /// Bottom navigation tab: the customer's account and settings.
@@ -907,6 +907,12 @@ abstract class AppLocalizations {
   /// **'Check dates'**
   String get listingCheckDates;
 
+  /// Shown when the nights typed are more than can be checked at once
+  ///
+  /// In en, this message translates to:
+  /// **'Pick {most} nights or fewer to see what is left.'**
+  String listingTooManyNights(int most);
+
   /// The nights picked
   ///
   /// In en, this message translates to:
@@ -948,6 +954,1308 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{rating, plural, =1{1 star} other{{rating} stars}} out of 5'**
   String listingStars(int rating);
+
+  /// First part of the heading on Explore; exploreTitleEnd follows in another colour
+  ///
+  /// In en, this message translates to:
+  /// **'Explore the world'**
+  String get exploreTitle;
+
+  /// Google sign-in or changing the email failed for a reason the customer cannot act on
+  ///
+  /// In en, this message translates to:
+  /// **'That didn\'t work. Please try again shortly.'**
+  String get firebaseUnavailable;
+
+  /// The password given to change the email is wrong
+  ///
+  /// In en, this message translates to:
+  /// **'That password isn\'t right.'**
+  String get firebaseWrongPassword;
+
+  /// The new email is taken
+  ///
+  /// In en, this message translates to:
+  /// **'That email already has an account.'**
+  String get firebaseEmailInUse;
+
+  /// The new email was refused
+  ///
+  /// In en, this message translates to:
+  /// **'That email address doesn\'t look right.'**
+  String get firebaseInvalidEmail;
+
+  /// Firebase asks to slow down
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Wait a few minutes, then try again.'**
+  String get firebaseTooManyRequests;
+
+  /// Label of an email field
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get fieldEmail;
+
+  /// Label of a password field
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get fieldPassword;
+
+  /// Label of the new password field
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get fieldNewPassword;
+
+  /// Label of the current password field
+  ///
+  /// In en, this message translates to:
+  /// **'Current password'**
+  String get fieldCurrentPassword;
+
+  /// Label of the new email field
+  ///
+  /// In en, this message translates to:
+  /// **'New email'**
+  String get fieldNewEmail;
+
+  /// Label of the first name field
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get fieldFirstName;
+
+  /// Label of the middle name field
+  ///
+  /// In en, this message translates to:
+  /// **'Middle name (optional)'**
+  String get fieldMiddleName;
+
+  /// Label of the last name field
+  ///
+  /// In en, this message translates to:
+  /// **'Last name'**
+  String get fieldLastName;
+
+  /// Label of the contact number field
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number (optional)'**
+  String get fieldContactNumber;
+
+  /// Shown under an empty email field
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email'**
+  String get emailRequired;
+
+  /// Shown under an email field without a real address
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an email like name@example.com'**
+  String get emailMalformed;
+
+  /// Shown under an empty password field
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get passwordRequired;
+
+  /// What a new password needs: shown under the field, and as its error
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 12 characters, with capital and small letters, a number and a symbol'**
+  String get passwordRule;
+
+  /// Shown under an empty first name field
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your first name'**
+  String get firstNameRequired;
+
+  /// Shown under an empty last name field
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your last name'**
+  String get lastNameRequired;
+
+  /// Button that shows the password typed
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get passwordShow;
+
+  /// Button that hides the password typed
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get passwordHide;
+
+  /// Heading of the sign-in screen
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get signInHeading;
+
+  /// Button that signs in
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signInAction;
+
+  /// Link to the forgot password screen
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get signInForgot;
+
+  /// Button that signs in with Google
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get signInGoogle;
+
+  /// Before the link to sign up
+  ///
+  /// In en, this message translates to:
+  /// **'New here?'**
+  String get signInNew;
+
+  /// Link to the sign-up screen
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account'**
+  String get signUpLink;
+
+  /// Heading of the sign-up screen
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get signUpHeading;
+
+  /// Button that signs up
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get signUpAction;
+
+  /// Title of the forgot password screen
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot your password?'**
+  String get forgotTitle;
+
+  /// Above the email field on the forgot password screen
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the email you signed up with. We\'ll send a link to choose a new password.'**
+  String get forgotIntro;
+
+  /// Button that sends an email with a link
+  ///
+  /// In en, this message translates to:
+  /// **'Send the link'**
+  String get sendLink;
+
+  /// Button that returns to sign-in
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sign in'**
+  String get backToSignIn;
+
+  /// Title once a link has been sent
+  ///
+  /// In en, this message translates to:
+  /// **'Check your inbox'**
+  String get checkInbox;
+
+  /// Button that asks to move the account from another agency
+  ///
+  /// In en, this message translates to:
+  /// **'Ask to move here'**
+  String get moveAsk;
+
+  /// Link on the sign-in screen to a request to move that is waiting
+  ///
+  /// In en, this message translates to:
+  /// **'Your request to move here'**
+  String get moveCard;
+
+  /// Title of the screen that follows a request to move
+  ///
+  /// In en, this message translates to:
+  /// **'Moving here'**
+  String get moveTitle;
+
+  /// Title while the other agency decides
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {agency}'**
+  String movePending(String agency);
+
+  /// Explains a waiting request to move
+  ///
+  /// In en, this message translates to:
+  /// **'They decide whether your account can move to {agency}, and you\'ll get an email either way. Your bookings and payments with them stay with them.'**
+  String movePendingBody(String agency);
+
+  /// Button that reads the request again
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get moveCheckAgain;
+
+  /// Button that cancels the request to move
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw request'**
+  String get moveWithdraw;
+
+  /// Title of a declined request
+  ///
+  /// In en, this message translates to:
+  /// **'{agency} said no'**
+  String moveDeclined(String agency);
+
+  /// Shown when a declined request has no reason
+  ///
+  /// In en, this message translates to:
+  /// **'They kept your account. You can still use their app.'**
+  String get moveDeclinedBody;
+
+  /// The reason a request was declined
+  ///
+  /// In en, this message translates to:
+  /// **'Their reason: {reason}'**
+  String moveDeclinedReason(String reason);
+
+  /// Title of a withdrawn request
+  ///
+  /// In en, this message translates to:
+  /// **'Request withdrawn'**
+  String get moveCancelled;
+
+  /// Below the title of a withdrawn request
+  ///
+  /// In en, this message translates to:
+  /// **'Your account stays with {agency}.'**
+  String moveCancelledBody(String agency);
+
+  /// Title once the account may move
+  ///
+  /// In en, this message translates to:
+  /// **'You can sign in now'**
+  String get moveReleased;
+
+  /// Below the title once the account may move
+  ///
+  /// In en, this message translates to:
+  /// **'Your request has been decided. Sign in here with the same details to finish.'**
+  String get moveReleasedBody;
+
+  /// Title for a status the app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'Your request is being handled'**
+  String get moveUnknown;
+
+  /// Shown when there is no request
+  ///
+  /// In en, this message translates to:
+  /// **'No request to move'**
+  String get moveNone;
+
+  /// Button that closes a finished step
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// Heading of the account tab for a guest
+  ///
+  /// In en, this message translates to:
+  /// **'Your account'**
+  String get accountHeading;
+
+  /// Shown to a guest on the account tab
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to manage your details and see where you are signed in.'**
+  String get accountGuest;
+
+  /// Row and title of the profile screen
+  ///
+  /// In en, this message translates to:
+  /// **'Personal details'**
+  String get accountDetails;
+
+  /// Row and title of the change email screen
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get accountEmail;
+
+  /// Row and title of the change password screen
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get accountPassword;
+
+  /// Row and title of the devices screen
+  ///
+  /// In en, this message translates to:
+  /// **'Devices'**
+  String get accountDevices;
+
+  /// Row on the account tab, and title of the sheet, where the customer picks light or dark colours
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearance;
+
+  /// The app is light or dark as the phone is
+  ///
+  /// In en, this message translates to:
+  /// **'Same as your phone'**
+  String get appearanceSystem;
+
+  /// The app is always light
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get appearanceLight;
+
+  /// The app is always dark
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get appearanceDark;
+
+  /// Button that signs out
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get accountSignOut;
+
+  /// Button that deletes the account
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get accountDelete;
+
+  /// Title of the notice about an unconfirmed email
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your email'**
+  String get verifyTitle;
+
+  /// Body of that notice
+  ///
+  /// In en, this message translates to:
+  /// **'Open the link we sent to {email}.'**
+  String verifyBody(String email);
+
+  /// Button that sends the link again
+  ///
+  /// In en, this message translates to:
+  /// **'Send it again'**
+  String get verifyResend;
+
+  /// Button that saves a form
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// Shown once the details are saved
+  ///
+  /// In en, this message translates to:
+  /// **'Details saved'**
+  String get profileSaved;
+
+  /// Button that changes the password
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get passwordChange;
+
+  /// Button for a customer who signs in with Google, where a password is asked for
+  ///
+  /// In en, this message translates to:
+  /// **'No password yet? Get a link to set one'**
+  String get passwordSetLink;
+
+  /// Shown once the password changed
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed'**
+  String get passwordChanged;
+
+  /// Above the change email form
+  ///
+  /// In en, this message translates to:
+  /// **'You sign in with {email}. We\'ll send a link to the new address, and the change happens once you open it.'**
+  String emailChangeIntro(String email);
+
+  /// Once the link to a new email is sent
+  ///
+  /// In en, this message translates to:
+  /// **'Open the link we sent to {email}. Until then you keep signing in with {current}.'**
+  String emailChangeSent(String email, String current);
+
+  /// Marks the device in use
+  ///
+  /// In en, this message translates to:
+  /// **'This device'**
+  String get deviceCurrent;
+
+  /// When a device was last used
+  ///
+  /// In en, this message translates to:
+  /// **'Last used {time}'**
+  String deviceLastUsed(String time);
+
+  /// When a device signed in, if it was not used since
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in {time}'**
+  String deviceSignedInOn(String time);
+
+  /// Button that signs out every other device
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out other devices'**
+  String get devicesSignOutOthers;
+
+  /// Once other devices are signed out
+  ///
+  /// In en, this message translates to:
+  /// **'Signed out {count, plural, =1{1 device} other{{count} devices}}'**
+  String devicesSignedOut(int count);
+
+  /// Title of the question before deleting
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get deleteTitle;
+
+  /// What deleting the account means
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll be signed out on every device. You can\'t sign up again with {email} unless the agency restores or clears this account.'**
+  String deleteBody(String email);
+
+  /// Button that cancels deleting
+  ///
+  /// In en, this message translates to:
+  /// **'Keep account'**
+  String get deleteKeep;
+
+  /// Button that deletes the account
+  ///
+  /// In en, this message translates to:
+  /// **'Delete for good'**
+  String get deleteConfirm;
+
+  /// What a screen reader says for a tour's map
+  ///
+  /// In en, this message translates to:
+  /// **'Map of the stops'**
+  String get listingMap;
+
+  /// The credit OpenStreetMap asks for on its map; don't translate the name
+  ///
+  /// In en, this message translates to:
+  /// **'© OpenStreetMap contributors'**
+  String get listingMapCredits;
+
+  /// Button on a listing's page that opens the booking form, and that form's title
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get bookAction;
+
+  /// Above the day a stay starts
+  ///
+  /// In en, this message translates to:
+  /// **'Check in'**
+  String get stayArrive;
+
+  /// Above the day a stay ends
+  ///
+  /// In en, this message translates to:
+  /// **'Check out'**
+  String get stayLeave;
+
+  /// How long a stay is, between its two days
+  ///
+  /// In en, this message translates to:
+  /// **'{nights, plural, =1{1 night} other{{nights} nights}}'**
+  String stayNights(int nights);
+
+  /// Button that puts the first of an option in the booking
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get bookAdd;
+
+  /// Button that opens the calendar on the booking form
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your nights'**
+  String get bookNights;
+
+  /// Shown when a stay is booked without its nights
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your nights first'**
+  String get bookNightsRequired;
+
+  /// Shown when the booking form is sent with nothing chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one option'**
+  String get bookNothingPicked;
+
+  /// Shown when more options are chosen than one booking takes
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{One booking takes up to {count} options}}'**
+  String bookTooManyOptions(int count);
+
+  /// Shown in place of the booking form when the listing has no options to book
+  ///
+  /// In en, this message translates to:
+  /// **'There\'s nothing to book here right now.'**
+  String get bookNothingToBook;
+
+  /// Label of the counter for how many of an option to book
+  ///
+  /// In en, this message translates to:
+  /// **'How many'**
+  String get bookQuantity;
+
+  /// Label of the counter for adults
+  ///
+  /// In en, this message translates to:
+  /// **'Adults'**
+  String get bookAdults;
+
+  /// Label of the counter for kids
+  ///
+  /// In en, this message translates to:
+  /// **'Kids'**
+  String get bookKids;
+
+  /// Screen reader label of a counter's plus button
+  ///
+  /// In en, this message translates to:
+  /// **'One more: {what}'**
+  String bookMore(String what);
+
+  /// Screen reader label of a counter's minus button
+  ///
+  /// In en, this message translates to:
+  /// **'One fewer: {what}'**
+  String bookFewer(String what);
+
+  /// Shown at an option when more are chosen than are left
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{None left} other{Only {count} left}}'**
+  String bookOnlyLeft(int count);
+
+  /// Label of a booking question that may be left empty
+  ///
+  /// In en, this message translates to:
+  /// **'{question} (optional)'**
+  String bookOptional(String question);
+
+  /// Shown under a required booking question left empty
+  ///
+  /// In en, this message translates to:
+  /// **'Answer this question'**
+  String get bookAnswerRequired;
+
+  /// Shown under a booking question that takes a number, when it is not one
+  ///
+  /// In en, this message translates to:
+  /// **'Give a number'**
+  String get bookAnswerNumber;
+
+  /// Button that answers a booking question with a date
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get bookPickDate;
+
+  /// Answer to a yes or no booking question
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get bookYes;
+
+  /// Answer to a yes or no booking question
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get bookNo;
+
+  /// Label of a total amount
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get bookTotal;
+
+  /// Button that sends the booking
+  ///
+  /// In en, this message translates to:
+  /// **'Book now'**
+  String get bookSend;
+
+  /// Under the booking form, when the agency takes card payments
+  ///
+  /// In en, this message translates to:
+  /// **'The agency confirms every booking. You can pay as soon as you\'ve booked.'**
+  String get bookPayNote;
+
+  /// Under the booking form, when the agency takes no card payments
+  ///
+  /// In en, this message translates to:
+  /// **'The agency confirms every booking. You pay at the agency.'**
+  String get bookPayAtAgencyNote;
+
+  /// Shown when it is not known whether a booking went through
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t tell whether this was booked. Try again without changing anything: you won\'t be booked twice. It shows under My bookings once it is there.'**
+  String get bookUnsure;
+
+  /// Shown briefly after booking
+  ///
+  /// In en, this message translates to:
+  /// **'Booked. The agency will confirm it.'**
+  String get bookSent;
+
+  /// Heading of the bookings tab
+  ///
+  /// In en, this message translates to:
+  /// **'My bookings'**
+  String get bookingsTitle;
+
+  /// Title of the bookings tab while there are none
+  ///
+  /// In en, this message translates to:
+  /// **'No bookings yet'**
+  String get bookingsEmptyTitle;
+
+  /// Under the title of the bookings tab while there are none
+  ///
+  /// In en, this message translates to:
+  /// **'What you book shows here, with what\'s left to pay.'**
+  String get bookingsEmpty;
+
+  /// Button on the empty bookings tab that opens Explore
+  ///
+  /// In en, this message translates to:
+  /// **'Find a trip'**
+  String get bookingsExplore;
+
+  /// A booking of several listings: the first one's name and how many others
+  ///
+  /// In en, this message translates to:
+  /// **'{name} and {count} more'**
+  String bookingMoreListings(String name, int count);
+
+  /// A booking's reference, shown under its name
+  ///
+  /// In en, this message translates to:
+  /// **'Booking {reference}'**
+  String bookingNumber(String reference);
+
+  /// When a booking was made
+  ///
+  /// In en, this message translates to:
+  /// **'Booked on {date}'**
+  String bookingMadeOn(String date);
+
+  /// Status of a booking the agency has not decided on
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for approval'**
+  String get bookingPending;
+
+  /// Status of a booking the agency has approved
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get bookingApproved;
+
+  /// Status of a booking the agency turned down
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get bookingRejected;
+
+  /// Status of a cancelled booking
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get bookingCancelled;
+
+  /// Status of a booking nobody paid or approved in time
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get bookingExpired;
+
+  /// Status of a trip or stay that has started
+  ///
+  /// In en, this message translates to:
+  /// **'Checked in'**
+  String get bookingCheckedIn;
+
+  /// Status of a trip or stay that is over
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get bookingCompleted;
+
+  /// Status of a trip or stay the customer did not come to
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get bookingNoShow;
+
+  /// Payment status of a booking
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid'**
+  String get bookingUnpaid;
+
+  /// Payment status of a booking
+  ///
+  /// In en, this message translates to:
+  /// **'Partly paid'**
+  String get bookingPartlyPaid;
+
+  /// Payment status of a booking, and the label of the amount paid
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get bookingPaid;
+
+  /// Payment status of a booking, and the label of the amount returned
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded'**
+  String get bookingRefunded;
+
+  /// Payment status of a booking
+  ///
+  /// In en, this message translates to:
+  /// **'Partly refunded'**
+  String get bookingPartlyRefunded;
+
+  /// Why a booking was turned down, in the agency's words
+  ///
+  /// In en, this message translates to:
+  /// **'The agency declined this booking: {reason}'**
+  String bookingRejectedWhy(String reason);
+
+  /// Shown on a booking turned down without a reason
+  ///
+  /// In en, this message translates to:
+  /// **'The agency declined this booking.'**
+  String get bookingRejectedNote;
+
+  /// Shown on an expired booking
+  ///
+  /// In en, this message translates to:
+  /// **'It wasn\'t paid or approved in time, so it was released.'**
+  String get bookingExpiredNote;
+
+  /// Title above a booking's options
+  ///
+  /// In en, this message translates to:
+  /// **'What you booked'**
+  String get bookingWhat;
+
+  /// How many of an option were booked
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} × {option}'**
+  String bookingLine(int quantity, String option);
+
+  /// Guests on a booking
+  ///
+  /// In en, this message translates to:
+  /// **'{adults, plural, =1{1 adult} other{{adults} adults}}'**
+  String bookingAdults(int adults);
+
+  /// Guests on a booking
+  ///
+  /// In en, this message translates to:
+  /// **'{adults, plural, =1{1 adult} other{{adults} adults}}, {kids, plural, =1{1 kid} other{{kids} kids}}'**
+  String bookingAdultsAndKids(int adults, int kids);
+
+  /// Label of the amount still owed on a booking
+  ///
+  /// In en, this message translates to:
+  /// **'Left to pay'**
+  String get bookingBalance;
+
+  /// The deadline to pay a booking or have it approved
+  ///
+  /// In en, this message translates to:
+  /// **'Held for you until {time}'**
+  String bookingHeldUntil(String time);
+
+  /// Time left to pay, a day or more
+  ///
+  /// In en, this message translates to:
+  /// **'{days} d {hours} h left'**
+  String bookingDaysLeft(int days, int hours);
+
+  /// Time left to pay, an hour or more
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min left'**
+  String bookingHoursLeft(int hours, int minutes);
+
+  /// Time left to pay, under an hour
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min left'**
+  String bookingMinutesLeft(int minutes);
+
+  /// Time left to pay, under a minute
+  ///
+  /// In en, this message translates to:
+  /// **'Less than a minute left'**
+  String get bookingMomentsLeft;
+
+  /// Shown when the time to pay has run out but the booking has not been released yet
+  ///
+  /// In en, this message translates to:
+  /// **'The hold is over, so this can go to someone else at any moment.'**
+  String get bookingHoldOver;
+
+  /// Button that opens Stripe's payment page
+  ///
+  /// In en, this message translates to:
+  /// **'Pay now'**
+  String get payNow;
+
+  /// Under the pay button
+  ///
+  /// In en, this message translates to:
+  /// **'Opens Stripe\'s secure page in your browser.'**
+  String get payOnStripe;
+
+  /// Shown in place of the pay button when the agency takes no card payments
+  ///
+  /// In en, this message translates to:
+  /// **'Pay at the agency. It shows here once they record it.'**
+  String get payAtAgency;
+
+  /// Shown after coming back from the payment page
+  ///
+  /// In en, this message translates to:
+  /// **'Checking for your payment…'**
+  String get payChecking;
+
+  /// Shown when no payment arrived shortly after coming back from the payment page
+  ///
+  /// In en, this message translates to:
+  /// **'No payment yet. If you did pay, it can take a minute: pull down to check again.'**
+  String get payNotYet;
+
+  /// Shown when a payment arrived
+  ///
+  /// In en, this message translates to:
+  /// **'Payment received. Thank you!'**
+  String get payArrived;
+
+  /// Shown when Stripe's page did not open
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t open the payment page.'**
+  String get payPageFailed;
+
+  /// Title above a booking's payments
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get paymentsTitle;
+
+  /// Shown when a booking's payments did not load
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load the payments.'**
+  String get paymentsFailed;
+
+  /// How a payment was made
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get paymentCash;
+
+  /// How a payment was made
+  ///
+  /// In en, this message translates to:
+  /// **'Card'**
+  String get paymentCard;
+
+  /// How a payment was made: through Stripe
+  ///
+  /// In en, this message translates to:
+  /// **'Card, online'**
+  String get paymentOnline;
+
+  /// How a payment was made
+  ///
+  /// In en, this message translates to:
+  /// **'Bank transfer'**
+  String get paymentTransfer;
+
+  /// A payment made in a way the app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get paymentOther;
+
+  /// Status of a payment
+  ///
+  /// In en, this message translates to:
+  /// **'On its way'**
+  String get paymentPending;
+
+  /// Status of a payment
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get paymentFailed;
+
+  /// Title above a booking's refund requests
+  ///
+  /// In en, this message translates to:
+  /// **'Refunds'**
+  String get refundsTitle;
+
+  /// Status of a refund request
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the agency'**
+  String get refundRequested;
+
+  /// Status of a refund request
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get refundApproved;
+
+  /// Status of a refund request
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get refundRejected;
+
+  /// Status of a refund that was paid out
+  ///
+  /// In en, this message translates to:
+  /// **'Returned'**
+  String get refundProcessed;
+
+  /// Status of a refund that could not be paid out yet
+  ///
+  /// In en, this message translates to:
+  /// **'Delayed'**
+  String get refundFailed;
+
+  /// Under a refund that could not be paid out yet
+  ///
+  /// In en, this message translates to:
+  /// **'It couldn\'t be paid out yet. The agency still owes you this.'**
+  String get refundFailedNote;
+
+  /// What the agency said about a refund request
+  ///
+  /// In en, this message translates to:
+  /// **'The agency: {reason}'**
+  String refundDecision(String reason);
+
+  /// Button that opens the refund form, and that form's title
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for a refund'**
+  String get refundAsk;
+
+  /// On the refund form
+  ///
+  /// In en, this message translates to:
+  /// **'The agency decides, and tells you how the money comes back. A full refund cancels the booking.'**
+  String get refundNote;
+
+  /// Shown in place of the refund form when the booking cannot be refunded
+  ///
+  /// In en, this message translates to:
+  /// **'There\'s nothing to refund on this booking right now.'**
+  String get refundNotNow;
+
+  /// Choice on the refund form: all that can be asked back
+  ///
+  /// In en, this message translates to:
+  /// **'Everything, {amount}'**
+  String refundAll(String amount);
+
+  /// Choice on the refund form
+  ///
+  /// In en, this message translates to:
+  /// **'Part of it'**
+  String get refundPart;
+
+  /// Label of the amount field on the refund form
+  ///
+  /// In en, this message translates to:
+  /// **'How much'**
+  String get refundAmount;
+
+  /// Shown under the amount field when it is empty or too much
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount up to {most}'**
+  String refundAmountRule(String most);
+
+  /// Label of the reason field on the refund form
+  ///
+  /// In en, this message translates to:
+  /// **'Why do you want it back?'**
+  String get refundReason;
+
+  /// Shown under an empty reason field
+  ///
+  /// In en, this message translates to:
+  /// **'Tell the agency why'**
+  String get refundReasonRequired;
+
+  /// Button that sends the refund request
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get refundSend;
+
+  /// Shown briefly after asking for a refund
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent. The agency will decide.'**
+  String get refundSent;
+
+  /// Button that cancels a booking
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel booking'**
+  String get cancelBooking;
+
+  /// Title of the dialog that asks before cancelling
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this booking?'**
+  String get cancelTitle;
+
+  /// In the dialog that asks before cancelling
+  ///
+  /// In en, this message translates to:
+  /// **'Your places are released straight away. This can\'t be undone.'**
+  String get cancelBody;
+
+  /// In the dialog that asks before cancelling a booking paid in full
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling doesn\'t return the {amount} you paid. Ask for a refund afterwards.'**
+  String cancelPaid(String amount);
+
+  /// In the dialog that asks before cancelling a partly paid booking
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling doesn\'t return the {amount} you paid. Contact the agency about it.'**
+  String cancelPartlyPaid(String amount);
+
+  /// Label of the reason field when cancelling
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (optional)'**
+  String get cancelReason;
+
+  /// Takes back the choice made for an optional booking question
+  ///
+  /// In en, this message translates to:
+  /// **'No answer'**
+  String get bookNoAnswer;
+
+  /// Tooltip of the button that takes back the date given for an optional booking question
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the date'**
+  String get bookClearDate;
+
+  /// Button that closes the cancel dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get cancelKeep;
+
+  /// Shown briefly after cancelling
+  ///
+  /// In en, this message translates to:
+  /// **'Booking cancelled.'**
+  String get cancelDone;
+
+  /// Row in the account tab that opens the customer's bookings, when there is no bookings tab
+  ///
+  /// In en, this message translates to:
+  /// **'My bookings'**
+  String get accountBookings;
+
+  /// Last word of the heading on Explore, after exploreTitle
+  ///
+  /// In en, this message translates to:
+  /// **'together'**
+  String get exploreTitleEnd;
+
+  /// Under the heading on Explore
+  ///
+  /// In en, this message translates to:
+  /// **'Find a tour, a hotel stay or help with your visa, and book it here.'**
+  String get exploreIntro;
+
+  /// Inside the search field on Explore; the API finds tours by the places they stop at
+  ///
+  /// In en, this message translates to:
+  /// **'Search tours by place'**
+  String get exploreSearch;
+
+  /// Tooltip of the button that empties the search field on Explore
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get exploreSearchClear;
+
+  /// Heading of the row of listings with good reviews
+  ///
+  /// In en, this message translates to:
+  /// **'Loved by travellers'**
+  String get exploreLoved;
+
+  /// Heading of the list on Explore while every type shows
+  ///
+  /// In en, this message translates to:
+  /// **'All trips and services'**
+  String get exploreAll;
+
+  /// How long a tour takes, on its card
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String catalogDays(int count);
+
+  /// Under the heading on the bookings tab
+  ///
+  /// In en, this message translates to:
+  /// **'See what is coming up, pay, and find your travel details.'**
+  String get bookingsIntro;
+
+  /// Shows the bookings still to come
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get bookingsUpcoming;
+
+  /// Shows the bookings that are over
+  ///
+  /// In en, this message translates to:
+  /// **'Past'**
+  String get bookingsPast;
+
+  /// Shows the bookings that were cancelled, rejected or expired
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get bookingsCancelled;
+
+  /// A group of bookings and how many are in it, once all are loaded
+  ///
+  /// In en, this message translates to:
+  /// **'{label} ({count})'**
+  String bookingsCount(String label, int count);
+
+  /// Shown under Upcoming when there are only other bookings
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing coming up'**
+  String get bookingsNoneUpcoming;
+
+  /// Shown under Past when it is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No past bookings'**
+  String get bookingsNonePast;
+
+  /// Shown under Cancelled when it is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No cancelled bookings'**
+  String get bookingsNoneCancelled;
+
+  /// How soon a booked stay starts
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Today} =1{Tomorrow} other{In {days} days}}'**
+  String bookingStartsIn(int days);
+
+  /// Title bar of one booking's page
+  ///
+  /// In en, this message translates to:
+  /// **'Your booking'**
+  String get bookingPageTitle;
+
+  /// Button on a booking card
+  ///
+  /// In en, this message translates to:
+  /// **'View details'**
+  String get bookingView;
+
+  /// Button on a booking card with something left to pay
+  ///
+  /// In en, this message translates to:
+  /// **'View and pay'**
+  String get bookingViewAndPay;
+
+  /// Title of the card with the ways to reach the agency
+  ///
+  /// In en, this message translates to:
+  /// **'Need help with a booking?'**
+  String get bookingHelpTitle;
+
+  /// Button that calls the agency
+  ///
+  /// In en, this message translates to:
+  /// **'Call {phone}'**
+  String bookingHelpCall(String phone);
+
+  /// Tapping to call or email the agency did nothing
+  ///
+  /// In en, this message translates to:
+  /// **'No app on this phone can open that.'**
+  String get bookingHelpFailed;
+
+  /// Button that writes to the agency
+  ///
+  /// In en, this message translates to:
+  /// **'Send an email'**
+  String get bookingHelpEmail;
 }
 
 class _AppLocalizationsDelegate

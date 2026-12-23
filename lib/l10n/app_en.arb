@@ -12,7 +12,7 @@
   "@tabBookings": {
     "description": "Bottom navigation tab: the customer's bookings."
   },
-  "tabNotifications": "Notifications",
+  "tabNotifications": "Alerts",
   "@tabNotifications": {
     "description": "Bottom navigation tab: news from the agency."
   },
@@ -751,6 +751,15 @@
   "@listingCheckDates": {
     "description": "Button that picks the nights of a stay"
   },
+  "listingTooManyNights": "Pick {most} nights or fewer to see what is left.",
+  "@listingTooManyNights": {
+    "description": "Shown when the nights typed are more than can be checked at once",
+    "placeholders": {
+      "most": {
+        "type": "int"
+      }
+    }
+  },
   "listingStay": "{dates} · {nights, plural, =1{1 night} other{{nights} nights}}",
   "@listingStay": {
     "description": "The nights picked",
@@ -799,5 +808,1084 @@
         "type": "int"
       }
     }
+  },
+  "exploreTitle": "Explore the world",
+  "@exploreTitle": {
+    "description": "First part of the heading on Explore; exploreTitleEnd follows in another colour"
+  },
+  "firebaseUnavailable": "That didn't work. Please try again shortly.",
+  "@firebaseUnavailable": {
+    "description": "Google sign-in or changing the email failed for a reason the customer cannot act on"
+  },
+  "firebaseWrongPassword": "That password isn't right.",
+  "@firebaseWrongPassword": {
+    "description": "The password given to change the email is wrong"
+  },
+  "firebaseEmailInUse": "That email already has an account.",
+  "@firebaseEmailInUse": {
+    "description": "The new email is taken"
+  },
+  "firebaseInvalidEmail": "That email address doesn't look right.",
+  "@firebaseInvalidEmail": {
+    "description": "The new email was refused"
+  },
+  "firebaseTooManyRequests": "Too many tries. Wait a few minutes, then try again.",
+  "@firebaseTooManyRequests": {
+    "description": "Firebase asks to slow down"
+  },
+  "fieldEmail": "Email",
+  "@fieldEmail": {
+    "description": "Label of an email field"
+  },
+  "fieldPassword": "Password",
+  "@fieldPassword": {
+    "description": "Label of a password field"
+  },
+  "fieldNewPassword": "New password",
+  "@fieldNewPassword": {
+    "description": "Label of the new password field"
+  },
+  "fieldCurrentPassword": "Current password",
+  "@fieldCurrentPassword": {
+    "description": "Label of the current password field"
+  },
+  "fieldNewEmail": "New email",
+  "@fieldNewEmail": {
+    "description": "Label of the new email field"
+  },
+  "fieldFirstName": "First name",
+  "@fieldFirstName": {
+    "description": "Label of the first name field"
+  },
+  "fieldMiddleName": "Middle name (optional)",
+  "@fieldMiddleName": {
+    "description": "Label of the middle name field"
+  },
+  "fieldLastName": "Last name",
+  "@fieldLastName": {
+    "description": "Label of the last name field"
+  },
+  "fieldContactNumber": "Mobile number (optional)",
+  "@fieldContactNumber": {
+    "description": "Label of the contact number field"
+  },
+  "emailRequired": "Enter your email",
+  "@emailRequired": {
+    "description": "Shown under an empty email field"
+  },
+  "emailMalformed": "Enter an email like name@example.com",
+  "@emailMalformed": {
+    "description": "Shown under an email field without a real address"
+  },
+  "passwordRequired": "Enter your password",
+  "@passwordRequired": {
+    "description": "Shown under an empty password field"
+  },
+  "passwordRule": "Use at least 12 characters, with capital and small letters, a number and a symbol",
+  "@passwordRule": {
+    "description": "What a new password needs: shown under the field, and as its error"
+  },
+  "firstNameRequired": "Enter your first name",
+  "@firstNameRequired": {
+    "description": "Shown under an empty first name field"
+  },
+  "lastNameRequired": "Enter your last name",
+  "@lastNameRequired": {
+    "description": "Shown under an empty last name field"
+  },
+  "passwordShow": "Show password",
+  "@passwordShow": {
+    "description": "Button that shows the password typed"
+  },
+  "passwordHide": "Hide password",
+  "@passwordHide": {
+    "description": "Button that hides the password typed"
+  },
+  "signInHeading": "Welcome back",
+  "@signInHeading": {
+    "description": "Heading of the sign-in screen"
+  },
+  "signInAction": "Sign in",
+  "@signInAction": {
+    "description": "Button that signs in"
+  },
+  "signInForgot": "Forgot password?",
+  "@signInForgot": {
+    "description": "Link to the forgot password screen"
+  },
+  "signInGoogle": "Continue with Google",
+  "@signInGoogle": {
+    "description": "Button that signs in with Google"
+  },
+  "signInNew": "New here?",
+  "@signInNew": {
+    "description": "Before the link to sign up"
+  },
+  "signUpLink": "Create an account",
+  "@signUpLink": {
+    "description": "Link to the sign-up screen"
+  },
+  "signUpHeading": "Create your account",
+  "@signUpHeading": {
+    "description": "Heading of the sign-up screen"
+  },
+  "signUpAction": "Create account",
+  "@signUpAction": {
+    "description": "Button that signs up"
+  },
+  "forgotTitle": "Forgot your password?",
+  "@forgotTitle": {
+    "description": "Title of the forgot password screen"
+  },
+  "forgotIntro": "Enter the email you signed up with. We'll send a link to choose a new password.",
+  "@forgotIntro": {
+    "description": "Above the email field on the forgot password screen"
+  },
+  "sendLink": "Send the link",
+  "@sendLink": {
+    "description": "Button that sends an email with a link"
+  },
+  "backToSignIn": "Back to sign in",
+  "@backToSignIn": {
+    "description": "Button that returns to sign-in"
+  },
+  "checkInbox": "Check your inbox",
+  "@checkInbox": {
+    "description": "Title once a link has been sent"
+  },
+  "moveAsk": "Ask to move here",
+  "@moveAsk": {
+    "description": "Button that asks to move the account from another agency"
+  },
+  "moveCard": "Your request to move here",
+  "@moveCard": {
+    "description": "Link on the sign-in screen to a request to move that is waiting"
+  },
+  "moveTitle": "Moving here",
+  "@moveTitle": {
+    "description": "Title of the screen that follows a request to move"
+  },
+  "movePending": "Waiting for {agency}",
+  "@movePending": {
+    "description": "Title while the other agency decides",
+    "placeholders": {
+      "agency": {
+        "type": "String"
+      }
+    }
+  },
+  "movePendingBody": "They decide whether your account can move to {agency}, and you'll get an email either way. Your bookings and payments with them stay with them.",
+  "@movePendingBody": {
+    "description": "Explains a waiting request to move",
+    "placeholders": {
+      "agency": {
+        "type": "String"
+      }
+    }
+  },
+  "moveCheckAgain": "Check again",
+  "@moveCheckAgain": {
+    "description": "Button that reads the request again"
+  },
+  "moveWithdraw": "Withdraw request",
+  "@moveWithdraw": {
+    "description": "Button that cancels the request to move"
+  },
+  "moveDeclined": "{agency} said no",
+  "@moveDeclined": {
+    "description": "Title of a declined request",
+    "placeholders": {
+      "agency": {
+        "type": "String"
+      }
+    }
+  },
+  "moveDeclinedBody": "They kept your account. You can still use their app.",
+  "@moveDeclinedBody": {
+    "description": "Shown when a declined request has no reason"
+  },
+  "moveDeclinedReason": "Their reason: {reason}",
+  "@moveDeclinedReason": {
+    "description": "The reason a request was declined",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "moveCancelled": "Request withdrawn",
+  "@moveCancelled": {
+    "description": "Title of a withdrawn request"
+  },
+  "moveCancelledBody": "Your account stays with {agency}.",
+  "@moveCancelledBody": {
+    "description": "Below the title of a withdrawn request",
+    "placeholders": {
+      "agency": {
+        "type": "String"
+      }
+    }
+  },
+  "moveReleased": "You can sign in now",
+  "@moveReleased": {
+    "description": "Title once the account may move"
+  },
+  "moveReleasedBody": "Your request has been decided. Sign in here with the same details to finish.",
+  "@moveReleasedBody": {
+    "description": "Below the title once the account may move"
+  },
+  "moveUnknown": "Your request is being handled",
+  "@moveUnknown": {
+    "description": "Title for a status the app does not know"
+  },
+  "moveNone": "No request to move",
+  "@moveNone": {
+    "description": "Shown when there is no request"
+  },
+  "done": "Done",
+  "@done": {
+    "description": "Button that closes a finished step"
+  },
+  "accountHeading": "Your account",
+  "@accountHeading": {
+    "description": "Heading of the account tab for a guest"
+  },
+  "accountGuest": "Sign in to manage your details and see where you are signed in.",
+  "@accountGuest": {
+    "description": "Shown to a guest on the account tab"
+  },
+  "accountDetails": "Personal details",
+  "@accountDetails": {
+    "description": "Row and title of the profile screen"
+  },
+  "accountEmail": "Email",
+  "@accountEmail": {
+    "description": "Row and title of the change email screen"
+  },
+  "accountPassword": "Password",
+  "@accountPassword": {
+    "description": "Row and title of the change password screen"
+  },
+  "accountDevices": "Devices",
+  "@accountDevices": {
+    "description": "Row and title of the devices screen"
+  },
+  "appearance": "Appearance",
+  "@appearance": {
+    "description": "Row on the account tab, and title of the sheet, where the customer picks light or dark colours"
+  },
+  "appearanceSystem": "Same as your phone",
+  "@appearanceSystem": {
+    "description": "The app is light or dark as the phone is"
+  },
+  "appearanceLight": "Light",
+  "@appearanceLight": {
+    "description": "The app is always light"
+  },
+  "appearanceDark": "Dark",
+  "@appearanceDark": {
+    "description": "The app is always dark"
+  },
+  "accountSignOut": "Sign out",
+  "@accountSignOut": {
+    "description": "Button that signs out"
+  },
+  "accountDelete": "Delete account",
+  "@accountDelete": {
+    "description": "Button that deletes the account"
+  },
+  "verifyTitle": "Confirm your email",
+  "@verifyTitle": {
+    "description": "Title of the notice about an unconfirmed email"
+  },
+  "verifyBody": "Open the link we sent to {email}.",
+  "@verifyBody": {
+    "description": "Body of that notice",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "verifyResend": "Send it again",
+  "@verifyResend": {
+    "description": "Button that sends the link again"
+  },
+  "save": "Save",
+  "@save": {
+    "description": "Button that saves a form"
+  },
+  "profileSaved": "Details saved",
+  "@profileSaved": {
+    "description": "Shown once the details are saved"
+  },
+  "passwordChange": "Change password",
+  "@passwordChange": {
+    "description": "Button that changes the password"
+  },
+  "passwordSetLink": "No password yet? Get a link to set one",
+  "@passwordSetLink": {
+    "description": "Button for a customer who signs in with Google, where a password is asked for"
+  },
+  "passwordChanged": "Password changed",
+  "@passwordChanged": {
+    "description": "Shown once the password changed"
+  },
+  "emailChangeIntro": "You sign in with {email}. We'll send a link to the new address, and the change happens once you open it.",
+  "@emailChangeIntro": {
+    "description": "Above the change email form",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "emailChangeSent": "Open the link we sent to {email}. Until then you keep signing in with {current}.",
+  "@emailChangeSent": {
+    "description": "Once the link to a new email is sent",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceCurrent": "This device",
+  "@deviceCurrent": {
+    "description": "Marks the device in use"
+  },
+  "deviceLastUsed": "Last used {time}",
+  "@deviceLastUsed": {
+    "description": "When a device was last used",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceSignedInOn": "Signed in {time}",
+  "@deviceSignedInOn": {
+    "description": "When a device signed in, if it was not used since",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "devicesSignOutOthers": "Sign out other devices",
+  "@devicesSignOutOthers": {
+    "description": "Button that signs out every other device"
+  },
+  "devicesSignedOut": "Signed out {count, plural, =1{1 device} other{{count} devices}}",
+  "@devicesSignedOut": {
+    "description": "Once other devices are signed out",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteTitle": "Delete your account?",
+  "@deleteTitle": {
+    "description": "Title of the question before deleting"
+  },
+  "deleteBody": "You'll be signed out on every device. You can't sign up again with {email} unless the agency restores or clears this account.",
+  "@deleteBody": {
+    "description": "What deleting the account means",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteKeep": "Keep account",
+  "@deleteKeep": {
+    "description": "Button that cancels deleting"
+  },
+  "deleteConfirm": "Delete for good",
+  "@deleteConfirm": {
+    "description": "Button that deletes the account"
+  },
+  "listingMap": "Map of the stops",
+  "@listingMap": {
+    "description": "What a screen reader says for a tour's map"
+  },
+  "listingMapCredits": "© OpenStreetMap contributors",
+  "@listingMapCredits": {
+    "description": "The credit OpenStreetMap asks for on its map; don't translate the name"
+  },
+  "bookAction": "Book",
+  "@bookAction": {
+    "description": "Button on a listing's page that opens the booking form, and that form's title"
+  },
+  "stayArrive": "Check in",
+  "@stayArrive": {
+    "description": "Above the day a stay starts"
+  },
+  "stayLeave": "Check out",
+  "@stayLeave": {
+    "description": "Above the day a stay ends"
+  },
+  "stayNights": "{nights, plural, =1{1 night} other{{nights} nights}}",
+  "@stayNights": {
+    "description": "How long a stay is, between its two days",
+    "placeholders": {
+      "nights": {
+        "type": "int"
+      }
+    }
+  },
+  "bookAdd": "Add",
+  "@bookAdd": {
+    "description": "Button that puts the first of an option in the booking"
+  },
+  "bookNights": "Pick your nights",
+  "@bookNights": {
+    "description": "Button that opens the calendar on the booking form"
+  },
+  "bookNightsRequired": "Pick your nights first",
+  "@bookNightsRequired": {
+    "description": "Shown when a stay is booked without its nights"
+  },
+  "bookNothingPicked": "Choose at least one option",
+  "@bookNothingPicked": {
+    "description": "Shown when the booking form is sent with nothing chosen"
+  },
+  "bookTooManyOptions": "{count, plural, other{One booking takes up to {count} options}}",
+  "@bookTooManyOptions": {
+    "description": "Shown when more options are chosen than one booking takes",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bookNothingToBook": "There's nothing to book here right now.",
+  "@bookNothingToBook": {
+    "description": "Shown in place of the booking form when the listing has no options to book"
+  },
+  "bookQuantity": "How many",
+  "@bookQuantity": {
+    "description": "Label of the counter for how many of an option to book"
+  },
+  "bookAdults": "Adults",
+  "@bookAdults": {
+    "description": "Label of the counter for adults"
+  },
+  "bookKids": "Kids",
+  "@bookKids": {
+    "description": "Label of the counter for kids"
+  },
+  "bookMore": "One more: {what}",
+  "@bookMore": {
+    "description": "Screen reader label of a counter's plus button",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "bookFewer": "One fewer: {what}",
+  "@bookFewer": {
+    "description": "Screen reader label of a counter's minus button",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "bookOnlyLeft": "{count, plural, =0{None left} other{Only {count} left}}",
+  "@bookOnlyLeft": {
+    "description": "Shown at an option when more are chosen than are left",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bookOptional": "{question} (optional)",
+  "@bookOptional": {
+    "description": "Label of a booking question that may be left empty",
+    "placeholders": {
+      "question": {
+        "type": "String"
+      }
+    }
+  },
+  "bookAnswerRequired": "Answer this question",
+  "@bookAnswerRequired": {
+    "description": "Shown under a required booking question left empty"
+  },
+  "bookAnswerNumber": "Give a number",
+  "@bookAnswerNumber": {
+    "description": "Shown under a booking question that takes a number, when it is not one"
+  },
+  "bookPickDate": "Pick a date",
+  "@bookPickDate": {
+    "description": "Button that answers a booking question with a date"
+  },
+  "bookYes": "Yes",
+  "@bookYes": {
+    "description": "Answer to a yes or no booking question"
+  },
+  "bookNo": "No",
+  "@bookNo": {
+    "description": "Answer to a yes or no booking question"
+  },
+  "bookTotal": "Total",
+  "@bookTotal": {
+    "description": "Label of a total amount"
+  },
+  "bookSend": "Book now",
+  "@bookSend": {
+    "description": "Button that sends the booking"
+  },
+  "bookPayNote": "The agency confirms every booking. You can pay as soon as you've booked.",
+  "@bookPayNote": {
+    "description": "Under the booking form, when the agency takes card payments"
+  },
+  "bookPayAtAgencyNote": "The agency confirms every booking. You pay at the agency.",
+  "@bookPayAtAgencyNote": {
+    "description": "Under the booking form, when the agency takes no card payments"
+  },
+  "bookUnsure": "We couldn't tell whether this was booked. Try again without changing anything: you won't be booked twice. It shows under My bookings once it is there.",
+  "@bookUnsure": {
+    "description": "Shown when it is not known whether a booking went through"
+  },
+  "bookSent": "Booked. The agency will confirm it.",
+  "@bookSent": {
+    "description": "Shown briefly after booking"
+  },
+  "bookingsTitle": "My bookings",
+  "@bookingsTitle": {
+    "description": "Heading of the bookings tab"
+  },
+  "bookingsEmptyTitle": "No bookings yet",
+  "@bookingsEmptyTitle": {
+    "description": "Title of the bookings tab while there are none"
+  },
+  "bookingsEmpty": "What you book shows here, with what's left to pay.",
+  "@bookingsEmpty": {
+    "description": "Under the title of the bookings tab while there are none"
+  },
+  "bookingsExplore": "Find a trip",
+  "@bookingsExplore": {
+    "description": "Button on the empty bookings tab that opens Explore"
+  },
+  "bookingMoreListings": "{name} and {count} more",
+  "@bookingMoreListings": {
+    "description": "A booking of several listings: the first one's name and how many others",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bookingNumber": "Booking {reference}",
+  "@bookingNumber": {
+    "description": "A booking's reference, shown under its name",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingMadeOn": "Booked on {date}",
+  "@bookingMadeOn": {
+    "description": "When a booking was made",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingPending": "Waiting for approval",
+  "@bookingPending": {
+    "description": "Status of a booking the agency has not decided on"
+  },
+  "bookingApproved": "Approved",
+  "@bookingApproved": {
+    "description": "Status of a booking the agency has approved"
+  },
+  "bookingRejected": "Declined",
+  "@bookingRejected": {
+    "description": "Status of a booking the agency turned down"
+  },
+  "bookingCancelled": "Cancelled",
+  "@bookingCancelled": {
+    "description": "Status of a cancelled booking"
+  },
+  "bookingExpired": "Expired",
+  "@bookingExpired": {
+    "description": "Status of a booking nobody paid or approved in time"
+  },
+  "bookingCheckedIn": "Checked in",
+  "@bookingCheckedIn": {
+    "description": "Status of a trip or stay that has started"
+  },
+  "bookingCompleted": "Completed",
+  "@bookingCompleted": {
+    "description": "Status of a trip or stay that is over"
+  },
+  "bookingNoShow": "Missed",
+  "@bookingNoShow": {
+    "description": "Status of a trip or stay the customer did not come to"
+  },
+  "bookingUnpaid": "Not paid",
+  "@bookingUnpaid": {
+    "description": "Payment status of a booking"
+  },
+  "bookingPartlyPaid": "Partly paid",
+  "@bookingPartlyPaid": {
+    "description": "Payment status of a booking"
+  },
+  "bookingPaid": "Paid",
+  "@bookingPaid": {
+    "description": "Payment status of a booking, and the label of the amount paid"
+  },
+  "bookingRefunded": "Refunded",
+  "@bookingRefunded": {
+    "description": "Payment status of a booking, and the label of the amount returned"
+  },
+  "bookingPartlyRefunded": "Partly refunded",
+  "@bookingPartlyRefunded": {
+    "description": "Payment status of a booking"
+  },
+  "bookingRejectedWhy": "The agency declined this booking: {reason}",
+  "@bookingRejectedWhy": {
+    "description": "Why a booking was turned down, in the agency's words",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingRejectedNote": "The agency declined this booking.",
+  "@bookingRejectedNote": {
+    "description": "Shown on a booking turned down without a reason"
+  },
+  "bookingExpiredNote": "It wasn't paid or approved in time, so it was released.",
+  "@bookingExpiredNote": {
+    "description": "Shown on an expired booking"
+  },
+  "bookingWhat": "What you booked",
+  "@bookingWhat": {
+    "description": "Title above a booking's options"
+  },
+  "bookingLine": "{quantity} × {option}",
+  "@bookingLine": {
+    "description": "How many of an option were booked",
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      },
+      "option": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingAdults": "{adults, plural, =1{1 adult} other{{adults} adults}}",
+  "@bookingAdults": {
+    "description": "Guests on a booking",
+    "placeholders": {
+      "adults": {
+        "type": "int"
+      }
+    }
+  },
+  "bookingAdultsAndKids": "{adults, plural, =1{1 adult} other{{adults} adults}}, {kids, plural, =1{1 kid} other{{kids} kids}}",
+  "@bookingAdultsAndKids": {
+    "description": "Guests on a booking",
+    "placeholders": {
+      "adults": {
+        "type": "int"
+      },
+      "kids": {
+        "type": "int"
+      }
+    }
+  },
+  "bookingBalance": "Left to pay",
+  "@bookingBalance": {
+    "description": "Label of the amount still owed on a booking"
+  },
+  "bookingHeldUntil": "Held for you until {time}",
+  "@bookingHeldUntil": {
+    "description": "The deadline to pay a booking or have it approved",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingDaysLeft": "{days} d {hours} h left",
+  "@bookingDaysLeft": {
+    "description": "Time left to pay, a day or more",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "bookingHoursLeft": "{hours} h {minutes} min left",
+  "@bookingHoursLeft": {
+    "description": "Time left to pay, an hour or more",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "bookingMinutesLeft": "{minutes} min left",
+  "@bookingMinutesLeft": {
+    "description": "Time left to pay, under an hour",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "bookingMomentsLeft": "Less than a minute left",
+  "@bookingMomentsLeft": {
+    "description": "Time left to pay, under a minute"
+  },
+  "bookingHoldOver": "The hold is over, so this can go to someone else at any moment.",
+  "@bookingHoldOver": {
+    "description": "Shown when the time to pay has run out but the booking has not been released yet"
+  },
+  "payNow": "Pay now",
+  "@payNow": {
+    "description": "Button that opens Stripe's payment page"
+  },
+  "payOnStripe": "Opens Stripe's secure page in your browser.",
+  "@payOnStripe": {
+    "description": "Under the pay button"
+  },
+  "payAtAgency": "Pay at the agency. It shows here once they record it.",
+  "@payAtAgency": {
+    "description": "Shown in place of the pay button when the agency takes no card payments"
+  },
+  "payChecking": "Checking for your payment…",
+  "@payChecking": {
+    "description": "Shown after coming back from the payment page"
+  },
+  "payNotYet": "No payment yet. If you did pay, it can take a minute: pull down to check again.",
+  "@payNotYet": {
+    "description": "Shown when no payment arrived shortly after coming back from the payment page"
+  },
+  "payArrived": "Payment received. Thank you!",
+  "@payArrived": {
+    "description": "Shown when a payment arrived"
+  },
+  "payPageFailed": "We couldn't open the payment page.",
+  "@payPageFailed": {
+    "description": "Shown when Stripe's page did not open"
+  },
+  "paymentsTitle": "Payments",
+  "@paymentsTitle": {
+    "description": "Title above a booking's payments"
+  },
+  "paymentsFailed": "We couldn't load the payments.",
+  "@paymentsFailed": {
+    "description": "Shown when a booking's payments did not load"
+  },
+  "paymentCash": "Cash",
+  "@paymentCash": {
+    "description": "How a payment was made"
+  },
+  "paymentCard": "Card",
+  "@paymentCard": {
+    "description": "How a payment was made"
+  },
+  "paymentOnline": "Card, online",
+  "@paymentOnline": {
+    "description": "How a payment was made: through Stripe"
+  },
+  "paymentTransfer": "Bank transfer",
+  "@paymentTransfer": {
+    "description": "How a payment was made"
+  },
+  "paymentOther": "Payment",
+  "@paymentOther": {
+    "description": "A payment made in a way the app does not know"
+  },
+  "paymentPending": "On its way",
+  "@paymentPending": {
+    "description": "Status of a payment"
+  },
+  "paymentFailed": "Failed",
+  "@paymentFailed": {
+    "description": "Status of a payment"
+  },
+  "refundsTitle": "Refunds",
+  "@refundsTitle": {
+    "description": "Title above a booking's refund requests"
+  },
+  "refundRequested": "Waiting for the agency",
+  "@refundRequested": {
+    "description": "Status of a refund request"
+  },
+  "refundApproved": "Approved",
+  "@refundApproved": {
+    "description": "Status of a refund request"
+  },
+  "refundRejected": "Declined",
+  "@refundRejected": {
+    "description": "Status of a refund request"
+  },
+  "refundProcessed": "Returned",
+  "@refundProcessed": {
+    "description": "Status of a refund that was paid out"
+  },
+  "refundFailed": "Delayed",
+  "@refundFailed": {
+    "description": "Status of a refund that could not be paid out yet"
+  },
+  "refundFailedNote": "It couldn't be paid out yet. The agency still owes you this.",
+  "@refundFailedNote": {
+    "description": "Under a refund that could not be paid out yet"
+  },
+  "refundDecision": "The agency: {reason}",
+  "@refundDecision": {
+    "description": "What the agency said about a refund request",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "refundAsk": "Ask for a refund",
+  "@refundAsk": {
+    "description": "Button that opens the refund form, and that form's title"
+  },
+  "refundNote": "The agency decides, and tells you how the money comes back. A full refund cancels the booking.",
+  "@refundNote": {
+    "description": "On the refund form"
+  },
+  "refundNotNow": "There's nothing to refund on this booking right now.",
+  "@refundNotNow": {
+    "description": "Shown in place of the refund form when the booking cannot be refunded"
+  },
+  "refundAll": "Everything, {amount}",
+  "@refundAll": {
+    "description": "Choice on the refund form: all that can be asked back",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "refundPart": "Part of it",
+  "@refundPart": {
+    "description": "Choice on the refund form"
+  },
+  "refundAmount": "How much",
+  "@refundAmount": {
+    "description": "Label of the amount field on the refund form"
+  },
+  "refundAmountRule": "Enter an amount up to {most}",
+  "@refundAmountRule": {
+    "description": "Shown under the amount field when it is empty or too much",
+    "placeholders": {
+      "most": {
+        "type": "String"
+      }
+    }
+  },
+  "refundReason": "Why do you want it back?",
+  "@refundReason": {
+    "description": "Label of the reason field on the refund form"
+  },
+  "refundReasonRequired": "Tell the agency why",
+  "@refundReasonRequired": {
+    "description": "Shown under an empty reason field"
+  },
+  "refundSend": "Send request",
+  "@refundSend": {
+    "description": "Button that sends the refund request"
+  },
+  "refundSent": "Request sent. The agency will decide.",
+  "@refundSent": {
+    "description": "Shown briefly after asking for a refund"
+  },
+  "cancelBooking": "Cancel booking",
+  "@cancelBooking": {
+    "description": "Button that cancels a booking"
+  },
+  "cancelTitle": "Cancel this booking?",
+  "@cancelTitle": {
+    "description": "Title of the dialog that asks before cancelling"
+  },
+  "cancelBody": "Your places are released straight away. This can't be undone.",
+  "@cancelBody": {
+    "description": "In the dialog that asks before cancelling"
+  },
+  "cancelPaid": "Cancelling doesn't return the {amount} you paid. Ask for a refund afterwards.",
+  "@cancelPaid": {
+    "description": "In the dialog that asks before cancelling a booking paid in full",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelPartlyPaid": "Cancelling doesn't return the {amount} you paid. Contact the agency about it.",
+  "@cancelPartlyPaid": {
+    "description": "In the dialog that asks before cancelling a partly paid booking",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelReason": "Reason (optional)",
+  "@cancelReason": {
+    "description": "Label of the reason field when cancelling"
+  },
+  "bookNoAnswer": "No answer",
+  "@bookNoAnswer": {
+    "description": "Takes back the choice made for an optional booking question"
+  },
+  "bookClearDate": "Clear the date",
+  "@bookClearDate": {
+    "description": "Tooltip of the button that takes back the date given for an optional booking question"
+  },
+  "cancelKeep": "Keep it",
+  "@cancelKeep": {
+    "description": "Button that closes the cancel dialog"
+  },
+  "cancelDone": "Booking cancelled.",
+  "@cancelDone": {
+    "description": "Shown briefly after cancelling"
+  },
+  "accountBookings": "My bookings",
+  "@accountBookings": {
+    "description": "Row in the account tab that opens the customer's bookings, when there is no bookings tab"
+  },
+  "exploreTitleEnd": "together",
+  "@exploreTitleEnd": {
+    "description": "Last word of the heading on Explore, after exploreTitle"
+  },
+  "exploreIntro": "Find a tour, a hotel stay or help with your visa, and book it here.",
+  "@exploreIntro": {
+    "description": "Under the heading on Explore"
+  },
+  "exploreSearch": "Search tours by place",
+  "@exploreSearch": {
+    "description": "Inside the search field on Explore; the API finds tours by the places they stop at"
+  },
+  "exploreSearchClear": "Clear search",
+  "@exploreSearchClear": {
+    "description": "Tooltip of the button that empties the search field on Explore"
+  },
+  "exploreLoved": "Loved by travellers",
+  "@exploreLoved": {
+    "description": "Heading of the row of listings with good reviews"
+  },
+  "exploreAll": "All trips and services",
+  "@exploreAll": {
+    "description": "Heading of the list on Explore while every type shows"
+  },
+  "catalogDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "@catalogDays": {
+    "description": "How long a tour takes, on its card",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bookingsIntro": "See what is coming up, pay, and find your travel details.",
+  "@bookingsIntro": {
+    "description": "Under the heading on the bookings tab"
+  },
+  "bookingsUpcoming": "Upcoming",
+  "@bookingsUpcoming": {
+    "description": "Shows the bookings still to come"
+  },
+  "bookingsPast": "Past",
+  "@bookingsPast": {
+    "description": "Shows the bookings that are over"
+  },
+  "bookingsCancelled": "Cancelled",
+  "@bookingsCancelled": {
+    "description": "Shows the bookings that were cancelled, rejected or expired"
+  },
+  "bookingsCount": "{label} ({count})",
+  "@bookingsCount": {
+    "description": "A group of bookings and how many are in it, once all are loaded",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bookingsNoneUpcoming": "Nothing coming up",
+  "@bookingsNoneUpcoming": {
+    "description": "Shown under Upcoming when there are only other bookings"
+  },
+  "bookingsNonePast": "No past bookings",
+  "@bookingsNonePast": {
+    "description": "Shown under Past when it is empty"
+  },
+  "bookingsNoneCancelled": "No cancelled bookings",
+  "@bookingsNoneCancelled": {
+    "description": "Shown under Cancelled when it is empty"
+  },
+  "bookingStartsIn": "{days, plural, =0{Today} =1{Tomorrow} other{In {days} days}}",
+  "@bookingStartsIn": {
+    "description": "How soon a booked stay starts",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "bookingPageTitle": "Your booking",
+  "@bookingPageTitle": {
+    "description": "Title bar of one booking's page"
+  },
+  "bookingView": "View details",
+  "@bookingView": {
+    "description": "Button on a booking card"
+  },
+  "bookingViewAndPay": "View and pay",
+  "@bookingViewAndPay": {
+    "description": "Button on a booking card with something left to pay"
+  },
+  "bookingHelpTitle": "Need help with a booking?",
+  "@bookingHelpTitle": {
+    "description": "Title of the card with the ways to reach the agency"
+  },
+  "bookingHelpCall": "Call {phone}",
+  "@bookingHelpCall": {
+    "description": "Button that calls the agency",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingHelpFailed": "No app on this phone can open that.",
+  "@bookingHelpFailed": {
+    "description": "Tapping to call or email the agency did nothing"
+  },
+  "bookingHelpEmail": "Send an email",
+  "@bookingHelpEmail": {
+    "description": "Button that writes to the agency"
   }
 }

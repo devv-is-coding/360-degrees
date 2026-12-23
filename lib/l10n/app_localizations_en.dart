@@ -19,7 +19,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabBookings => 'Bookings';
 
   @override
-  String get tabNotifications => 'Notifications';
+  String get tabNotifications => 'Alerts';
 
   @override
   String get tabAccount => 'Account';
@@ -574,6 +574,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listingCheckDates => 'Check dates';
 
   @override
+  String listingTooManyNights(int most) {
+    return 'Pick $most nights or fewer to see what is left.';
+  }
+
+  @override
   String listingStay(String dates, int nights) {
     String _temp0 = intl.Intl.pluralLogic(
       nights,
@@ -612,4 +617,806 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0 out of 5';
   }
+
+  @override
+  String get exploreTitle => 'Explore the world';
+
+  @override
+  String get firebaseUnavailable =>
+      'That didn\'t work. Please try again shortly.';
+
+  @override
+  String get firebaseWrongPassword => 'That password isn\'t right.';
+
+  @override
+  String get firebaseEmailInUse => 'That email already has an account.';
+
+  @override
+  String get firebaseInvalidEmail => 'That email address doesn\'t look right.';
+
+  @override
+  String get firebaseTooManyRequests =>
+      'Too many tries. Wait a few minutes, then try again.';
+
+  @override
+  String get fieldEmail => 'Email';
+
+  @override
+  String get fieldPassword => 'Password';
+
+  @override
+  String get fieldNewPassword => 'New password';
+
+  @override
+  String get fieldCurrentPassword => 'Current password';
+
+  @override
+  String get fieldNewEmail => 'New email';
+
+  @override
+  String get fieldFirstName => 'First name';
+
+  @override
+  String get fieldMiddleName => 'Middle name (optional)';
+
+  @override
+  String get fieldLastName => 'Last name';
+
+  @override
+  String get fieldContactNumber => 'Mobile number (optional)';
+
+  @override
+  String get emailRequired => 'Enter your email';
+
+  @override
+  String get emailMalformed => 'Enter an email like name@example.com';
+
+  @override
+  String get passwordRequired => 'Enter your password';
+
+  @override
+  String get passwordRule =>
+      'Use at least 12 characters, with capital and small letters, a number and a symbol';
+
+  @override
+  String get firstNameRequired => 'Enter your first name';
+
+  @override
+  String get lastNameRequired => 'Enter your last name';
+
+  @override
+  String get passwordShow => 'Show password';
+
+  @override
+  String get passwordHide => 'Hide password';
+
+  @override
+  String get signInHeading => 'Welcome back';
+
+  @override
+  String get signInAction => 'Sign in';
+
+  @override
+  String get signInForgot => 'Forgot password?';
+
+  @override
+  String get signInGoogle => 'Continue with Google';
+
+  @override
+  String get signInNew => 'New here?';
+
+  @override
+  String get signUpLink => 'Create an account';
+
+  @override
+  String get signUpHeading => 'Create your account';
+
+  @override
+  String get signUpAction => 'Create account';
+
+  @override
+  String get forgotTitle => 'Forgot your password?';
+
+  @override
+  String get forgotIntro =>
+      'Enter the email you signed up with. We\'ll send a link to choose a new password.';
+
+  @override
+  String get sendLink => 'Send the link';
+
+  @override
+  String get backToSignIn => 'Back to sign in';
+
+  @override
+  String get checkInbox => 'Check your inbox';
+
+  @override
+  String get moveAsk => 'Ask to move here';
+
+  @override
+  String get moveCard => 'Your request to move here';
+
+  @override
+  String get moveTitle => 'Moving here';
+
+  @override
+  String movePending(String agency) {
+    return 'Waiting for $agency';
+  }
+
+  @override
+  String movePendingBody(String agency) {
+    return 'They decide whether your account can move to $agency, and you\'ll get an email either way. Your bookings and payments with them stay with them.';
+  }
+
+  @override
+  String get moveCheckAgain => 'Check again';
+
+  @override
+  String get moveWithdraw => 'Withdraw request';
+
+  @override
+  String moveDeclined(String agency) {
+    return '$agency said no';
+  }
+
+  @override
+  String get moveDeclinedBody =>
+      'They kept your account. You can still use their app.';
+
+  @override
+  String moveDeclinedReason(String reason) {
+    return 'Their reason: $reason';
+  }
+
+  @override
+  String get moveCancelled => 'Request withdrawn';
+
+  @override
+  String moveCancelledBody(String agency) {
+    return 'Your account stays with $agency.';
+  }
+
+  @override
+  String get moveReleased => 'You can sign in now';
+
+  @override
+  String get moveReleasedBody =>
+      'Your request has been decided. Sign in here with the same details to finish.';
+
+  @override
+  String get moveUnknown => 'Your request is being handled';
+
+  @override
+  String get moveNone => 'No request to move';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get accountHeading => 'Your account';
+
+  @override
+  String get accountGuest =>
+      'Sign in to manage your details and see where you are signed in.';
+
+  @override
+  String get accountDetails => 'Personal details';
+
+  @override
+  String get accountEmail => 'Email';
+
+  @override
+  String get accountPassword => 'Password';
+
+  @override
+  String get accountDevices => 'Devices';
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get appearanceSystem => 'Same as your phone';
+
+  @override
+  String get appearanceLight => 'Light';
+
+  @override
+  String get appearanceDark => 'Dark';
+
+  @override
+  String get accountSignOut => 'Sign out';
+
+  @override
+  String get accountDelete => 'Delete account';
+
+  @override
+  String get verifyTitle => 'Confirm your email';
+
+  @override
+  String verifyBody(String email) {
+    return 'Open the link we sent to $email.';
+  }
+
+  @override
+  String get verifyResend => 'Send it again';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get profileSaved => 'Details saved';
+
+  @override
+  String get passwordChange => 'Change password';
+
+  @override
+  String get passwordSetLink => 'No password yet? Get a link to set one';
+
+  @override
+  String get passwordChanged => 'Password changed';
+
+  @override
+  String emailChangeIntro(String email) {
+    return 'You sign in with $email. We\'ll send a link to the new address, and the change happens once you open it.';
+  }
+
+  @override
+  String emailChangeSent(String email, String current) {
+    return 'Open the link we sent to $email. Until then you keep signing in with $current.';
+  }
+
+  @override
+  String get deviceCurrent => 'This device';
+
+  @override
+  String deviceLastUsed(String time) {
+    return 'Last used $time';
+  }
+
+  @override
+  String deviceSignedInOn(String time) {
+    return 'Signed in $time';
+  }
+
+  @override
+  String get devicesSignOutOthers => 'Sign out other devices';
+
+  @override
+  String devicesSignedOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count devices',
+      one: '1 device',
+    );
+    return 'Signed out $_temp0';
+  }
+
+  @override
+  String get deleteTitle => 'Delete your account?';
+
+  @override
+  String deleteBody(String email) {
+    return 'You\'ll be signed out on every device. You can\'t sign up again with $email unless the agency restores or clears this account.';
+  }
+
+  @override
+  String get deleteKeep => 'Keep account';
+
+  @override
+  String get deleteConfirm => 'Delete for good';
+
+  @override
+  String get listingMap => 'Map of the stops';
+
+  @override
+  String get listingMapCredits => '© OpenStreetMap contributors';
+
+  @override
+  String get bookAction => 'Book';
+
+  @override
+  String get stayArrive => 'Check in';
+
+  @override
+  String get stayLeave => 'Check out';
+
+  @override
+  String stayNights(int nights) {
+    String _temp0 = intl.Intl.pluralLogic(
+      nights,
+      locale: localeName,
+      other: '$nights nights',
+      one: '1 night',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookAdd => 'Add';
+
+  @override
+  String get bookNights => 'Pick your nights';
+
+  @override
+  String get bookNightsRequired => 'Pick your nights first';
+
+  @override
+  String get bookNothingPicked => 'Choose at least one option';
+
+  @override
+  String bookTooManyOptions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'One booking takes up to $count options',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookNothingToBook => 'There\'s nothing to book here right now.';
+
+  @override
+  String get bookQuantity => 'How many';
+
+  @override
+  String get bookAdults => 'Adults';
+
+  @override
+  String get bookKids => 'Kids';
+
+  @override
+  String bookMore(String what) {
+    return 'One more: $what';
+  }
+
+  @override
+  String bookFewer(String what) {
+    return 'One fewer: $what';
+  }
+
+  @override
+  String bookOnlyLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Only $count left',
+      zero: 'None left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bookOptional(String question) {
+    return '$question (optional)';
+  }
+
+  @override
+  String get bookAnswerRequired => 'Answer this question';
+
+  @override
+  String get bookAnswerNumber => 'Give a number';
+
+  @override
+  String get bookPickDate => 'Pick a date';
+
+  @override
+  String get bookYes => 'Yes';
+
+  @override
+  String get bookNo => 'No';
+
+  @override
+  String get bookTotal => 'Total';
+
+  @override
+  String get bookSend => 'Book now';
+
+  @override
+  String get bookPayNote =>
+      'The agency confirms every booking. You can pay as soon as you\'ve booked.';
+
+  @override
+  String get bookPayAtAgencyNote =>
+      'The agency confirms every booking. You pay at the agency.';
+
+  @override
+  String get bookUnsure =>
+      'We couldn\'t tell whether this was booked. Try again without changing anything: you won\'t be booked twice. It shows under My bookings once it is there.';
+
+  @override
+  String get bookSent => 'Booked. The agency will confirm it.';
+
+  @override
+  String get bookingsTitle => 'My bookings';
+
+  @override
+  String get bookingsEmptyTitle => 'No bookings yet';
+
+  @override
+  String get bookingsEmpty =>
+      'What you book shows here, with what\'s left to pay.';
+
+  @override
+  String get bookingsExplore => 'Find a trip';
+
+  @override
+  String bookingMoreListings(String name, int count) {
+    return '$name and $count more';
+  }
+
+  @override
+  String bookingNumber(String reference) {
+    return 'Booking $reference';
+  }
+
+  @override
+  String bookingMadeOn(String date) {
+    return 'Booked on $date';
+  }
+
+  @override
+  String get bookingPending => 'Waiting for approval';
+
+  @override
+  String get bookingApproved => 'Approved';
+
+  @override
+  String get bookingRejected => 'Declined';
+
+  @override
+  String get bookingCancelled => 'Cancelled';
+
+  @override
+  String get bookingExpired => 'Expired';
+
+  @override
+  String get bookingCheckedIn => 'Checked in';
+
+  @override
+  String get bookingCompleted => 'Completed';
+
+  @override
+  String get bookingNoShow => 'Missed';
+
+  @override
+  String get bookingUnpaid => 'Not paid';
+
+  @override
+  String get bookingPartlyPaid => 'Partly paid';
+
+  @override
+  String get bookingPaid => 'Paid';
+
+  @override
+  String get bookingRefunded => 'Refunded';
+
+  @override
+  String get bookingPartlyRefunded => 'Partly refunded';
+
+  @override
+  String bookingRejectedWhy(String reason) {
+    return 'The agency declined this booking: $reason';
+  }
+
+  @override
+  String get bookingRejectedNote => 'The agency declined this booking.';
+
+  @override
+  String get bookingExpiredNote =>
+      'It wasn\'t paid or approved in time, so it was released.';
+
+  @override
+  String get bookingWhat => 'What you booked';
+
+  @override
+  String bookingLine(int quantity, String option) {
+    return '$quantity × $option';
+  }
+
+  @override
+  String bookingAdults(int adults) {
+    String _temp0 = intl.Intl.pluralLogic(
+      adults,
+      locale: localeName,
+      other: '$adults adults',
+      one: '1 adult',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bookingAdultsAndKids(int adults, int kids) {
+    String _temp0 = intl.Intl.pluralLogic(
+      adults,
+      locale: localeName,
+      other: '$adults adults',
+      one: '1 adult',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      kids,
+      locale: localeName,
+      other: '$kids kids',
+      one: '1 kid',
+    );
+    return '$_temp0, $_temp1';
+  }
+
+  @override
+  String get bookingBalance => 'Left to pay';
+
+  @override
+  String bookingHeldUntil(String time) {
+    return 'Held for you until $time';
+  }
+
+  @override
+  String bookingDaysLeft(int days, int hours) {
+    return '$days d $hours h left';
+  }
+
+  @override
+  String bookingHoursLeft(int hours, int minutes) {
+    return '$hours h $minutes min left';
+  }
+
+  @override
+  String bookingMinutesLeft(int minutes) {
+    return '$minutes min left';
+  }
+
+  @override
+  String get bookingMomentsLeft => 'Less than a minute left';
+
+  @override
+  String get bookingHoldOver =>
+      'The hold is over, so this can go to someone else at any moment.';
+
+  @override
+  String get payNow => 'Pay now';
+
+  @override
+  String get payOnStripe => 'Opens Stripe\'s secure page in your browser.';
+
+  @override
+  String get payAtAgency =>
+      'Pay at the agency. It shows here once they record it.';
+
+  @override
+  String get payChecking => 'Checking for your payment…';
+
+  @override
+  String get payNotYet =>
+      'No payment yet. If you did pay, it can take a minute: pull down to check again.';
+
+  @override
+  String get payArrived => 'Payment received. Thank you!';
+
+  @override
+  String get payPageFailed => 'We couldn\'t open the payment page.';
+
+  @override
+  String get paymentsTitle => 'Payments';
+
+  @override
+  String get paymentsFailed => 'We couldn\'t load the payments.';
+
+  @override
+  String get paymentCash => 'Cash';
+
+  @override
+  String get paymentCard => 'Card';
+
+  @override
+  String get paymentOnline => 'Card, online';
+
+  @override
+  String get paymentTransfer => 'Bank transfer';
+
+  @override
+  String get paymentOther => 'Payment';
+
+  @override
+  String get paymentPending => 'On its way';
+
+  @override
+  String get paymentFailed => 'Failed';
+
+  @override
+  String get refundsTitle => 'Refunds';
+
+  @override
+  String get refundRequested => 'Waiting for the agency';
+
+  @override
+  String get refundApproved => 'Approved';
+
+  @override
+  String get refundRejected => 'Declined';
+
+  @override
+  String get refundProcessed => 'Returned';
+
+  @override
+  String get refundFailed => 'Delayed';
+
+  @override
+  String get refundFailedNote =>
+      'It couldn\'t be paid out yet. The agency still owes you this.';
+
+  @override
+  String refundDecision(String reason) {
+    return 'The agency: $reason';
+  }
+
+  @override
+  String get refundAsk => 'Ask for a refund';
+
+  @override
+  String get refundNote =>
+      'The agency decides, and tells you how the money comes back. A full refund cancels the booking.';
+
+  @override
+  String get refundNotNow =>
+      'There\'s nothing to refund on this booking right now.';
+
+  @override
+  String refundAll(String amount) {
+    return 'Everything, $amount';
+  }
+
+  @override
+  String get refundPart => 'Part of it';
+
+  @override
+  String get refundAmount => 'How much';
+
+  @override
+  String refundAmountRule(String most) {
+    return 'Enter an amount up to $most';
+  }
+
+  @override
+  String get refundReason => 'Why do you want it back?';
+
+  @override
+  String get refundReasonRequired => 'Tell the agency why';
+
+  @override
+  String get refundSend => 'Send request';
+
+  @override
+  String get refundSent => 'Request sent. The agency will decide.';
+
+  @override
+  String get cancelBooking => 'Cancel booking';
+
+  @override
+  String get cancelTitle => 'Cancel this booking?';
+
+  @override
+  String get cancelBody =>
+      'Your places are released straight away. This can\'t be undone.';
+
+  @override
+  String cancelPaid(String amount) {
+    return 'Cancelling doesn\'t return the $amount you paid. Ask for a refund afterwards.';
+  }
+
+  @override
+  String cancelPartlyPaid(String amount) {
+    return 'Cancelling doesn\'t return the $amount you paid. Contact the agency about it.';
+  }
+
+  @override
+  String get cancelReason => 'Reason (optional)';
+
+  @override
+  String get bookNoAnswer => 'No answer';
+
+  @override
+  String get bookClearDate => 'Clear the date';
+
+  @override
+  String get cancelKeep => 'Keep it';
+
+  @override
+  String get cancelDone => 'Booking cancelled.';
+
+  @override
+  String get accountBookings => 'My bookings';
+
+  @override
+  String get exploreTitleEnd => 'together';
+
+  @override
+  String get exploreIntro =>
+      'Find a tour, a hotel stay or help with your visa, and book it here.';
+
+  @override
+  String get exploreSearch => 'Search tours by place';
+
+  @override
+  String get exploreSearchClear => 'Clear search';
+
+  @override
+  String get exploreLoved => 'Loved by travellers';
+
+  @override
+  String get exploreAll => 'All trips and services';
+
+  @override
+  String catalogDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookingsIntro =>
+      'See what is coming up, pay, and find your travel details.';
+
+  @override
+  String get bookingsUpcoming => 'Upcoming';
+
+  @override
+  String get bookingsPast => 'Past';
+
+  @override
+  String get bookingsCancelled => 'Cancelled';
+
+  @override
+  String bookingsCount(String label, int count) {
+    return '$label ($count)';
+  }
+
+  @override
+  String get bookingsNoneUpcoming => 'Nothing coming up';
+
+  @override
+  String get bookingsNonePast => 'No past bookings';
+
+  @override
+  String get bookingsNoneCancelled => 'No cancelled bookings';
+
+  @override
+  String bookingStartsIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'In $days days',
+      one: 'Tomorrow',
+      zero: 'Today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookingPageTitle => 'Your booking';
+
+  @override
+  String get bookingView => 'View details';
+
+  @override
+  String get bookingViewAndPay => 'View and pay';
+
+  @override
+  String get bookingHelpTitle => 'Need help with a booking?';
+
+  @override
+  String bookingHelpCall(String phone) {
+    return 'Call $phone';
+  }
+
+  @override
+  String get bookingHelpFailed => 'No app on this phone can open that.';
+
+  @override
+  String get bookingHelpEmail => 'Send an email';
 }
