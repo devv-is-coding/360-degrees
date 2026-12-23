@@ -1,9 +1,9 @@
+import 'package:dgte_degrees/app/theme/app_palette.dart';
 import 'package:dgte_degrees/core/app_config/branding.dart';
-import 'package:dgte_degrees/features/landing/presentation/agency_logo.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_button_styles.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_layout.dart';
-import 'package:dgte_degrees/features/landing/presentation/landing_palette.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_section.dart';
+import 'package:dgte_degrees/shared/widgets/agency_logo.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The top bar: the agency's logo and name, and a dark pill button down the page
@@ -27,7 +27,7 @@ class LandingHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = LandingPalette.of(context);
+    final palette = AppPalette.of(context);
     final text = Theme.of(context).textTheme;
     final compact =
         MediaQuery.sizeOf(context).width < LandingLayout.compactWidth;

@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:dgte_degrees/app/provider_retry.dart';
 import 'package:dgte_degrees/core/network/api_failure.dart';
 import 'package:dgte_degrees/shared/widgets/async_value_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -35,6 +38,32 @@ void main() {
     await tester.pumpWidget(view(const AsyncData([])));
 
     expect(find.text('Nothing here'), findsOneWidget);
+  });
+
+  testWidgets('trying again shows that it is trying', (tester) async {
+    final answers = [
+      () => Future<List<String>>.error(const ApiNetworkFailure('refused')),
+      () => Completer<List<String>>().future,
+    ];
+    final provider = FutureProvider((ref) => answers.removeAt(0)());
+    await tester.pumpWidget(
+      ProviderScope(
+        retry: noProviderRetry,
+        child: Consumer(
+          builder: (context, ref, _) => view(
+            ref.watch(provider),
+            onRetry: () => ref.invalidate(provider),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Try again'));
+    await tester.pump();
+
+    expect(find.text('Try again'), findsNothing);
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
   });
 
   testWidgets('a refusal shows the server message and retries', (tester) async {

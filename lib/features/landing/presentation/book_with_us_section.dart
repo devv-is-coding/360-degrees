@@ -1,9 +1,9 @@
+import 'package:dgte_degrees/app/theme/app_palette.dart';
+import 'package:dgte_degrees/app/theme/app_typography.dart';
 import 'package:dgte_degrees/core/links/link_launcher_provider.dart';
 import 'package:dgte_degrees/features/landing/data/landing_contacts.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_button_styles.dart';
-import 'package:dgte_degrees/features/landing/presentation/landing_palette.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_section.dart';
-import 'package:dgte_degrees/features/landing/presentation/landing_theme.dart';
 import 'package:dgte_degrees/features/landing/presentation/scroll_reveal.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -32,7 +32,7 @@ class BookWithUsSection extends ConsumerWidget {
     final email = contacts.email;
     final address = contacts.address;
     final hours = contacts.hours;
-    final palette = LandingPalette.of(context);
+    final palette = AppPalette.of(context);
     final onPanel = palette.ink;
     return LandingSection(
       color: palette.paper,
@@ -57,7 +57,7 @@ class BookWithUsSection extends ConsumerWidget {
                     children: [
                       Text(
                         l10n.landingBookTitle,
-                        style: landingAccent(text.displaySmall)
+                        style: accentStyle(text.displaySmall)
                             ?.copyWith(color: onPanel),
                       ),
                       const SizedBox(height: 12),
@@ -147,7 +147,7 @@ class _Detail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = LandingPalette.of(context);
+    final palette = AppPalette.of(context);
     final text = Theme.of(context).textTheme;
     final onPanel = palette.ink;
     return Row(

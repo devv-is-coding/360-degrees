@@ -1,8 +1,8 @@
+import 'package:dgte_degrees/app/theme/app_palette.dart';
+import 'package:dgte_degrees/app/theme/app_typography.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_photo.dart';
 import 'package:dgte_degrees/features/landing/presentation/echo_rings.dart';
 import 'package:dgte_degrees/features/landing/presentation/hover_motion.dart';
-import 'package:dgte_degrees/features/landing/presentation/landing_palette.dart';
-import 'package:dgte_degrees/features/landing/presentation/landing_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One card of the trips section: a [kicker], a [title] in the accent typeface and a [body]
@@ -48,14 +48,14 @@ class TripCard extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final photo = this.photo;
     final body = this.body?.trim();
-    final soft = landingOnPhoto.withValues(alpha: 0.9);
+    final soft = onPhoto.withValues(alpha: 0.9);
     final picture = photo == null
         ? null
         // While it loads, or when it can't, the card is just its colour.
         : ListingPhoto(url: photo, placeholder: const SizedBox.shrink());
     final rings = EchoRings(
       size: 200,
-      color: landingOnPhoto.withValues(alpha: 0.3),
+      color: onPhoto.withValues(alpha: 0.3),
       from: 0.25,
       waves: 2,
       period: const Duration(seconds: 6),
@@ -68,7 +68,7 @@ class TripCard extends StatelessWidget {
           child: Text(
             kicker.toUpperCase(),
             style: text.labelMedium?.copyWith(
-              color: landingOnPhoto,
+              color: onPhoto,
               fontWeight: FontWeight.w600,
               letterSpacing: 1.8,
             ),
@@ -83,8 +83,7 @@ class TripCard extends StatelessWidget {
     final words = [
       Text(
         title,
-        style: landingAccent(text.headlineLarge)
-            ?.copyWith(color: landingOnPhoto),
+        style: accentStyle(text.headlineLarge)?.copyWith(color: onPhoto),
         maxLines: 3,
         overflow: TextOverflow.ellipsis,
       ),
@@ -99,7 +98,7 @@ class TripCard extends StatelessWidget {
       ],
       const SizedBox(height: 24),
     ];
-    final ink = LandingPalette.of(context).ink;
+    final ink = AppPalette.of(context).ink;
     // The plain colours are brighter at the top than a photo under its tint.
     final labelShade = picture == null ? 0.31 : 0.22;
 
@@ -198,14 +197,10 @@ class TripCard extends StatelessWidget {
                             onPressed: onLink,
                             tooltip: linkLabel,
                             style: IconButton.styleFrom(
-                              backgroundColor: landingOnPhoto.withValues(
+                              backgroundColor: onPhoto.withValues(
                                 alpha: 0.22 + 0.78 * value,
                               ),
-                              foregroundColor: Color.lerp(
-                                landingOnPhoto,
-                                ink,
-                                value,
-                              ),
+                              foregroundColor: Color.lerp(onPhoto, ink, value),
                               overlayColor: Colors.transparent,
                               minimumSize: const Size(48, 48),
                               animationDuration: Duration.zero,

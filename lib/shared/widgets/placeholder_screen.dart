@@ -1,4 +1,5 @@
 import 'package:dgte_degrees/l10n/app_localizations.dart';
+import 'package:dgte_degrees/shared/widgets/message_view.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A screen not built yet (its phase comes later): its title and "Coming soon".
@@ -12,7 +13,7 @@ class PlaceholderScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(title(l10n))),
-      body: Center(child: Text(l10n.comingSoon)),
+      body: MessageView(icon: Icons.schedule, message: l10n.comingSoon),
     );
   }
 }

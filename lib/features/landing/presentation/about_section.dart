@@ -1,16 +1,16 @@
+import 'package:dgte_degrees/app/theme/app_palette.dart';
 import 'package:dgte_degrees/core/app_config/branding.dart';
 import 'package:dgte_degrees/core/app_config/feature.dart';
-import 'package:dgte_degrees/features/landing/presentation/agency_logo.dart';
 import 'package:dgte_degrees/features/landing/presentation/eyebrow.dart';
 import 'package:dgte_degrees/features/landing/presentation/hover_motion.dart';
 import 'package:dgte_degrees/features/landing/presentation/hover_underline.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_benefit.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_layout.dart';
-import 'package:dgte_degrees/features/landing/presentation/landing_palette.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_section.dart';
 import 'package:dgte_degrees/features/landing/presentation/scroll_reveal.dart';
-import 'package:dgte_degrees/features/landing/presentation/split_heading.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
+import 'package:dgte_degrees/shared/widgets/agency_logo.dart';
+import 'package:dgte_degrees/shared/widgets/split_heading.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// "Travel more meaningfully": the agency's logo in an offset frame, beside what the app
@@ -32,7 +32,7 @@ class AboutSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final palette = LandingPalette.of(context);
+    final palette = AppPalette.of(context);
     final text = Theme.of(context).textTheme;
     final compact =
         MediaQuery.sizeOf(context).width < LandingLayout.compactWidth;
@@ -119,7 +119,7 @@ class _FramedLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = LandingPalette.of(context);
+    final palette = AppPalette.of(context);
     return LayoutBuilder(
       builder: (context, constraints) {
         final side = constraints.maxWidth.clamp(200.0, 520.0);
@@ -158,7 +158,7 @@ class _Benefit extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final palette = LandingPalette.of(context);
+    final palette = AppPalette.of(context);
     final text = Theme.of(context).textTheme;
     final (title, body) = switch (benefit) {
       LandingBenefit.browse => (
