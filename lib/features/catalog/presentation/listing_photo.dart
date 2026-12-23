@@ -44,8 +44,9 @@ class ListingPhoto extends StatelessWidget {
           cacheWidth: (width * MediaQuery.devicePixelRatioOf(context)).round(),
           semanticLabel: description,
           excludeFromSemantics: description == null,
-          loadingBuilder: (context, child, progress) =>
-              progress == null ? child : placeholder,
+          // Until the picture is ready, also before any of it has arrived.
+          frameBuilder: (context, child, frame, wasLoaded) =>
+              wasLoaded || frame != null ? child : placeholder,
           errorBuilder: (context, error, stackTrace) => placeholder,
         );
       },

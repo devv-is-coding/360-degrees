@@ -57,7 +57,7 @@ flutter run -d <device-id> --dart-define-from-file=.env
 
 The key keeps casual callers out, nothing more: anyone can read it out of the app or the landing page. What protects a customer's data is signing in.
 
-`flutter clean` also deletes the generated localizations in `lib/l10n/`: run `flutter gen-l10n` after it.
+On Windows, always run Flutter from the same spelling of the folder, `D:\...`, not `d:\...`. Flutter takes the two for different projects, and switching between them deletes the generated localizations in `lib/l10n/`. If they go missing, run `flutter gen-l10n`.
 
 ### Firebase
 
@@ -65,6 +65,17 @@ The app uses the platform's Firebase project, `devv-travels`. Its config files (
 
 - Crashlytics reports crashes from profile and release builds only; debug builds send nothing.
 - App Check uses Play Integrity and App Attest in release builds. Debug builds use the debug provider, which prints a debug token to the device log (`DebugAppCheckProvider`); register it in the Firebase console (App Check, *Manage debug tokens*) once App Check is enforced.
+
+#### Google sign-in
+
+"Continue with Google" is hidden until the build is told it can work, because Google only accepts an app whose signing key it knows. To switch it on:
+
+1. Get the SHA-1 of the key the build is signed with: `cd android && ./gradlew signingReport` (`Variant: debug` for `flutter run`; for the store, the app signing key in the Play Console).
+2. Firebase console, project `devv-travels`: *Project settings*, *General*, *Your apps*, the Android app `world.devvtravels.dumaguete`, *Add fingerprint*. In *Authentication*, *Sign-in method*, Google must be enabled.
+3. Download `google-services.json` there and put it in `android/app/`.
+4. Add `--dart-define=GOOGLE_SIGN_IN=true` to the run or build command.
+
+It is on Android only for now.
 
 ### The web landing page
 

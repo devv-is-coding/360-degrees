@@ -1,4 +1,5 @@
 import 'package:dgte_degrees/app/theme/app_theme.dart';
+import 'package:dgte_degrees/core/app_config/built_in_branding.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 

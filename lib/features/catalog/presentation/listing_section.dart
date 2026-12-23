@@ -9,13 +9,13 @@ class ListingSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: 28),
+    padding: const EdgeInsets.only(top: 40),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Semantics(
           header: true,
-          child: Text(title, style: Theme.of(context).textTheme.titleLarge),
+          child: Text(title, style: Theme.of(context).textTheme.headlineSmall),
         ),
         const SizedBox(height: 12),
         child,

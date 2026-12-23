@@ -202,7 +202,7 @@ jobs:
 
       - name: Download web build
         if: steps.secrets.outputs.ready == 'true'
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: web-release
           path: build/web

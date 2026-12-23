@@ -1,10 +1,10 @@
+import 'package:dgte_degrees/app/theme/app_palette.dart';
+import 'package:dgte_degrees/app/theme/app_typography.dart';
 import 'package:dgte_degrees/core/app_config/contacts.dart';
 import 'package:dgte_degrees/core/links/link_launcher_provider.dart';
 import 'package:dgte_degrees/features/landing/presentation/hover_motion.dart';
 import 'package:dgte_degrees/features/landing/presentation/hover_underline.dart';
-import 'package:dgte_degrees/features/landing/presentation/landing_palette.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_section.dart';
-import 'package:dgte_degrees/features/landing/presentation/landing_theme.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -28,7 +28,7 @@ class LandingFooter extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final palette = LandingPalette.of(context);
+    final palette = AppPalette.of(context);
     final text = Theme.of(context).textTheme;
     final launch = ref.watch(linkLauncherProvider);
     final email = contacts?.email;
@@ -52,7 +52,7 @@ class LandingFooter extends ConsumerWidget {
             _Wordmark(name: agencyName),
             Text(
               l10n.landingFooterTagline('$foundedYear'),
-              style: landingAccent(text.titleLarge)
+              style: accentStyle(text.titleLarge)
                   ?.copyWith(color: palette.muted, letterSpacing: -0.2),
             ),
             Column(
@@ -111,7 +111,7 @@ class _ContactLink extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ink = LandingPalette.of(context).ink;
+    final ink = AppPalette.of(context).ink;
     final primary = Theme.of(context).colorScheme.primary;
     return HoverMotion(
       builder: (context, value, _) {
@@ -147,7 +147,7 @@ class _Wordmark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = LandingPalette.of(context);
+    final palette = AppPalette.of(context);
     final text = Theme.of(context).textTheme;
     final words = name.trim().split(RegExp(r'\s+'));
     final rest = words.skip(1).toList();

@@ -1,8 +1,8 @@
+import 'package:dgte_degrees/app/theme/app_palette.dart';
+import 'package:dgte_degrees/app/theme/app_typography.dart';
 import 'package:dgte_degrees/features/landing/data/landing_review.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_layout.dart';
-import 'package:dgte_degrees/features/landing/presentation/landing_palette.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_section.dart';
-import 'package:dgte_degrees/features/landing/presentation/landing_theme.dart';
 import 'package:dgte_degrees/features/landing/presentation/scroll_reveal.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,7 +17,7 @@ class ReviewQuoteSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final palette = LandingPalette.of(context);
+    final palette = AppPalette.of(context);
     final text = Theme.of(context).textTheme;
     final compact =
         MediaQuery.sizeOf(context).width < LandingLayout.compactWidth;
@@ -43,7 +43,7 @@ class ReviewQuoteSection extends StatelessWidget {
                   '“${review.words}”',
                   textAlign: TextAlign.center,
                   style:
-                      landingAccent(
+                      accentStyle(
                         compact ? text.headlineMedium : text.displaySmall,
                       )?.copyWith(
                         color: palette.ink,
@@ -59,12 +59,10 @@ class ReviewQuoteSection extends StatelessWidget {
                       child: CircleAvatar(
                         radius: 22,
                         backgroundColor: palette.sun.last,
-                        foregroundColor: landingOnPhoto,
+                        foregroundColor: onPhoto,
                         child: Text(
                           _initials(name),
-                          style: text.labelLarge?.copyWith(
-                            color: landingOnPhoto,
-                          ),
+                          style: text.labelLarge?.copyWith(color: onPhoto),
                         ),
                       ),
                     ),

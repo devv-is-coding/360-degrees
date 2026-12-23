@@ -1,14 +1,20 @@
 import 'package:dgte_degrees/app/app.dart';
+import 'package:dgte_degrees/app/bootstrap/firebase_auth_session.dart';
 import 'package:dgte_degrees/app/bootstrap/firebase_setup.dart';
 import 'package:dgte_degrees/app/bootstrap/font_licenses.dart';
 import 'package:dgte_degrees/app/bootstrap/missing_settings_app.dart';
 import 'package:dgte_degrees/app/bootstrap/read_environment.dart';
 import 'package:dgte_degrees/app/provider_retry.dart';
+import 'package:dgte_degrees/core/appearance/prefs_theme_mode_store.dart';
+import 'package:dgte_degrees/core/appearance/saved_theme_mode_provider.dart';
+import 'package:dgte_degrees/core/appearance/theme_mode_store_provider.dart';
+import 'package:dgte_degrees/core/auth/firebase_session_provider.dart';
 import 'package:dgte_degrees/core/config/app_environment.dart';
 import 'package:dgte_degrees/core/config/app_environment_provider.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -28,11 +34,17 @@ Future<void> main() async {
     return;
   }
 
-  await setUpFirebase();
+  final themeModes = PrefsThemeModeStore(SharedPreferencesAsync());
+  final (themeMode, _) = await (themeModes.read(), setUpFirebase()).wait;
   runApp(
     ProviderScope(
       retry: noProviderRetry,
-      overrides: [appEnvironmentProvider.overrideWithValue(environment)],
+      overrides: [
+        appEnvironmentProvider.overrideWithValue(environment),
+        themeModeStoreProvider.overrideWithValue(themeModes),
+        savedThemeModeProvider.overrideWithValue(themeMode),
+        firebaseSessionProvider.overrideWithValue(FirebaseAuthSession()),
+      ],
       child: const App(),
     ),
   );

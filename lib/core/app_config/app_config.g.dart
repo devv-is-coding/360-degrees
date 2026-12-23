@@ -15,7 +15,7 @@ _AppConfig _$AppConfigFromJson(Map<String, dynamic> json) =>
         ),
         branding: $checkedConvert(
           'branding',
-          (v) => Branding.fromJson(v as Map<String, dynamic>),
+          (v) => const BrandingConverter().fromJson(v),
         ),
         contacts: $checkedConvert(
           'contacts',
@@ -33,7 +33,7 @@ _AppConfig _$AppConfigFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$AppConfigToJson(_AppConfig instance) =>
     <String, dynamic>{
       'agency': instance.agency.toJson(),
-      'branding': instance.branding.toJson(),
+      'branding': const BrandingConverter().toJson(instance.branding),
       'contacts': instance.contacts.toJson(),
       'currency': instance.currency,
       'features': const FeaturesConverter().toJson(instance.features),

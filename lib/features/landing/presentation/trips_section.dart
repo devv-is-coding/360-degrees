@@ -1,14 +1,14 @@
+import 'package:dgte_degrees/app/theme/app_palette.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_summary.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_type.dart';
 import 'package:dgte_degrees/features/landing/data/landing_photo.dart';
 import 'package:dgte_degrees/features/landing/presentation/eyebrow.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_layout.dart';
-import 'package:dgte_degrees/features/landing/presentation/landing_palette.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_section.dart';
 import 'package:dgte_degrees/features/landing/presentation/scroll_reveal.dart';
-import 'package:dgte_degrees/features/landing/presentation/split_heading.dart';
 import 'package:dgte_degrees/features/landing/presentation/trip_card.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
+import 'package:dgte_degrees/shared/widgets/split_heading.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// "There's a whole world out there": a card for each kind the agency sells (tours, hotel
@@ -33,7 +33,7 @@ class TripsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final palette = LandingPalette.of(context);
+    final palette = AppPalette.of(context);
     final text = Theme.of(context).textTheme;
     final compact =
         MediaQuery.sizeOf(context).width < LandingLayout.compactWidth;

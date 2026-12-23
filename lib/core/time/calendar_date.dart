@@ -38,6 +38,13 @@ class CalendarDate implements Comparable<CalendarDate> {
   CalendarDate addDays(int days) =>
       CalendarDate.fromDateTime(DateTime.utc(year, month, day + days));
 
+  /// How many days until [other]: 1 the day before it, negative once it has passed.
+  int daysUntil(CalendarDate other) => DateTime.utc(
+    other.year,
+    other.month,
+    other.day,
+  ).difference(DateTime.utc(year, month, day)).inDays;
+
   bool isBefore(CalendarDate other) => compareTo(other) < 0;
 
   bool isAfter(CalendarDate other) => compareTo(other) > 0;

@@ -1,3 +1,4 @@
+import 'package:dgte_degrees/app/theme/app_palette.dart';
 import 'package:dgte_degrees/core/app_config/branding.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_summary.dart';
 import 'package:dgte_degrees/features/landing/data/review_summary.dart';
@@ -5,11 +6,10 @@ import 'package:dgte_degrees/features/landing/presentation/eyebrow.dart';
 import 'package:dgte_degrees/features/landing/presentation/hover_motion.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_button_styles.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_layout.dart';
-import 'package:dgte_degrees/features/landing/presentation/landing_palette.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_section.dart';
 import 'package:dgte_degrees/features/landing/presentation/logo_orbit.dart';
-import 'package:dgte_degrees/features/landing/presentation/split_heading.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
+import 'package:dgte_degrees/shared/widgets/split_heading.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The first screen: the pitch for the app with two buttons, and the agency's logo in its
@@ -56,7 +56,7 @@ class LandingHero extends StatelessWidget {
     );
     final orbit = LogoOrbit(branding: branding, nextDeparture: nextDeparture);
     return LandingSection(
-      color: LandingPalette.of(context).paper,
+      color: AppPalette.of(context).paper,
       top: compact ? 24 : 56,
       bottom: compact ? 56 : 96,
       child: LayoutBuilder(
@@ -111,7 +111,7 @@ class _Pitch extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final palette = LandingPalette.of(context);
+    final palette = AppPalette.of(context);
     final text = Theme.of(context).textTheme;
     final width = MediaQuery.sizeOf(context).width;
     final headline = width < LandingLayout.compactWidth
@@ -198,7 +198,7 @@ class _CircleLink extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = LandingPalette.of(context);
+    final palette = AppPalette.of(context);
     final scheme = Theme.of(context).colorScheme;
     return HoverMotion(
       builder: (context, value, motion) {
@@ -273,7 +273,7 @@ class _Rating extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final palette = LandingPalette.of(context);
+    final palette = AppPalette.of(context);
     final text = Theme.of(context).textTheme;
     final shown = reviews.average.toStringAsFixed(1);
     return Semantics(

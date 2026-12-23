@@ -1,6 +1,6 @@
+import 'package:dgte_degrees/app/theme/app_palette.dart';
+import 'package:dgte_degrees/app/theme/app_typography.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_photo.dart';
-import 'package:dgte_degrees/features/landing/presentation/landing_palette.dart';
-import 'package:dgte_degrees/features/landing/presentation/landing_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A drawing of the app on a phone, tilted, for the install section: the agency's name, a
@@ -22,7 +22,7 @@ class PhoneMockup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = LandingPalette.of(context);
+    final palette = AppPalette.of(context);
     final text = Theme.of(context).textTheme;
     final photo = this.photo;
     return ExcludeSemantics(
@@ -86,7 +86,7 @@ class PhoneMockup extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           textScaler: TextScaler.noScaling,
                           style: text.labelSmall?.copyWith(
-                            color: landingOnPhoto,
+                            color: onPhoto,
                             letterSpacing: 1.6,
                             fontWeight: FontWeight.w600,
                             shadows: const [
@@ -113,8 +113,8 @@ class PhoneMockup extends StatelessWidget {
                             maxLines: 3,
                             overflow: TextOverflow.ellipsis,
                             textScaler: TextScaler.noScaling,
-                            style: landingAccent(text.headlineMedium)
-                                ?.copyWith(color: landingOnPhoto),
+                            style: accentStyle(text.headlineMedium)
+                                ?.copyWith(color: onPhoto),
                           ),
                           const SizedBox(height: 16),
                           DecoratedBox(
@@ -137,7 +137,7 @@ class PhoneMockup extends StatelessWidget {
                                       overflow: TextOverflow.ellipsis,
                                       textScaler: TextScaler.noScaling,
                                       style: text.labelMedium?.copyWith(
-                                        color: landingOnPhoto,
+                                        color: onPhoto,
                                       ),
                                     ),
                                   ),
@@ -145,7 +145,7 @@ class PhoneMockup extends StatelessWidget {
                                   const Icon(
                                     Icons.arrow_forward,
                                     size: 14,
-                                    color: landingOnPhoto,
+                                    color: onPhoto,
                                   ),
                                 ],
                               ),

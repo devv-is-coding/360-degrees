@@ -5,9 +5,20 @@ import 'package:material_ui/material_ui.dart';
 /// A listing's average rating and how many reviewed it, with a star; nothing until someone
 /// has.
 class ListingRatingLabel extends StatelessWidget {
-  const ListingRatingLabel({required this.rating, super.key});
+  const ListingRatingLabel({
+    required this.rating,
+    this.color,
+    this.isShort = false,
+    super.key,
+  });
 
   final ListingRating rating;
+
+  /// Of the star and the words; the theme's own when null.
+  final Color? color;
+
+  /// Without how many reviewed it, where room is tight. Screen readers hear that anyway.
+  final bool isShort;
 
   @override
   Widget build(BuildContext context) {
@@ -22,11 +33,18 @@ class ListingRatingLabel extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.star, size: 18, color: theme.colorScheme.primary),
+          Icon(
+            Icons.star,
+            size: 18,
+            color: color ?? theme.colorScheme.primary,
+            applyTextScaling: true,
+          ),
           const SizedBox(width: 4),
-          Text(
-            l10n.catalogRating(shown, rating.count),
-            style: theme.textTheme.bodyMedium,
+          Flexible(
+            child: Text(
+              isShort ? shown : l10n.catalogRating(shown, rating.count),
+              style: theme.textTheme.bodyMedium?.copyWith(color: color),
+            ),
           ),
         ],
       ),

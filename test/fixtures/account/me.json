@@ -1,0 +1,12 @@
+{
+  "data": {
+    "username": "maria.santos",
+    "email": "maria@example.com",
+    "email_verified": true,
+    "first_name": "Maria",
+    "middle_name": null,
+    "last_name": "Santos",
+    "full_name": "Maria Santos",
+    "contact_number": "09171234567"
+  }
+}

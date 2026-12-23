@@ -72,7 +72,7 @@ void main() {
 
   test('hidden feature route redirects home', () {
     expect(
-      redirect(AppRoute.bookings, config: configWith(['catalog'])),
+      redirect(AppRoute.notifications, config: configWith(['catalog'])),
       AppRoute.root.path,
     );
     expect(
@@ -82,8 +82,45 @@ void main() {
   });
 
   test('token-only route while signed out goes to sign-in', () {
-    expect(redirect(AppRoute.bookings), AppRoute.signIn.path);
-    expect(redirect(AppRoute.notifications), AppRoute.signIn.path);
+    expect(redirect(AppRoute.bookings), '/sign-in?from=%2Fbookings');
+    expect(redirect(AppRoute.notifications), '/sign-in?from=%2Fnotifications');
+    expect(
+      redirect(AppRoute.accountDevices),
+      '/sign-in?from=%2Faccount%2Fdevices',
+    );
+  });
+
+  test('signing in returns to where the customer was', () {
+    String? after(String? from, [String path = '/sign-in']) =>
+        appRedirect(path: path, from: from, config: all, session: signedIn);
+
+    expect(after('/bookings'), '/bookings');
+    expect(after('/bookings', '/sign-in/new'), '/bookings');
+    expect(after(null), AppRoute.account.path);
+  });
+
+  test('it returns only to the app own screens', () {
+    for (final from in [
+      'https://evil.example',
+      '//evil.example',
+      'bookings',
+      '/nowhere',
+      '/sign-in/new',
+      '/startup',
+      '/',
+      '',
+    ]) {
+      expect(
+        appRedirect(
+          path: '/sign-in',
+          from: from,
+          config: all,
+          session: signedIn,
+        ),
+        AppRoute.account.path,
+        reason: from,
+      );
+    }
   });
 
   test('allowed routes stay', () {
@@ -103,7 +140,7 @@ void main() {
   test('a screen inside a tab needs what its tab needs', () {
     expect(
       appRedirect(path: '/bookings/BK-1', config: all, session: signedOut),
-      AppRoute.signIn.path,
+      '/sign-in?from=%2Fbookings%2FBK-1',
     );
     expect(
       appRedirect(
@@ -112,6 +149,43 @@ void main() {
         session: signedIn,
       ),
       AppRoute.root.path,
+    );
+  });
+
+  test('booking a listing needs the plan and a customer', () {
+    final form = AppRoute.bookPath('hotel-palwa');
+    expect(form, '/explore/hotel-palwa/book');
+    expect(AppRoute.forPath(form), AppRoute.book);
+    expect(AppRoute.forPath('/explore/book'), AppRoute.explore);
+    expect(
+      appRedirect(path: form, config: all, session: signedOut),
+      '/sign-in?from=%2Fexplore%2Fhotel-palwa%2Fbook',
+    );
+    expect(
+      appRedirect(path: '/sign-in', from: form, config: all, session: signedIn),
+      form,
+    );
+    expect(
+      appRedirect(
+        path: form,
+        config: configWith(['catalog']),
+        session: signedIn,
+      ),
+      AppRoute.root.path,
+    );
+  });
+
+  test('a customer keeps their bookings when the plan loses the feature', () {
+    final plan = configWith(['catalog']);
+    expect(
+      redirect(AppRoute.bookings, config: plan, session: signedIn),
+      isNull,
+    );
+    expect(isTabAvailable(AppRoute.bookings, plan.value!), isFalse);
+    expect(isTabAvailable(AppRoute.bookings, all.value!), isTrue);
+    expect(
+      redirect(AppRoute.root, config: configWith([]), session: signedIn),
+      AppRoute.account.path,
     );
   });
 

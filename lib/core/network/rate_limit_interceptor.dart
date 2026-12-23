@@ -3,10 +3,10 @@ import 'package:dgte_degrees/core/network/api_failure.dart';
 import 'package:dgte_degrees/core/network/idempotency.dart';
 import 'package:dio/dio.dart';
 
-/// Handles `429 too_many_requests` (docs/API.md, *Rate limits*): waits `Retry-After` (at most
-/// [maxWait]) and retries **once**, but only a request that is safe to repeat: a `GET`, or a
-/// request carrying an `Idempotency-Key`. Anything else, and a second `429`, goes on to the
-/// caller as [ApiRateLimited].
+/// Handles `429 too_many_requests` (docs/API.md, *Rate limits*): waits `Retry-After` and
+/// retries **once**, but only a request that is safe to repeat: a `GET`, or a request carrying
+/// an `Idempotency-Key`. Anything else, a second `429`, and a wait over [maxWait], which would
+/// look like a screen that hangs, goes on to the caller as [ApiRateLimited].
 class RateLimitInterceptor extends Interceptor {
   RateLimitInterceptor(this._dio, {Future<void> Function(Duration)? wait})
     : _wait = wait ?? Future<void>.delayed;
@@ -36,7 +36,8 @@ class RateLimitInterceptor extends Interceptor {
     final retryAfter = failure is ApiRateLimited
         ? failure.retryAfter
         : defaultRetryAfter;
-    await _wait(retryAfter > maxWait ? maxWait : retryAfter);
+    if (retryAfter > maxWait) return handler.next(err);
+    await _wait(retryAfter);
 
     options.extra[_retriedKey] = true;
     try {

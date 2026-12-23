@@ -54,6 +54,7 @@ class FakeApi implements HttpClientAdapter {
 
   final Map<String, List<FakeReply>> _routes = {};
   final Map<String, FakeReply Function(RequestOptions request)> _answers = {};
+  final Map<String, Future<void>> _holds = {};
 
   /// Queues [replies] for `method path`, e.g. `on('GET', 'app-config', ...)`.
   void on(String method, String path, List<FakeReply> replies) {
@@ -68,6 +69,11 @@ class FakeApi implements HttpClientAdapter {
     FakeReply Function(RequestOptions request) reply,
   ) {
     _answers['${method.toUpperCase()} $path'] = reply;
+  }
+
+  /// Keeps the answers to `method path` back until [until].
+  void hold(String method, String path, Future<void> until) {
+    _holds['${method.toUpperCase()} $path'] = until;
   }
 
   /// The requests received for `method path`.
@@ -92,6 +98,7 @@ class FakeApi implements HttpClientAdapter {
   ) async {
     requests.add(options);
     final route = _routeOf(options);
+    await _holds[route];
     final answer = _answers[route];
     final queue = _routes[route];
     final FakeReply reply;

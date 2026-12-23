@@ -1,5 +1,5 @@
-import 'package:dgte_degrees/app/theme/app_theme.dart';
 import 'package:dgte_degrees/core/app_config/app_config_provider.dart';
+import 'package:dgte_degrees/core/app_config/built_in_branding.dart';
 import 'package:dgte_degrees/core/app_config/feature.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_summary.dart';
 import 'package:dgte_degrees/features/catalog/data/newest_of_each_type_provider.dart';
@@ -111,75 +111,87 @@ class _LandingPageState extends ConsumerState<LandingPage> {
     return Scaffold(
       body: SingleChildScrollView(
         controller: _scroll,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            LandingHeader(
-              branding: branding,
-              actionLabel: canBook
-                  ? l10n.landingBookWithUs
-                  : l10n.landingGetTheApp,
-              onAction: lead,
-            ),
-            LandingHero(
-              branding: branding,
-              foundedYear: agencyFoundedYear,
-              reviews: summarizeReviews(listings),
-              nextDeparture: showListings
-                  ? ref.watch(nextDepartureProvider).value
-                  : null,
-              primaryLabel: l10n.landingGetTheApp,
-              onPrimary: () => _scrollTo(_installKey),
-              secondaryLabel: showTrips
-                  ? l10n.landingSeeTheTrips
-                  : l10n.landingMeetUs,
-              onSecondary: () => _scrollTo(showTrips ? _tripsKey : _aboutKey),
-            ),
-            if (_belowTheFold) ...[
-              if (showTrips)
-                KeyedSubtree(
-                  key: _tripsKey,
-                  child: TripsSection(
-                    listings: listings,
-                    photos: showcase.photos,
-                    linkLabel: leadLabel,
-                    onLink: lead,
-                  ),
-                ),
-              KeyedSubtree(
-                key: _aboutKey,
-                child: AboutSection(
+        // One group for screen readers, so a step of the scroll moves the group instead of
+        // every item in it: on the web, each of those is an element of its own to lay out again.
+        child: Semantics(
+          container: true,
+          explicitChildNodes: true,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            // Each section on its own layer: scrolling then only moves them. Without that, every
+            // step of the scroll would draw the whole page again.
+            children: [
+              for (final section in [
+                LandingHeader(
                   branding: branding,
-                  features: features,
-                  linkLabel: leadLabel,
-                  onLink: lead,
+                  actionLabel: canBook
+                      ? l10n.landingBookWithUs
+                      : l10n.landingGetTheApp,
+                  onAction: lead,
                 ),
-              ),
-              if (review != null) ReviewQuoteSection(review: review),
-              if (canBook)
-                KeyedSubtree(
-                  key: _bookKey,
-                  child: BookWithUsSection(
-                    agencyName: branding.displayName,
-                    contacts: contacts,
+                LandingHero(
+                  branding: branding,
+                  foundedYear: agencyFoundedYear,
+                  reviews: summarizeReviews(listings),
+                  nextDeparture: showListings
+                      ? ref.watch(nextDepartureProvider).value
+                      : null,
+                  primaryLabel: l10n.landingGetTheApp,
+                  onPrimary: () => _scrollTo(_installKey),
+                  secondaryLabel: showTrips
+                      ? l10n.landingSeeTheTrips
+                      : l10n.landingMeetUs,
+                  onSecondary: () =>
+                      _scrollTo(showTrips ? _tripsKey : _aboutKey),
+                ),
+                if (_belowTheFold) ...[
+                  if (showTrips)
+                    KeyedSubtree(
+                      key: _tripsKey,
+                      child: TripsSection(
+                        listings: listings,
+                        photos: showcase.photos,
+                        linkLabel: leadLabel,
+                        onLink: lead,
+                      ),
+                    ),
+                  KeyedSubtree(
+                    key: _aboutKey,
+                    child: AboutSection(
+                      branding: branding,
+                      features: features,
+                      linkLabel: leadLabel,
+                      onLink: lead,
+                    ),
                   ),
-                ),
-              KeyedSubtree(
-                key: _installKey,
-                child: InstallSection(
-                  agencyName: branding.displayName,
-                  photo: showcase.photos.isEmpty
-                      ? null
-                      : showcase.photos.first.url,
-                ),
-              ),
-              LandingFooter(
-                agencyName: branding.displayName,
-                foundedYear: agencyFoundedYear,
-                contacts: config?.contacts,
-              ),
+                  if (review != null) ReviewQuoteSection(review: review),
+                  if (canBook)
+                    KeyedSubtree(
+                      key: _bookKey,
+                      child: BookWithUsSection(
+                        agencyName: branding.displayName,
+                        contacts: contacts,
+                      ),
+                    ),
+                  KeyedSubtree(
+                    key: _installKey,
+                    child: InstallSection(
+                      agencyName: branding.displayName,
+                      photo: showcase.photos.isEmpty
+                          ? null
+                          : showcase.photos.first.url,
+                    ),
+                  ),
+                  LandingFooter(
+                    agencyName: branding.displayName,
+                    foundedYear: agencyFoundedYear,
+                    contacts: config?.contacts,
+                  ),
+                ],
+              ])
+                RepaintBoundary(child: section),
             ],
-          ],
+          ),
         ),
       ),
     );

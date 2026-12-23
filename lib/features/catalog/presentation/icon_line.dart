@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// One line of a listing's facts: an [icon] and its [text].
+/// One line of a listing's facts: an [icon] on its own tile, and its [text].
 class IconLine extends StatelessWidget {
   const IconLine({required this.icon, required this.text, super.key});
 
@@ -11,12 +11,16 @@ class IconLine extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 6),
     child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(
-          icon,
-          size: 20,
-          color: Theme.of(context).colorScheme.onSurfaceVariant,
+        DecoratedBox(
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.surfaceContainerHigh,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(8),
+            child: Icon(icon, size: 20, applyTextScaling: true),
+          ),
         ),
         const SizedBox(width: 12),
         Expanded(child: Text(text)),

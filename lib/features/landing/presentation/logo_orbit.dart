@@ -1,11 +1,11 @@
+import 'package:dgte_degrees/app/theme/app_palette.dart';
+import 'package:dgte_degrees/app/theme/app_typography.dart';
 import 'package:dgte_degrees/core/app_config/branding.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_summary.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_dates.dart';
-import 'package:dgte_degrees/features/landing/presentation/agency_logo.dart';
 import 'package:dgte_degrees/features/landing/presentation/echo_rings.dart';
-import 'package:dgte_degrees/features/landing/presentation/landing_palette.dart';
-import 'package:dgte_degrees/features/landing/presentation/landing_theme.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
+import 'package:dgte_degrees/shared/widgets/agency_logo.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The hero's picture: the agency's logo on a white disc, gold rings echoing out from it, a card
@@ -24,7 +24,7 @@ class LogoOrbit extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final palette = LandingPalette.of(context);
+    final palette = AppPalette.of(context);
     return LayoutBuilder(
       builder: (context, constraints) {
         final d = constraints.maxWidth.clamp(240.0, 600.0);
@@ -135,7 +135,7 @@ class _FloatingCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = LandingPalette.of(context);
+    final palette = AppPalette.of(context);
     final text = Theme.of(context).textTheme;
     final label = this.label;
     return ConstrainedBox(
@@ -214,7 +214,7 @@ class _Wonder extends StatelessWidget {
       children: [
         Text(
           '360°',
-          style: landingAccent(text.headlineLarge)?.copyWith(color: color),
+          style: accentStyle(text.headlineLarge)?.copyWith(color: color),
         ),
         Text(
           words.toUpperCase(),

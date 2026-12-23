@@ -1,4 +1,4 @@
-import 'package:dgte_degrees/features/landing/presentation/landing_theme.dart';
+import 'package:dgte_degrees/app/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A heading in two typefaces: [title] in the text font, then [accent] on the next line in
@@ -35,7 +35,7 @@ class SplitHeading extends StatelessWidget {
             TextSpan(text: '$title\n', style: base),
             TextSpan(
               text: accent,
-              style: landingAccent(base)?.copyWith(
+              style: accentStyle(base)?.copyWith(
                 color: accentColor ?? Theme.of(context).colorScheme.primary,
                 fontSize: (base?.fontSize ?? 40) * 1.04,
               ),

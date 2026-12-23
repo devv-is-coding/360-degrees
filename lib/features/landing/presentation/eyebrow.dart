@@ -1,4 +1,4 @@
-import 'package:dgte_degrees/features/landing/presentation/landing_palette.dart';
+import 'package:dgte_degrees/app/theme/app_palette.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The small spaced capitals above a heading, after a short rule (when [rule] is set), in
@@ -12,7 +12,7 @@ class Eyebrow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = this.color ?? LandingPalette.of(context).gold;
+    final color = this.color ?? AppPalette.of(context).gold;
     final label = Text(
       text.toUpperCase(),
       style: Theme.of(context).textTheme.labelMedium?.copyWith(

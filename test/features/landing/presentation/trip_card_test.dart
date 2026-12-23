@@ -1,13 +1,13 @@
 import 'dart:ui' as ui;
 
-import 'package:dgte_degrees/features/landing/presentation/landing_palette.dart';
+import 'package:dgte_degrees/app/theme/app_palette.dart';
 import 'package:dgte_degrees/features/landing/presentation/trip_card.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  const palette = LandingPalette.standard;
+  const palette = AppPalette.light;
 
   for (final (name, colors) in [
     ('sun', palette.sun),

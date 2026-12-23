@@ -33,6 +33,11 @@ void main() {
     expect(rest, php(120000, '₱1,200.00'));
   });
 
+  test('multiplying gives the price of several', () {
+    expect(php(49900, '₱499.00') * 3, php(149700, '₱1,497.00'));
+    expect(php(49900, '₱499.00') * 0, php(0, '₱0.00'));
+  });
+
   test('adding different currencies throws', () {
     const usd = Money(amountMinor: 100, currency: 'USD', formatted: r'$1.00');
 

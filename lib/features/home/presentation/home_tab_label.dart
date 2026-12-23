@@ -10,10 +10,11 @@ String homeTabLabel(AppRoute tab, AppLocalizations l10n) => switch (tab) {
   _ => l10n.tabAccount,
 };
 
-/// The icon of a home tab.
-IconData homeTabIcon(AppRoute tab) => switch (tab) {
-  AppRoute.explore => Icons.explore_outlined,
-  AppRoute.bookings => Icons.luggage_outlined,
-  AppRoute.notifications => Icons.notifications_outlined,
-  _ => Icons.person_outline,
+/// The icon of a home tab, filled in while it is the one shown.
+IconData homeTabIcon(AppRoute tab, {bool isShown = false}) => switch (tab) {
+  AppRoute.explore => isShown ? Icons.explore : Icons.explore_outlined,
+  AppRoute.bookings => isShown ? Icons.luggage : Icons.luggage_outlined,
+  AppRoute.notifications =>
+    isShown ? Icons.notifications : Icons.notifications_outlined,
+  _ => isShown ? Icons.person : Icons.person_outline,
 };

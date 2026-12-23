@@ -1,5 +1,8 @@
 import 'package:dgte_degrees/core/app_config/app_config_provider.dart';
+import 'package:dgte_degrees/core/app_config/built_in_branding.dart';
 import 'package:dgte_degrees/core/auth/session_controller.dart';
+import 'package:dgte_degrees/l10n/app_localizations.dart';
+import 'package:dgte_degrees/shared/widgets/agency_logo.dart';
 import 'package:dgte_degrees/shared/widgets/async_value_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -34,15 +37,38 @@ class StartupScreen extends ConsumerWidget {
 
     return Scaffold(
       body: SafeArea(
-        child: AsyncValueView<void>(
-          value: status,
-          onRetry: () {
-            if (config.hasError) ref.invalidate(appConfigProvider);
-            if (session.hasError) ref.invalidate(sessionControllerProvider);
-          },
-          data: (_) => const SizedBox.shrink(),
-        ),
+        child: status.isLoading
+            ? const _Opening()
+            : AsyncValueView<void>(
+                value: status,
+                onRetry: () {
+                  if (config.hasError) ref.invalidate(appConfigProvider);
+                  if (session.hasError) {
+                    ref.invalidate(sessionControllerProvider);
+                  }
+                },
+                data: (_) => const SizedBox.shrink(),
+              ),
       ),
     );
   }
+}
+
+/// The logo above a progress indicator, while the app gets ready.
+class _Opening extends StatelessWidget {
+  const _Opening();
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const AgencyLogo(branding: builtInBranding, size: 128),
+        const SizedBox(height: 32),
+        CircularProgressIndicator(
+          semanticsLabel: AppLocalizations.of(context).loading,
+        ),
+      ],
+    ),
+  );
 }

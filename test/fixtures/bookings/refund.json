@@ -1,0 +1,6 @@
+{
+  "id": 12, "status": "requested", "type": "full",
+  "amount": { "amount_minor": 59900, "currency": "PHP", "formatted": "₱599.00" },
+  "reason": "The trip was moved.", "decision_reason": null,
+  "requested_at": "2026-12-12T03:00:00+00:00", "decided_at": null, "processed_at": null
+}

@@ -1,13 +1,13 @@
+import 'package:dgte_degrees/app/theme/app_palette.dart';
 import 'package:dgte_degrees/features/landing/presentation/echo_rings.dart';
 import 'package:dgte_degrees/features/landing/presentation/eyebrow.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_layout.dart';
-import 'package:dgte_degrees/features/landing/presentation/landing_palette.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_section.dart';
 import 'package:dgte_degrees/features/landing/presentation/phone_mockup.dart';
 import 'package:dgte_degrees/features/landing/presentation/scroll_reveal.dart';
-import 'package:dgte_degrees/features/landing/presentation/split_heading.dart';
 import 'package:dgte_degrees/features/landing/presentation/store_badges.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
+import 'package:dgte_degrees/shared/widgets/split_heading.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// "The world is waiting": the closing call to install, on the brand colour, with the store
@@ -21,7 +21,7 @@ class InstallSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final palette = LandingPalette.of(context);
+    final palette = AppPalette.of(context);
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     final compact =

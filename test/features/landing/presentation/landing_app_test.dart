@@ -15,12 +15,13 @@ import 'package:dgte_degrees/features/landing/data/landing_showcase_provider.dar
 import 'package:dgte_degrees/features/landing/data/next_departure_provider.dart';
 import 'package:dgte_degrees/features/landing/data/store_links.dart';
 import 'package:dgte_degrees/features/landing/data/store_links_provider.dart';
-import 'package:dgte_degrees/features/landing/presentation/agency_logo.dart';
+import 'package:dgte_degrees/features/landing/presentation/about_section.dart';
 import 'package:dgte_degrees/features/landing/presentation/book_with_us_section.dart';
 import 'package:dgte_degrees/features/landing/presentation/echo_rings.dart';
 import 'package:dgte_degrees/features/landing/presentation/hover_underline.dart';
 import 'package:dgte_degrees/features/landing/presentation/install_section.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_app.dart';
+import 'package:dgte_degrees/features/landing/presentation/landing_footer.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_header.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_hero.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_layout.dart';
@@ -28,8 +29,9 @@ import 'package:dgte_degrees/features/landing/presentation/logo_orbit.dart';
 import 'package:dgte_degrees/features/landing/presentation/scroll_reveal.dart';
 import 'package:dgte_degrees/features/landing/presentation/trip_card.dart';
 import 'package:dgte_degrees/features/landing/presentation/trips_section.dart';
+import 'package:dgte_degrees/shared/widgets/agency_logo.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/semantics.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -1030,6 +1032,72 @@ void main() {
     );
 
     expect(tester.takeException(), isNull);
+  });
+
+  // Scrolling moves the sections; drawing them all again on every step made the page stutter
+  // on slow computers and phones.
+  testWidgets('scrolling draws no section again', (tester) async {
+    await pumpLanding(
+      tester,
+      size: const Size(1440, 900),
+      listings: () async => [_listing('a')],
+    );
+    final layers = {
+      for (final section in [
+        LandingHeader,
+        LandingHero,
+        TripsSection,
+        AboutSection,
+        InstallSection,
+        LandingFooter,
+      ])
+        section: tester.renderObject<RenderRepaintBoundary>(
+          find
+              .ancestor(
+                of: find.byType(section),
+                matching: find.descendant(
+                  of: find.byType(SingleChildScrollView),
+                  matching: find.byType(RepaintBoundary),
+                ),
+              )
+              .first,
+        )..debugResetMetrics(),
+    };
+
+    final position = tester
+        .state<ScrollableState>(find.byType(Scrollable).first)
+        .position;
+    for (var step = 0; step < 5; step++) {
+      position.jumpTo(position.pixels + 60);
+      await tester.pump();
+    }
+
+    expect(position.pixels, 300);
+    for (final MapEntry(key: section, value: layer) in layers.entries) {
+      expect(layer.debugSymmetricPaintCount, 0, reason: '$section');
+    }
+  });
+
+  // The web gives every item a screen reader can reach its own element: placed one by one, all
+  // of them were laid out again on every step of the scroll.
+  testWidgets('scrolling moves the page for screen readers in one piece', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await pumpLanding(tester, size: const Size(1440, 900));
+    final scrollable = find.byType(Scrollable).first;
+
+    SemanticsNode scroller() => find.semantics.scrollable().evaluate().single;
+
+    expect(scroller().childrenCount, 1);
+    tester.state<ScrollableState>(scrollable).position.jumpTo(300);
+    await tester.pump();
+
+    expect(scroller().childrenCount, 1);
+    // Everything is still there to read.
+    expect(find.semantics.byLabel(RegExp('See the world')), findsAny);
+    expect(find.semantics.byLabel(RegExp('Browse every trip')), findsAny);
+    semantics.dispose();
   });
 
   testWidgets('wide layout keeps content within the maximum width', (

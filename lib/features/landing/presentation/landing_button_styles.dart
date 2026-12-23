@@ -1,5 +1,5 @@
-import 'package:dgte_degrees/features/landing/presentation/landing_palette.dart';
-import 'package:dgte_degrees/features/landing/presentation/landing_theme.dart';
+import 'package:dgte_degrees/app/theme/app_palette.dart';
+import 'package:dgte_degrees/app/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Whether the mouse is over the button, or the keyboard is on it.
@@ -16,7 +16,7 @@ ButtonStyle landingPillStyle(
   TextStyle? textStyle,
   double elevation = 0,
 }) {
-  final palette = LandingPalette.of(context);
+  final palette = AppPalette.of(context);
   final scheme = Theme.of(context).colorScheme;
   return FilledButton.styleFrom(
     minimumSize: minimumSize,
@@ -28,7 +28,7 @@ ButtonStyle landingPillStyle(
       (states) => _lit(states) ? scheme.primary : palette.ink,
     ),
     foregroundColor: WidgetStateProperty.resolveWith(
-      (states) => _lit(states) ? scheme.onPrimary : landingOnPhoto,
+      (states) => _lit(states) ? scheme.onPrimary : onPhoto,
     ),
     elevation: WidgetStateProperty.resolveWith(
       (states) => states.contains(WidgetState.pressed)
@@ -42,7 +42,7 @@ ButtonStyle landingPillStyle(
 
 /// The page's outlined pill: navy on paper, filling with navy under the mouse.
 ButtonStyle landingOutlineStyle(BuildContext context) {
-  final palette = LandingPalette.of(context);
+  final palette = AppPalette.of(context);
   return OutlinedButton.styleFrom(
     minimumSize: const Size(48, 52),
     side: BorderSide(color: palette.ink),
@@ -52,7 +52,7 @@ ButtonStyle landingOutlineStyle(BuildContext context) {
       (states) => _lit(states) ? palette.ink : palette.ink.withValues(alpha: 0),
     ),
     foregroundColor: WidgetStateProperty.resolveWith(
-      (states) => _lit(states) ? landingOnPhoto : palette.ink,
+      (states) => _lit(states) ? onPhoto : palette.ink,
     ),
   );
 }

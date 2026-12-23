@@ -9,6 +9,15 @@ class MemoryTokenStore implements TokenStore {
   /// Makes [read] throw, like a Keychain or Keystore the app can no longer read.
   bool failReads = false;
 
+  /// Makes [write] throw, like a phone whose secure storage is broken.
+  bool failWrites = false;
+
+  /// Makes [delete] throw, and leaves the token where it is.
+  bool failDeletes = false;
+
+  /// Called as the token is deleted.
+  void Function()? onDelete;
+
   @override
   Future<String?> read() async {
     if (failReads) throw Exception('unreadable');
@@ -16,8 +25,15 @@ class MemoryTokenStore implements TokenStore {
   }
 
   @override
-  Future<void> write(String token) async => this.token = token;
+  Future<void> write(String token) async {
+    if (failWrites) throw Exception('cannot write');
+    this.token = token;
+  }
 
   @override
-  Future<void> delete() async => token = null;
+  Future<void> delete() async {
+    if (failDeletes) throw Exception('cannot delete');
+    onDelete?.call();
+    token = null;
+  }
 }

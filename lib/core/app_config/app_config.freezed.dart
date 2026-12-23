@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AppConfig {
 
- AgencyInfo get agency; Branding get branding; Contacts get contacts; String get currency;@FeaturesConverter() Set<Feature> get features;
+ AgencyInfo get agency;@BrandingConverter() Branding get branding; Contacts get contacts; String get currency;@FeaturesConverter() Set<Feature> get features;
 /// Create a copy of AppConfig
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -54,7 +54,7 @@ abstract mixin class $AppConfigCopyWith<$Res>  {
   factory $AppConfigCopyWith(AppConfig value, $Res Function(AppConfig) _then) = _$AppConfigCopyWithImpl;
 @useResult
 $Res call({
- AgencyInfo agency, Branding branding, Contacts contacts, String currency,@FeaturesConverter() Set<Feature> features
+ AgencyInfo agency,@BrandingConverter() Branding branding, Contacts contacts, String currency,@FeaturesConverter() Set<Feature> features
 });
 
 
@@ -190,7 +190,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AgencyInfo agency,  Branding branding,  Contacts contacts,  String currency, @FeaturesConverter()  Set<Feature> features)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AgencyInfo agency, @BrandingConverter()  Branding branding,  Contacts contacts,  String currency, @FeaturesConverter()  Set<Feature> features)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AppConfig() when $default != null:
 return $default(_that.agency,_that.branding,_that.contacts,_that.currency,_that.features);case _:
@@ -211,7 +211,7 @@ return $default(_that.agency,_that.branding,_that.contacts,_that.currency,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AgencyInfo agency,  Branding branding,  Contacts contacts,  String currency, @FeaturesConverter()  Set<Feature> features)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AgencyInfo agency, @BrandingConverter()  Branding branding,  Contacts contacts,  String currency, @FeaturesConverter()  Set<Feature> features)  $default,) {final _that = this;
 switch (_that) {
 case _AppConfig():
 return $default(_that.agency,_that.branding,_that.contacts,_that.currency,_that.features);case _:
@@ -231,7 +231,7 @@ return $default(_that.agency,_that.branding,_that.contacts,_that.currency,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AgencyInfo agency,  Branding branding,  Contacts contacts,  String currency, @FeaturesConverter()  Set<Feature> features)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AgencyInfo agency, @BrandingConverter()  Branding branding,  Contacts contacts,  String currency, @FeaturesConverter()  Set<Feature> features)?  $default,) {final _that = this;
 switch (_that) {
 case _AppConfig() when $default != null:
 return $default(_that.agency,_that.branding,_that.contacts,_that.currency,_that.features);case _:
@@ -246,11 +246,11 @@ return $default(_that.agency,_that.branding,_that.contacts,_that.currency,_that.
 @JsonSerializable()
 
 class _AppConfig extends AppConfig {
-  const _AppConfig({required this.agency, required this.branding, required this.contacts, required this.currency, @FeaturesConverter() required  Set<Feature> features}): _features = features,super._();
+  const _AppConfig({required this.agency, @BrandingConverter() required this.branding, required this.contacts, required this.currency, @FeaturesConverter() required  Set<Feature> features}): _features = features,super._();
   factory _AppConfig.fromJson(Map<String, dynamic> json) => _$AppConfigFromJson(json);
 
 @override final  AgencyInfo agency;
-@override final  Branding branding;
+@override@BrandingConverter() final  Branding branding;
 @override final  Contacts contacts;
 @override final  String currency;
  final  Set<Feature> _features;
@@ -296,7 +296,7 @@ abstract mixin class _$AppConfigCopyWith<$Res> implements $AppConfigCopyWith<$Re
   factory _$AppConfigCopyWith(_AppConfig value, $Res Function(_AppConfig) _then) = __$AppConfigCopyWithImpl;
 @override @useResult
 $Res call({
- AgencyInfo agency, Branding branding, Contacts contacts, String currency,@FeaturesConverter() Set<Feature> features
+ AgencyInfo agency,@BrandingConverter() Branding branding, Contacts contacts, String currency,@FeaturesConverter() Set<Feature> features
 });
 
 

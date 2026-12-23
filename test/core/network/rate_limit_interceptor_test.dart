@@ -45,12 +45,28 @@ void main() {
     expect(api.requests, hasLength(2));
   });
 
-  test('the wait is capped at 60 seconds', () async {
-    api.on('GET', 'listings', [tooMany('600'), ok]);
+  test('a wait of 60 seconds is still waited out', () async {
+    api.on('GET', 'listings', [tooMany('60'), ok]);
 
-    await client.get('listings', decode: identity);
-
+    expect(await client.get('listings', decode: identity), 'ok');
     expect(waits, [const Duration(seconds: 60)]);
+  });
+
+  test('a longer wait fails at once and says how long', () async {
+    api.on('GET', 'listings', [tooMany('61'), ok]);
+
+    await expectLater(
+      client.get('listings', decode: identity),
+      throwsA(
+        isA<ApiRateLimited>().having(
+          (f) => f.retryAfter,
+          'retryAfter',
+          const Duration(seconds: 61),
+        ),
+      ),
+    );
+    expect(waits, isEmpty);
+    expect(api.requests, hasLength(1));
   });
 
   test('second 429 throws ApiRateLimited', () async {

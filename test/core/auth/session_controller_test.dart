@@ -1,3 +1,5 @@
+import 'package:dgte_degrees/core/auth/firebase_session_failure.dart';
+import 'package:dgte_degrees/core/auth/firebase_session_provider.dart';
 import 'package:dgte_degrees/core/auth/session_controller.dart';
 import 'package:dgte_degrees/core/auth/session_state.dart';
 import 'package:dgte_degrees/core/auth/token_store_provider.dart';
@@ -10,17 +12,20 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../support/fake_api.dart';
+import '../../support/fake_firebase_session.dart';
 import '../../support/memory_token_store.dart';
 import '../../support/test_container.dart';
 
 void main() {
   late MemoryTokenStore store;
   late FakeApi api;
+  late FakeFirebaseSession firebase;
   late ProviderContainer container;
 
   ProviderContainer start(String? storedToken) {
     store = MemoryTokenStore(storedToken);
     api = FakeApi();
+    firebase = FakeFirebaseSession();
     container = testContainer(
       overrides: [
         appEnvironmentProvider.overrideWithValue(
@@ -30,6 +35,7 @@ void main() {
           ),
         ),
         tokenStoreProvider.overrideWithValue(store),
+        firebaseSessionProvider.overrideWithValue(firebase),
       ],
     );
     container.read(dioProvider).httpClientAdapter = api;
@@ -109,6 +115,60 @@ void main() {
 
     expect(store.token, isNull);
     expect(await session(), const SignedOut());
+  });
+
+  test('signOut deletes the token before it says signed out', () async {
+    start('t1');
+    await session();
+    SessionState? whenDeleted;
+    store.onDelete = () =>
+        whenDeleted = container.read(sessionControllerProvider).value;
+
+    await controller().signOut(remote: false);
+
+    expect(whenDeleted, const SignedIn('t1'));
+    expect(await session(), const SignedOut());
+  });
+
+  test('a token that cannot be deleted still signs out', () async {
+    start('t1');
+    await session();
+    store.failDeletes = true;
+
+    await controller().signOut(remote: false);
+
+    expect(await session(), const SignedOut());
+  });
+
+  test('signOut leaves Firebase too, and survives it failing', () async {
+    start('t1');
+    await session();
+    firebase.failure = const FirebaseSessionFailure(
+      FirebaseSessionProblem.offline,
+    );
+
+    await controller().signOut(remote: false);
+
+    expect(firebase.calls, ['signOut']);
+    expect(store.token, isNull);
+    expect(await session(), const SignedOut());
+  });
+
+  test('signOut is done here before the server answers', () async {
+    start('t1');
+    await session();
+    SessionState? whenAsked;
+    String? storedWhenAsked = 'not asked';
+    api.answer('POST', 'auth/logout', (request) {
+      whenAsked = container.read(sessionControllerProvider).value;
+      storedWhenAsked = store.token;
+      return const FakeReply.text(204, '');
+    });
+
+    await controller().signOut();
+
+    expect(whenAsked, const SignedOut());
+    expect(storedWhenAsked, isNull);
   });
 
   test('a local sign-out sends nothing', () async {

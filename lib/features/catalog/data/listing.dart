@@ -5,6 +5,7 @@ import 'package:dgte_degrees/features/catalog/data/listing_option.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_profile.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_review.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_summary.dart';
+import 'package:dgte_degrees/features/catalog/data/option_availability.dart';
 import 'package:flutter/foundation.dart';
 
 /// A listing's whole page (docs/API.md, `GET listings/{slug}`): what a list shows of it (the
@@ -59,6 +60,10 @@ class Listing {
 
   /// Set on tours only.
   final Itinerary? itinerary;
+
+  /// Whether any of its options is counted this way.
+  bool has(OptionAvailability kind) =>
+      options.any((option) => option.availability == kind);
 }
 
 List<T> _list<T>(Object? json, T Function(Map<String, Object?> json) item) => [

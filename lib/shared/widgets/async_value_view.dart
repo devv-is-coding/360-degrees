@@ -1,5 +1,7 @@
+import 'package:dgte_degrees/core/auth/firebase_session_failure.dart';
 import 'package:dgte_degrees/core/network/api_failure.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
+import 'package:dgte_degrees/shared/widgets/message_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -33,64 +35,44 @@ class AsyncValueView<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final loading = Center(
+      child: CircularProgressIndicator(semanticsLabel: l10n.loading),
+    );
     return switch (value) {
+      // Trying again after a failure is loading too.
+      AsyncValue(isLoading: true, hasValue: false) => loading,
       AsyncData(:final value) =>
         empty != null && (isEmpty?.call(value) ?? false) ? empty! : data(value),
-      AsyncError(:final error) => _FailureView(
+      AsyncError(:final error) => MessageView(
+        icon: _cause(error) is ApiNetworkFailure
+            ? Icons.cloud_off_outlined
+            : Icons.error_outline,
         message: failureMessage(error, l10n),
-        retryLabel: l10n.retry,
-        onRetry: onRetry,
+        actionLabel: l10n.retry,
+        onAction: onRetry,
       ),
-      AsyncLoading() => Center(
-        child: CircularProgressIndicator(semanticsLabel: l10n.loading),
-      ),
+      AsyncLoading() => loading,
     };
   }
 
   /// The text to show for [error].
-  static String failureMessage(Object error, AppLocalizations l10n) {
-    final cause = error is ProviderException ? error.exception : error;
-    return switch (cause) {
-      ApiNetworkFailure() => l10n.errorOffline,
-      ApiUnexpected() => l10n.errorUnexpected,
-      ApiFailure(:final message) => message,
-      _ => l10n.errorUnexpected,
-    };
-  }
-}
+  static String failureMessage(Object error, AppLocalizations l10n) =>
+      switch (_cause(error)) {
+        ApiNetworkFailure() => l10n.errorOffline,
+        ApiUnexpected() => l10n.errorUnexpected,
+        ApiFailure(:final message) => message,
+        FirebaseSessionFailure(:final problem) => switch (problem) {
+          FirebaseSessionProblem.offline => l10n.errorOffline,
+          FirebaseSessionProblem.wrongPassword => l10n.firebaseWrongPassword,
+          FirebaseSessionProblem.emailInUse => l10n.firebaseEmailInUse,
+          FirebaseSessionProblem.invalidEmail => l10n.firebaseInvalidEmail,
+          FirebaseSessionProblem.tooManyRequests =>
+            l10n.firebaseTooManyRequests,
+          FirebaseSessionProblem.unavailable => l10n.firebaseUnavailable,
+        },
+        _ => l10n.errorUnexpected,
+      };
 
-class _FailureView extends StatelessWidget {
-  const _FailureView({
-    required this.message,
-    required this.retryLabel,
-    required this.onRetry,
-  });
-
-  final String message;
-  final String retryLabel;
-  final VoidCallback? onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final onRetry = this.onRetry;
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              message,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodyLarge,
-            ),
-            if (onRetry != null) ...[
-              const SizedBox(height: 16),
-              FilledButton(onPressed: onRetry, child: Text(retryLabel)),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
+  static Object _cause(Object error) =>
+      error is ProviderException ? error.exception : error;
 }

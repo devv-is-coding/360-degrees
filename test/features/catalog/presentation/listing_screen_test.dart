@@ -1,10 +1,13 @@
 import 'package:dgte_degrees/app/router/app_router.dart';
+import 'package:dgte_degrees/features/catalog/presentation/listing_gallery.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../support/fake_api.dart';
 import '../../../support/fixtures.dart';
 import '../../../support/pump_app.dart';
+import '../../../support/real_fonts.dart';
+import '../../../support/whole_words.dart';
 
 Map<String, Object?> _details(
   String name, [
@@ -81,6 +84,37 @@ void main() {
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     expect(find.byTooltip('Filters'), findsOneWidget);
+  });
+
+  testWidgets(
+    'the photo runs the full width of a phone, below the status bar',
+    (tester) async {
+      tester.view.padding = const FakeViewPadding(top: 40);
+      await open(tester, _details('hotel'), size: const Size(400, 900));
+
+      final photo = tester.getRect(find.byType(ListingGallery));
+      expect(photo.left, 0);
+      expect(photo.width, 400);
+      expect(photo.top, 40);
+      expect(
+        tester.getRect(find.byType(BackButton)).top,
+        greaterThanOrEqualTo(40),
+      );
+    },
+  );
+
+  testWidgets('the name keeps its words whole at 320 px and 200%', (
+    tester,
+  ) async {
+    await tester.runAsync(loadAppFonts);
+    await open(
+      tester,
+      _details('hotel'),
+      size: const Size(320, 3000),
+      textScale: 2,
+    );
+
+    expectWholeWords(tester, find.text('Hotel Palwa Dumaguete'));
   });
 
   testWidgets('a hotel shows its facts, rooms, amenities and reviews', (
@@ -228,6 +262,27 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    testWidgets('more nights than the API checks are caught when typed', (
+      tester,
+    ) async {
+      await open(tester, _details('hotel'));
+      await tester.tap(find.text('Check dates'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Switch to input'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, '01/10/2027');
+      await tester.enterText(find.byType(TextField).last, '04/10/2027');
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Pick 62 nights or fewer to see what is left.'),
+        findsOneWidget,
+      );
+      expect(find.text('Check dates'), findsOneWidget);
+      expect(api.requestsTo('GET', hotelPath), isEmpty);
+    });
+
     testWidgets('a tour shows the seats left on each option', (tester) async {
       await open(
         tester,
@@ -296,7 +351,10 @@ void main() {
         'from': '2026-12-20',
         'to': '2026-12-22',
       });
-      expect(find.text('20–22 Dec 2026 · 2 nights'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel('20–22 Dec 2026 · 2 nights'),
+        findsOneWidget,
+      );
       expect(find.text('2 rooms left'), findsOneWidget);
       expect(find.text('Full on these dates'), findsOneWidget);
     });
