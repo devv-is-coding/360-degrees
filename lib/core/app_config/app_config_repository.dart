@@ -12,6 +12,10 @@ class AppConfigRepository {
   final ApiClient _api;
   final AppConfigCache _cache;
 
+  /// Whether the last config [fetch] gave is only the one kept from an earlier launch.
+  bool get usesCachedCopy => _usesCachedCopy;
+  bool _usesCachedCopy = false;
+
   /// The agency's config. Without a connection ([ApiNetworkFailure]) it falls back to the
   /// last one that loaded; any other failure, such as `503 unavailable` while the agency is
   /// set up, is passed on, since a cached config would hide it.
@@ -25,10 +29,12 @@ class AppConfigRepository {
         },
       );
       await _keep(json);
+      _usesCachedCopy = false;
       return config;
     } on ApiNetworkFailure catch (failure, stackTrace) {
       final cached = await _cached();
       if (cached == null) Error.throwWithStackTrace(failure, stackTrace);
+      _usesCachedCopy = true;
       return cached;
     }
   }

@@ -8,6 +8,9 @@ class HexColorConverter implements JsonConverter<Color, String> {
 
   static final RegExp _pattern = RegExp(r'^#([0-9a-fA-F]{6})$');
 
+  /// Whether [json] is a `#RRGGBB` colour.
+  bool canRead(String json) => _pattern.hasMatch(json);
+
   @override
   Color fromJson(String json) {
     final match = _pattern.firstMatch(json);

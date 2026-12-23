@@ -1,5 +1,6 @@
 import 'package:dgte_degrees/core/app_config/agency_info.dart';
 import 'package:dgte_degrees/core/app_config/branding.dart';
+import 'package:dgte_degrees/core/app_config/branding_converter.dart';
 import 'package:dgte_degrees/core/app_config/contacts.dart';
 import 'package:dgte_degrees/core/app_config/feature.dart';
 import 'package:dgte_degrees/core/app_config/features_converter.dart';
@@ -14,7 +15,7 @@ part 'app_config.g.dart';
 abstract class AppConfig with _$AppConfig {
   const factory AppConfig({
     required AgencyInfo agency,
-    required Branding branding,
+    @BrandingConverter() required Branding branding,
     required Contacts contacts,
     required String currency,
     @FeaturesConverter() required Set<Feature> features,

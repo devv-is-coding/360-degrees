@@ -2,7 +2,8 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'app_config_stale_signal.g.dart';
 
-/// Raised when an API answer shows the app config is out of date: the plan no longer
+/// Raised when the app config may be out of date: the customer came back to the app, or an API
+/// answer shows it: the plan no longer
 /// includes a feature (`403 feature_not_in_plan`), or the agency became read-only
 /// (`403 agency_read_only`). [appConfigProvider] watches it and reads `app-config` again, so
 /// the missing feature's screens disappear and the read-only notice shows.

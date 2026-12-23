@@ -8,7 +8,8 @@ part of 'app_config_stale_signal.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Raised when an API answer shows the app config is out of date: the plan no longer
+/// Raised when the app config may be out of date: the customer came back to the app, or an API
+/// answer shows it: the plan no longer
 /// includes a feature (`403 feature_not_in_plan`), or the agency became read-only
 /// (`403 agency_read_only`). [appConfigProvider] watches it and reads `app-config` again, so
 /// the missing feature's screens disappear and the read-only notice shows.
@@ -19,7 +20,8 @@ part of 'app_config_stale_signal.dart';
 @ProviderFor(AppConfigStaleSignal)
 final appConfigStaleSignalProvider = AppConfigStaleSignalProvider._();
 
-/// Raised when an API answer shows the app config is out of date: the plan no longer
+/// Raised when the app config may be out of date: the customer came back to the app, or an API
+/// answer shows it: the plan no longer
 /// includes a feature (`403 feature_not_in_plan`), or the agency became read-only
 /// (`403 agency_read_only`). [appConfigProvider] watches it and reads `app-config` again, so
 /// the missing feature's screens disappear and the read-only notice shows.
@@ -28,7 +30,8 @@ final appConfigStaleSignalProvider = AppConfigStaleSignalProvider._();
 /// itself read through the network layer, and Riverpod refuses that cycle.
 final class AppConfigStaleSignalProvider
     extends $NotifierProvider<AppConfigStaleSignal, int> {
-  /// Raised when an API answer shows the app config is out of date: the plan no longer
+  /// Raised when the app config may be out of date: the customer came back to the app, or an API
+  /// answer shows it: the plan no longer
   /// includes a feature (`403 feature_not_in_plan`), or the agency became read-only
   /// (`403 agency_read_only`). [appConfigProvider] watches it and reads `app-config` again, so
   /// the missing feature's screens disappear and the read-only notice shows.
@@ -65,7 +68,8 @@ final class AppConfigStaleSignalProvider
 String _$appConfigStaleSignalHash() =>
     r'0f287e07ebe2e04a2cdc28b1047c2569bf6b0de1';
 
-/// Raised when an API answer shows the app config is out of date: the plan no longer
+/// Raised when the app config may be out of date: the customer came back to the app, or an API
+/// answer shows it: the plan no longer
 /// includes a feature (`403 feature_not_in_plan`), or the agency became read-only
 /// (`403 agency_read_only`). [appConfigProvider] watches it and reads `app-config` again, so
 /// the missing feature's screens disappear and the read-only notice shows.

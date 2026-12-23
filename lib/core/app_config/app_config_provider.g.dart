@@ -98,14 +98,16 @@ final class AppConfigRepositoryProvider
 String _$appConfigRepositoryHash() =>
     r'8ec192386dcf634c791385ed24c875c9e1efff2c';
 
-/// The agency's config, read once per launch and again when an API answer shows it is stale
-/// (`403 feature_not_in_plan` or `403 agency_read_only`, through [AppConfigStaleSignal]).
+/// The agency's config, read at launch and again when [AppConfigStaleSignal] says it may be out
+/// of date. While it is only the one kept from an earlier launch, it is asked for again every
+/// 30 seconds.
 
 @ProviderFor(appConfig)
 final appConfigProvider = AppConfigProvider._();
 
-/// The agency's config, read once per launch and again when an API answer shows it is stale
-/// (`403 feature_not_in_plan` or `403 agency_read_only`, through [AppConfigStaleSignal]).
+/// The agency's config, read at launch and again when [AppConfigStaleSignal] says it may be out
+/// of date. While it is only the one kept from an earlier launch, it is asked for again every
+/// 30 seconds.
 
 final class AppConfigProvider
     extends
@@ -115,8 +117,9 @@ final class AppConfigProvider
           FutureOr<AppConfig>
         >
     with $FutureModifier<AppConfig>, $FutureProvider<AppConfig> {
-  /// The agency's config, read once per launch and again when an API answer shows it is stale
-  /// (`403 feature_not_in_plan` or `403 agency_read_only`, through [AppConfigStaleSignal]).
+  /// The agency's config, read at launch and again when [AppConfigStaleSignal] says it may be out
+  /// of date. While it is only the one kept from an earlier launch, it is asked for again every
+  /// 30 seconds.
   AppConfigProvider._()
     : super(
         from: null,
@@ -142,7 +145,7 @@ final class AppConfigProvider
   }
 }
 
-String _$appConfigHash() => r'c5e9eef8bfd55637f29bb8e0d6eba735561327fd';
+String _$appConfigHash() => r'03b134bb61a69529e13a05c184f0eb879692b367';
 
 /// Whether the plan includes [feature]; false until the config has loaded.
 

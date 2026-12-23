@@ -123,11 +123,4 @@ void main() {
 
     expect(config.agency.status, AgencyStatus.unknown);
   });
-
-  test('a colour that is not #RRGGBB fails to parse', () {
-    final data = appConfigData();
-    (data['branding']! as Map<String, Object?>)['primary_color'] = 'teal';
-
-    expect(() => AppConfig.fromJson(data), throwsA(anything));
-  });
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dgte_degrees/core/app_config/app_config.dart';
 import 'package:dgte_degrees/core/app_config/app_config_cache.dart';
 import 'package:dgte_degrees/core/app_config/app_config_repository.dart';
@@ -20,12 +22,30 @@ AppConfigRepository appConfigRepository(Ref ref) => AppConfigRepository(
   cache: ref.watch(appConfigCacheProvider),
 );
 
-/// The agency's config, read once per launch and again when an API answer shows it is stale
-/// (`403 feature_not_in_plan` or `403 agency_read_only`, through [AppConfigStaleSignal]).
+/// How long to wait before asking for the config again while there is no connection.
+const Duration _offlineRetry = Duration(seconds: 30);
+
+/// The agency's config, read at launch and again when [AppConfigStaleSignal] says it may be out
+/// of date. While it is only the one kept from an earlier launch, it is asked for again every
+/// 30 seconds.
 @Riverpod(keepAlive: true)
-Future<AppConfig> appConfig(Ref ref) {
+Future<AppConfig> appConfig(Ref ref) async {
   ref.watch(appConfigStaleSignalProvider);
-  return ref.watch(appConfigRepositoryProvider).fetch();
+  var disposed = false;
+  Timer? retry;
+  ref.onDispose(() {
+    disposed = true;
+    retry?.cancel();
+  });
+  final repository = ref.watch(appConfigRepositoryProvider);
+  try {
+    return await repository.fetch();
+  } finally {
+    // Also after a try that failed: the kept config is still the one in use.
+    if (repository.usesCachedCopy && !disposed) {
+      retry = Timer(_offlineRetry, ref.invalidateSelf);
+    }
+  }
 }
 
 /// Whether the plan includes [feature]; false until the config has loaded.
