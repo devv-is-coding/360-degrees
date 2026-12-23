@@ -16,8 +16,12 @@ class ApiClient {
   Future<T> get<T>(
     String path, {
     Map<String, Object?>? query,
+    Map<String, String>? headers,
     required T Function(Object? data) decode,
-  }) async => _decodeData(await send('GET', path, query: query), decode);
+  }) async => _decodeData(
+    await send('GET', path, query: query, headers: headers),
+    decode,
+  );
 
   Future<T> post<T>(
     String path, {
@@ -99,9 +103,25 @@ class ApiClient {
     await send('DELETE', path);
   }
 
+  /// A `DELETE` that answers with what it changed.
+  Future<T> deleteAndRead<T>(
+    String path, {
+    Map<String, String>? headers,
+    required T Function(Object? data) decode,
+  }) async => _decodeData(await send('DELETE', path, headers: headers), decode);
+
+  /// A `PUT` whose answer has nothing the app needs, such as `me/password`.
+  Future<void> putNoContent(String path, {Object? body}) async {
+    await send('PUT', path, body: body);
+  }
+
   /// A `POST` whose answer has nothing the app needs, such as `auth/logout`.
-  Future<void> postNoContent(String path, {Object? body}) async {
-    await send('POST', path, body: body);
+  Future<void> postNoContent(
+    String path, {
+    Object? body,
+    Map<String, String>? headers,
+  }) async {
+    await send('POST', path, body: body, headers: headers);
   }
 
   /// Sends one request and returns the whole answer, for callers that need more than `data`
