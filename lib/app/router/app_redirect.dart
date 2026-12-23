@@ -9,9 +9,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// - The startup screen and `/` go to the first tab the customer can open.
 /// - A route whose plan feature is missing goes home (docs/API.md: hide every screen whose
 ///   feature is missing).
-/// - A route that needs a token goes to sign-in while signed out.
+/// - A route that needs a token goes to sign-in while signed out, and remembers itself.
+/// - The sign-in screens, once signed in, go back [from] where the customer came, when that is
+///   one of the app's own screens, or to their account.
 String? appRedirect({
   required String path,
+  String? from,
   required AsyncValue<AppConfig> config,
   required AsyncValue<SessionState> session,
 }) {
@@ -32,13 +35,30 @@ String? appRedirect({
   if (feature != null && !appConfig.hasFeature(feature)) {
     return AppRoute.root.path;
   }
-  if (route.requiresSignIn && !signedIn) return AppRoute.signIn.path;
+  if (route.requiresSignIn && !signedIn) {
+    return AppRoute.withReturn(AppRoute.signIn.path, path);
+  }
+  if (route == AppRoute.signIn && signedIn) {
+    return isOwnScreen(from) ? from : AppRoute.account.path;
+  }
   return null;
+}
+
+/// Whether [path] leads to a screen of this app worth returning to: never another address, nor
+/// sign-in or startup, which would go round in circles.
+bool isOwnScreen(String? path) {
+  if (path == null || !path.startsWith('/') || path.startsWith('//')) {
+    return false;
+  }
+  return switch (AppRoute.forPath(path)) {
+    null || AppRoute.root || AppRoute.startup || AppRoute.signIn => false,
+    _ => true,
+  };
 }
 
 /// Whether [tab] shows in the home tabs: its feature is in the plan.
 bool isTabAvailable(AppRoute tab, AppConfig config) {
-  final feature = tab.feature;
+  final feature = tab.tabFeature ?? tab.feature;
   return feature == null || config.hasFeature(feature);
 }
 

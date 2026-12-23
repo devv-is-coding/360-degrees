@@ -1,29 +1,71 @@
 import 'package:dgte_degrees/core/app_config/feature.dart';
 
 /// Every screen the router knows, with what it needs: the plan [feature] that must be in
-/// `app-config`, and whether it [requiresSignIn] (an endpoint marked *token*).
+/// `app-config`, and whether it [requiresSignIn] (an endpoint marked *token*). A part of a path
+/// that starts with `:` stands for any one, as the router takes it.
 enum AppRoute {
   startup('/startup'),
   root('/'),
   signIn('/sign-in'),
   explore('/explore', feature: Feature.catalog),
-  bookings('/bookings', feature: Feature.bookings, requiresSignIn: true),
+  book('/explore/:slug/book', feature: Feature.bookings, requiresSignIn: true),
+
+  /// Without the feature nothing new can be booked, but customers keep the bookings they have
+  /// (docs/API.md, *Bookings*): only the tab goes.
+  bookings('/bookings', tabFeature: Feature.bookings, requiresSignIn: true),
   notifications(
     '/notifications',
     feature: Feature.notifications,
     requiresSignIn: true,
   ),
-  account('/account');
+  account('/account'),
+  accountProfile('/account/profile', requiresSignIn: true),
+  accountEmail('/account/email', requiresSignIn: true),
+  accountPassword('/account/password', requiresSignIn: true),
+  accountDevices('/account/devices', requiresSignIn: true);
 
-  const AppRoute(this.path, {this.feature, this.requiresSignIn = false});
+  const AppRoute(
+    this.path, {
+    this.feature,
+    this.tabFeature,
+    this.requiresSignIn = false,
+  });
 
   final String path;
   final Feature? feature;
+
+  /// The feature its home tab needs, when its screens do not.
+  final Feature? tabFeature;
   final bool requiresSignIn;
 
   /// The path of one listing's page, under [explore].
   static String listingPath(String slug) =>
       '${explore.path}/${Uri.encodeComponent(slug)}';
+
+  /// The path of the form that books the listing [slug].
+  static String bookPath(String slug) => '${listingPath(slug)}/book';
+
+  /// The path of one booking's page, under [bookings].
+  static String bookingPath(String reference) =>
+      '${bookings.path}/${Uri.encodeComponent(reference)}';
+
+  /// The path of the form that asks for a booking's money back.
+  static String refundPath(String reference) =>
+      '${bookingPath(reference)}/refund';
+
+  /// The screens under [signIn].
+  static final String signUpPath = '${signIn.path}/new';
+  static final String forgotPasswordPath = '${signIn.path}/forgot';
+  static final String movePath = '${signIn.path}/move';
+
+  /// [path], one of the sign-in screens, that brings the customer to [from] once signed in.
+  static String withReturn(String path, String? from) => Uri(
+    path: path,
+    queryParameters: from == null ? null : {returnParameter: from},
+  ).toString();
+
+  /// The query parameter [withReturn] puts the way back in.
+  static const String returnParameter = 'from';
 
   /// The home tabs, in order.
   static const List<AppRoute> homeTabs = [
@@ -36,11 +78,17 @@ enum AppRoute {
   /// The route at [path], or the route whose screens [path] is under (`/bookings/BK-1` is
   /// under [bookings], so it needs what [bookings] needs); null when there is none.
   static AppRoute? forPath(String path) {
+    final parts = path.split('/');
     AppRoute? match;
+    var length = 0;
     for (final route in values) {
-      final under = path == route.path || path.startsWith('${route.path}/');
-      if (under && route.path.length > (match?.path.length ?? -1)) {
+      final own = route.path.split('/');
+      final under =
+          own.length <= parts.length &&
+          own.indexed.every((p) => p.$2.startsWith(':') || p.$2 == parts[p.$1]);
+      if (under && own.length > length) {
         match = route;
+        length = own.length;
       }
     }
     return match;

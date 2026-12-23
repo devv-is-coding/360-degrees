@@ -6,6 +6,8 @@ import 'package:dgte_degrees/core/auth/token_store_provider.dart';
 import 'package:dgte_degrees/core/config/app_environment.dart';
 import 'package:dgte_degrees/core/config/app_environment_provider.dart';
 import 'package:dgte_degrees/core/network/dio_provider.dart';
+import 'package:dgte_degrees/shared/widgets/brand_bar.dart';
+import 'package:dgte_degrees/shared/widgets/read_only_banner.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -15,6 +17,7 @@ import '../support/fake_api.dart';
 import '../support/memory_app_config_cache.dart';
 import '../support/memory_token_store.dart';
 import '../support/pump_app.dart';
+import '../support/real_fonts.dart';
 import '../support/test_container.dart';
 
 const unavailable = FakeReply.json(503, {
@@ -77,6 +80,17 @@ void main() {
     expect(find.byType(NavigationBar), findsOneWidget);
   });
 
+  testWidgets('broken branding never keeps the customer out', (tester) async {
+    await startApp(tester, [
+      config({
+        'branding': {'display_name': null, 'primary_color': 'red-ish'},
+      }),
+    ]);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(NavigationBar), findsOneWidget);
+  });
+
   testWidgets('startup offline without a cache shows the offline message', (
     tester,
   ) async {
@@ -107,7 +121,7 @@ void main() {
       findsOneWidget,
     );
     expect(
-      find.descendant(of: bar, matching: find.text('Notifications')),
+      find.descendant(of: bar, matching: find.text('Alerts')),
       findsOneWidget,
     );
     expect(
@@ -118,6 +132,28 @@ void main() {
       find.descendant(of: bar, matching: find.text('Bookings')),
       findsNothing,
     );
+  });
+
+  testWidgets('tab names stay on one line at double text size', (tester) async {
+    await tester.runAsync(loadAppFonts);
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(360, 780);
+    addTearDown(tester.view.reset);
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await startApp(tester, [config()]);
+    await tester.pumpAndSettle();
+
+    final names = find.descendant(
+      of: find.byType(NavigationBar),
+      matching: find.byType(RichText),
+    );
+    final heights = {
+      for (final name in names.evaluate())
+        if ((name.widget as RichText).text.toPlainText().length > 1)
+          name.size!.height,
+    };
+    expect(heights.single, lessThan(40), reason: 'one line each');
   });
 
   testWidgets('tapping a tab opens it', (tester) async {
@@ -143,7 +179,7 @@ void main() {
     ], token: 't1');
     await tester.pumpAndSettle();
 
-    container.read(appRouterProvider).go(AppRoute.bookings.path);
+    container.read(appRouterProvider).go(AppRoute.notifications.path);
     await tester.pumpAndSettle();
 
     expect(location(container), AppRoute.explore.path);
@@ -180,5 +216,51 @@ void main() {
       find.text('The agency is suspended. You can still read your bookings.'),
       findsOneWidget,
     );
+  });
+
+  group('under a status bar', () {
+    const statusBar = 50.0;
+    const headerGap = 16.0;
+
+    void showStatusBar(WidgetTester tester) {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(400, 900);
+      tester.view.padding = const FakeViewPadding(top: statusBar);
+      addTearDown(tester.view.reset);
+    }
+
+    testWidgets('home leaves room for it once', (tester) async {
+      showStatusBar(tester);
+      await startApp(tester, [config()]);
+      await tester.pumpAndSettle();
+
+      expect(tester.getRect(find.byType(BrandBar)).top, statusBar + headerGap);
+    });
+
+    testWidgets('the read-only notice takes the room instead of the screen', (
+      tester,
+    ) async {
+      showStatusBar(tester);
+      await startApp(tester, [
+        config({
+          'agency': {
+            'name': 'Dumaguete Branch',
+            'status': 'suspended',
+            'read_only': true,
+            'notice': 'The agency is suspended.',
+          },
+        }),
+      ]);
+      await tester.pumpAndSettle();
+
+      final notice = tester.getRect(find.byType(ReadOnlyBanner));
+      final heading = tester.getRect(find.byType(BrandBar));
+      expect(notice.top, 0);
+      expect(
+        tester.getTopLeft(find.text('The agency is suspended.')).dy,
+        greaterThan(statusBar),
+      );
+      expect(heading.top, notice.bottom + headerGap);
+    });
   });
 }
