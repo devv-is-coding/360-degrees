@@ -57,7 +57,7 @@ flutter run -d <device-id> --dart-define-from-file=.env
 
 The key keeps casual callers out, nothing more: anyone can read it out of the app or the landing page. What protects a customer's data is signing in.
 
-`flutter clean` also deletes the generated localizations in `lib/l10n/`: run `flutter gen-l10n` after it.
+On Windows, always run Flutter from the same spelling of the folder, `D:\...`, not `d:\...`. Flutter takes the two for different projects, and switching between them deletes the generated localizations in `lib/l10n/`. If they go missing, run `flutter gen-l10n`.
 
 ### Firebase
 
