@@ -39,6 +39,9 @@ abstract class Money with _$Money {
   Money operator -(Money other) =>
       Money.ofMinor(amountMinor - _same(other).amountMinor, currency);
 
+  /// The price of [count] of these.
+  Money operator *(int count) => Money.ofMinor(amountMinor * count, currency);
+
   Money _same(Money other) {
     if (other.currency != currency) {
       throw ArgumentError.value(
