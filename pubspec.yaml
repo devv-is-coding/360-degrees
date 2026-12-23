@@ -108,6 +108,8 @@ flutter:
           weight: 500
         - asset: assets/fonts/DMSans-SemiBold.ttf
           weight: 600
+        - asset: assets/fonts/DMSans-Bold.ttf
+          weight: 700
     - family: Fraunces
       fonts:
         - asset: assets/fonts/Fraunces-SemiBold.ttf
