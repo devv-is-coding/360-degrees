@@ -1,0 +1,5 @@
+{
+  "reference": "BK-QZTR-104233-P1",
+  "amount": { "amount_minor": 40000, "currency": "PHP", "formatted": "₱400.00" },
+  "method": "cash", "status": "succeeded", "paid_at": "2026-12-12T02:15:00+00:00"
+}
