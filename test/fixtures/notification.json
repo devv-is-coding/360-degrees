@@ -1,0 +1,10 @@
+{
+  "id": 88,
+  "type": "booking_approved",
+  "title": "Booking approved",
+  "message": "Your booking BK-QZTR-104233 is confirmed.",
+  "booking_reference": "BK-QZTR-104233",
+  "read": false,
+  "read_at": null,
+  "created_at": "2026-12-12T05:00:00+00:00"
+}
