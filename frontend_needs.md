@@ -2,14 +2,7 @@
 
 Plain requests from the app and its web landing page to the `tenant-platform` backend. When one is done, remove it here, and update the app to use it.
 
-- Add the agency's Messenger link, office address and opening hours to the contacts in app-config, each null when not set and editable in the console like the email and phone, so the landing page and the app can show them without a new release; until then they are built into the app.
-- Say in API.md's listing section that `from_price`, `summary` and `image_url` can be null (a listing with no active option, no description or no featured picture), as the backend already sends them.
-- Add the year the agency opened to app-config (nullable, editable in the console), so the landing page's "Since 2004" comes from the agency instead of being built into the app.
-- Let browsers remember the answer to their permission check for the `X-App-Key` header for a day (`max_age` in the CORS settings, now 0), because the landing page otherwise asks the API twice for everything, which makes it slower.
-- Send each booking line's listing slug and featured picture (`image_url`, null when there is none), so My bookings can show the trip's photo and open its page.
-- Send a tour's departure and return dates on its booking lines, so a booked tour can show its dates and how many days are left, as a hotel stay already does.
-- Add a list of the agency's destinations (name, picture, number of trips), so Explore can show places to pick from.
-- Let customers search listings by name as well as by place, because `GET listings` now only searches the places of tours.
-- Say in API.md which date a fixed-capacity option on a listing that is not a tour needs when it is booked, or stop asking for one, because the app can't book those options today.
-- Say on each booking whether the customer already reviewed it, so the app can hide "Leave a review" after a reinstall or on another phone; today it only finds out when the API refuses the second review.
-- Send the name of the AI model to use with `GET assistant/context`, so the assistant can move to a new model when Google retires the old one, without a new release of the app.
+- Refuse a booking with more adults or kids than the listing's `max_adults` or `max_kids` allow, because only the app checks this today, so any other caller can book too many people.
+- Give "already checked in at this stop" its own answer on `POST check-ins`, for example a success with the first check-in's time, because today it comes as the same `errors.qr` as a bad code, so after a lost answer the app can't tell the customer that they are checked in.
+- Say on `GET bookings/{reference}` which tour stops and which hotel stays are checked in, because one `fulfilment_status` covers the whole booking, so on a trip with a tour and a hotel the app can't show that the hotel has scanned the code once the customer checked in on the tour.
+- Fix `GET listings/{slug}/availability` for tours outside production: it answers a 500 error (`tourDepartureOf` in `AvailabilityService` loads the option's listing lazily, which is switched off there), so tours can't be tested against the local backend. The live server is not affected.
