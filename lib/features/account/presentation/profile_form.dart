@@ -16,9 +16,12 @@ import 'package:material_ui/material_ui.dart';
 
 /// Changes the details of [account].
 class ProfileForm extends ConsumerStatefulWidget {
-  const ProfileForm({required this.account, super.key});
+  const ProfileForm({required this.account, this.returnTo, super.key});
 
   final Account account;
+
+  /// The path to go to once saved; the account's when null.
+  final String? returnTo;
 
   @override
   ConsumerState<ProfileForm> createState() => _ProfileFormState();
@@ -51,7 +54,7 @@ class _ProfileFormState extends ConsumerState<ProfileForm>
           ),
     );
     if (!worked || !mounted) return;
-    context.go(AppRoute.account.path);
+    context.go(widget.returnTo ?? AppRoute.account.path);
     messenger.showSnackBar(SnackBar(content: Text(saved)));
   }
 
