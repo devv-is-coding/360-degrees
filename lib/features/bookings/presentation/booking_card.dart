@@ -9,6 +9,7 @@ import 'package:dgte_degrees/features/bookings/presentation/booking_standing.dar
 import 'package:dgte_degrees/features/bookings/presentation/booking_text.dart';
 import 'package:dgte_degrees/features/bookings/presentation/review_button.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_type.dart';
+import 'package:dgte_degrees/features/catalog/presentation/listing_photo.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_placeholder.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:dgte_degrees/shared/widgets/detail_line.dart';
@@ -18,8 +19,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A [booking] in the list: what, when and for whom, where it stands, and what it comes to.
-/// While it is still to come it also counts the days, and leads to paying what is left; once
-/// it is over, to reviewing it.
+/// While it is still to come it also counts the days, and leads to paying what is left and to
+/// checking in; once it is over, to reviewing it.
 class BookingCard extends ConsumerWidget {
   const BookingCard({required this.booking, required this.onTap, super.key});
 
@@ -49,8 +50,12 @@ class BookingCard extends ConsumerWidget {
     );
     return PhotoCard(
       onTap: onTap,
-      // The API gives no photo with a booking yet: the colour of its kind of trip instead.
-      photo: ListingPlaceholder(type: lines.firstOrNull?.type ?? _noType),
+      photo: ListingPhoto(
+        url: lines.map((line) => line.imageUrl).nonNulls.firstOrNull,
+        placeholder: ListingPlaceholder(
+          type: lines.firstOrNull?.type ?? _noType,
+        ),
+      ),
       badge: isUpcoming && daysLeft != null
           ? PhotoBadge(
               child: Row(
@@ -69,25 +74,30 @@ class BookingCard extends ConsumerWidget {
             )
           : null,
       footer: isUpcoming || canReview
-          ? Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: 12,
-              runSpacing: 8,
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                total,
-                if (canReview)
-                  ReviewButton(booking: booking)
-                else if (booking.canPay)
-                  FilledButton(
-                    onPressed: onTap,
-                    child: Text(l10n.bookingViewAndPay),
-                  )
-                else
-                  OutlinedButton(
-                    onPressed: onTap,
-                    child: Text(l10n.bookingView),
-                  ),
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 12,
+                  runSpacing: 8,
+                  children: [
+                    total,
+                    if (canReview)
+                      ReviewButton(booking: booking)
+                    else if (booking.canPay)
+                      FilledButton(
+                        onPressed: onTap,
+                        child: Text(l10n.bookingViewAndPay),
+                      )
+                    else
+                      OutlinedButton(
+                        onPressed: onTap,
+                        child: Text(l10n.bookingView),
+                      ),
+                  ],
+                ),
               ],
             )
           : null,
@@ -139,7 +149,7 @@ class BookingCard extends ConsumerWidget {
 
   static const _noType = ListingType.unknown;
 
-  /// The days until the first stay starts; null without one, or once it has.
+  /// The days until the first of them starts; null without one, or once it has.
   static int? _daysLeft(
     List<BookingLine> lines,
     int Function(CalendarDate day) until,

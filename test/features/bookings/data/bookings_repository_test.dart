@@ -160,7 +160,7 @@ void main() {
       ),
       'apo-island',
     );
-    await repository.review('BK-1', rating: 5);
+    await repository.review('BK-1', rating: 5, listing: 'apo-island');
 
     final sent = api.requestsTo('POST', 'bookings/BK-1/review');
     expect(sent.first.data, {
@@ -168,6 +168,6 @@ void main() {
       'title': 'Lovely day',
       'content': 'Turtles everywhere.',
     });
-    expect(sent.last.data, {'rating': 5});
+    expect(sent.last.data, {'rating': 5, 'listing': 'apo-island'});
   });
 }

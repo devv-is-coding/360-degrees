@@ -28,6 +28,7 @@ class BookingBanner extends StatelessWidget {
     const navy = AppPalette.dark;
     final small = text.bodyMedium?.copyWith(color: onPhoto);
     final stay = bookingStay(booking);
+    final dates = bookingDates(booking, locale);
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(appCardRadius),
@@ -73,6 +74,20 @@ class BookingBanner extends StatelessWidget {
             if (stay != null) ...[
               const SizedBox(height: 20),
               StayDates(stay: stay, color: onPhoto, quiet: onPhoto),
+            ] else if (dates != null) ...[
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  const Icon(Icons.event_outlined, color: onPhoto, size: 20),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      dates,
+                      style: text.titleMedium?.copyWith(color: onPhoto),
+                    ),
+                  ),
+                ],
+              ),
             ],
           ],
         ),

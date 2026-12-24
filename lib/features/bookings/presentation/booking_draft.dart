@@ -1,10 +1,12 @@
 import 'dart:math' as math;
 
 import 'package:dgte_degrees/core/money/money.dart';
+import 'package:dgte_degrees/core/time/calendar_date.dart';
 import 'package:dgte_degrees/features/bookings/data/booking_line_request.dart';
 import 'package:dgte_degrees/features/catalog/data/listing.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_option.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_profile.dart';
+import 'package:dgte_degrees/features/catalog/data/listing_type.dart';
 import 'package:dgte_degrees/features/catalog/data/option_availability.dart';
 import 'package:dgte_degrees/features/catalog/presentation/stay.dart';
 import 'package:flutter/foundation.dart';
@@ -17,12 +19,14 @@ class BookingDraft {
     this._quantities = const {},
     this._adults = const {},
     this._kids = const {},
+    this._days = const {},
     this._answers = const {},
   });
 
   final Map<int, int> _quantities;
   final Map<int, int> _adults;
   final Map<int, int> _kids;
+  final Map<int, CalendarDate> _days;
 
   /// By option id and question id.
   final Map<(int, int), String> _answers;
@@ -32,6 +36,15 @@ class BookingDraft {
     OptionAvailability.capacity || OptionAvailability.nightly => true,
     OptionAvailability.unlimited || OptionAvailability.unknown => false,
   };
+
+  /// Whether [option] is for one day the customer picks: a package counted by the day, such as
+  /// one for New Year, on anything but a tour, which has its own dates.
+  static bool needsDay(Listing listing, ListingOption option) =>
+      option.availability == OptionAvailability.capacity &&
+      listing.summary.type != ListingType.tour;
+
+  /// The day picked for an option; null before that.
+  CalendarDate? day(int optionId) => _days[optionId];
 
   int quantity(int optionId) => _quantities[optionId] ?? 0;
 
@@ -78,6 +91,9 @@ class BookingDraft {
   BookingDraft withKids(int optionId, int kids) =>
       _copy(kids: {..._kids, optionId: kids});
 
+  BookingDraft withDay(int optionId, CalendarDate day) =>
+      _copy(days: {..._days, optionId: day});
+
   BookingDraft withAnswer(int optionId, int questionId, String answer) =>
       _copy(answers: {..._answers, (optionId, questionId): answer});
 
@@ -87,14 +103,18 @@ class BookingDraft {
       if (quantity(option.id) > 0) option,
   ];
 
-  /// The booking as the API takes it. Only an option booked by the night gets the days of the
-  /// [stay].
+  /// The booking as the API takes it. An option booked by the night gets the days of the
+  /// [stay], and one that [needsDay] its own.
   List<BookingLineRequest> toLines(Listing listing, Stay? stay) => [
     for (final option in chosen(listing))
       BookingLineRequest(
         optionId: option.id,
         quantity: quantity(option.id),
-        startsOn: _nightly(option) ? stay?.from : null,
+        startsOn: _nightly(option)
+            ? stay?.from
+            : needsDay(listing, option)
+            ? day(option.id)
+            : null,
         endsOn: _nightly(option) ? stay?.to : null,
         adults: hasGuests(option) ? adults(listing, option.id) : null,
         kids: hasGuests(option) ? kids(listing, option.id) : null,
@@ -125,11 +145,13 @@ class BookingDraft {
     Map<int, int>? quantities,
     Map<int, int>? adults,
     Map<int, int>? kids,
+    Map<int, CalendarDate>? days,
     Map<(int, int), String>? answers,
   }) => BookingDraft(
     quantities: quantities ?? _quantities,
     adults: adults ?? _adults,
     kids: kids ?? _kids,
+    days: days ?? _days,
     answers: answers ?? _answers,
   );
 }

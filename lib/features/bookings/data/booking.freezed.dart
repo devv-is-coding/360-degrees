@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Booking {
 
- String get reference;@JsonKey(unknownEnumValue: BookingStatus.unknown) BookingStatus get status;@JsonKey(unknownEnumValue: BookingPaymentStatus.unknown) BookingPaymentStatus get paymentStatus;@JsonKey(unknownEnumValue: FulfilmentStatus.unknown) FulfilmentStatus get fulfilmentStatus; String? get rejectionReason; Money get total; Money get amountPaid; Money get amountRefunded; Money get balance;@UtcDateTimeConverter() DateTime? get expiresAt;@UtcDateTimeConverter() DateTime get createdAt; List<BookingLine> get lines; List<BookingRefund> get refunds;
+ String get reference;@JsonKey(unknownEnumValue: BookingStatus.unknown) BookingStatus get status;@JsonKey(unknownEnumValue: BookingPaymentStatus.unknown) BookingPaymentStatus get paymentStatus;@JsonKey(unknownEnumValue: FulfilmentStatus.unknown) FulfilmentStatus get fulfilmentStatus; bool get reviewed; String? get rejectionReason; Money get total; Money get amountPaid; Money get amountRefunded; Money get balance;@UtcDateTimeConverter() DateTime? get expiresAt;@UtcDateTimeConverter() DateTime get createdAt; List<BookingLine> get lines; List<BookingRefund> get refunds;
 /// Create a copy of Booking
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $BookingCopyWith<Booking> get copyWith => _$BookingCopyWithImpl<Booking>(this as
 @override
 bool operator ==(Object other) {
   final _this = this as Booking;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Booking&&(identical(other.reference, _this.reference) || other.reference == _this.reference)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.paymentStatus, _this.paymentStatus) || other.paymentStatus == _this.paymentStatus)&&(identical(other.fulfilmentStatus, _this.fulfilmentStatus) || other.fulfilmentStatus == _this.fulfilmentStatus)&&(identical(other.rejectionReason, _this.rejectionReason) || other.rejectionReason == _this.rejectionReason)&&(identical(other.total, _this.total) || other.total == _this.total)&&(identical(other.amountPaid, _this.amountPaid) || other.amountPaid == _this.amountPaid)&&(identical(other.amountRefunded, _this.amountRefunded) || other.amountRefunded == _this.amountRefunded)&&(identical(other.balance, _this.balance) || other.balance == _this.balance)&&(identical(other.expiresAt, _this.expiresAt) || other.expiresAt == _this.expiresAt)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&const DeepCollectionEquality().equals(other.lines, _this.lines)&&const DeepCollectionEquality().equals(other.refunds, _this.refunds));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Booking&&(identical(other.reference, _this.reference) || other.reference == _this.reference)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.paymentStatus, _this.paymentStatus) || other.paymentStatus == _this.paymentStatus)&&(identical(other.fulfilmentStatus, _this.fulfilmentStatus) || other.fulfilmentStatus == _this.fulfilmentStatus)&&(identical(other.reviewed, _this.reviewed) || other.reviewed == _this.reviewed)&&(identical(other.rejectionReason, _this.rejectionReason) || other.rejectionReason == _this.rejectionReason)&&(identical(other.total, _this.total) || other.total == _this.total)&&(identical(other.amountPaid, _this.amountPaid) || other.amountPaid == _this.amountPaid)&&(identical(other.amountRefunded, _this.amountRefunded) || other.amountRefunded == _this.amountRefunded)&&(identical(other.balance, _this.balance) || other.balance == _this.balance)&&(identical(other.expiresAt, _this.expiresAt) || other.expiresAt == _this.expiresAt)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&const DeepCollectionEquality().equals(other.lines, _this.lines)&&const DeepCollectionEquality().equals(other.refunds, _this.refunds));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Booking;
-  return Object.hash(runtimeType,_this.reference,_this.status,_this.paymentStatus,_this.fulfilmentStatus,_this.rejectionReason,_this.total,_this.amountPaid,_this.amountRefunded,_this.balance,_this.expiresAt,_this.createdAt,const DeepCollectionEquality().hash(_this.lines),const DeepCollectionEquality().hash(_this.refunds));
+  return Object.hash(runtimeType,_this.reference,_this.status,_this.paymentStatus,_this.fulfilmentStatus,_this.reviewed,_this.rejectionReason,_this.total,_this.amountPaid,_this.amountRefunded,_this.balance,_this.expiresAt,_this.createdAt,const DeepCollectionEquality().hash(_this.lines),const DeepCollectionEquality().hash(_this.refunds));
 }
 
 @override
 String toString() {
   final _this = this as Booking;
-  return 'Booking(reference: ${_this.reference}, status: ${_this.status}, paymentStatus: ${_this.paymentStatus}, fulfilmentStatus: ${_this.fulfilmentStatus}, rejectionReason: ${_this.rejectionReason}, total: ${_this.total}, amountPaid: ${_this.amountPaid}, amountRefunded: ${_this.amountRefunded}, balance: ${_this.balance}, expiresAt: ${_this.expiresAt}, createdAt: ${_this.createdAt}, lines: ${_this.lines}, refunds: ${_this.refunds})';
+  return 'Booking(reference: ${_this.reference}, status: ${_this.status}, paymentStatus: ${_this.paymentStatus}, fulfilmentStatus: ${_this.fulfilmentStatus}, reviewed: ${_this.reviewed}, rejectionReason: ${_this.rejectionReason}, total: ${_this.total}, amountPaid: ${_this.amountPaid}, amountRefunded: ${_this.amountRefunded}, balance: ${_this.balance}, expiresAt: ${_this.expiresAt}, createdAt: ${_this.createdAt}, lines: ${_this.lines}, refunds: ${_this.refunds})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $BookingCopyWith<$Res>  {
   factory $BookingCopyWith(Booking value, $Res Function(Booking) _then) = _$BookingCopyWithImpl;
 @useResult
 $Res call({
- String reference,@JsonKey(unknownEnumValue: BookingStatus.unknown) BookingStatus status,@JsonKey(unknownEnumValue: BookingPaymentStatus.unknown) BookingPaymentStatus paymentStatus,@JsonKey(unknownEnumValue: FulfilmentStatus.unknown) FulfilmentStatus fulfilmentStatus, String? rejectionReason, Money total, Money amountPaid, Money amountRefunded, Money balance,@UtcDateTimeConverter() DateTime? expiresAt,@UtcDateTimeConverter() DateTime createdAt, List<BookingLine> lines, List<BookingRefund> refunds
+ String reference,@JsonKey(unknownEnumValue: BookingStatus.unknown) BookingStatus status,@JsonKey(unknownEnumValue: BookingPaymentStatus.unknown) BookingPaymentStatus paymentStatus,@JsonKey(unknownEnumValue: FulfilmentStatus.unknown) FulfilmentStatus fulfilmentStatus, bool reviewed, String? rejectionReason, Money total, Money amountPaid, Money amountRefunded, Money balance,@UtcDateTimeConverter() DateTime? expiresAt,@UtcDateTimeConverter() DateTime createdAt, List<BookingLine> lines, List<BookingRefund> refunds
 });
 
 
@@ -71,13 +71,14 @@ class _$BookingCopyWithImpl<$Res>
 
 /// Create a copy of Booking
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? reference = null,Object? status = null,Object? paymentStatus = null,Object? fulfilmentStatus = null,Object? rejectionReason = freezed,Object? total = null,Object? amountPaid = null,Object? amountRefunded = null,Object? balance = null,Object? expiresAt = freezed,Object? createdAt = null,Object? lines = null,Object? refunds = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? reference = null,Object? status = null,Object? paymentStatus = null,Object? fulfilmentStatus = null,Object? reviewed = null,Object? rejectionReason = freezed,Object? total = null,Object? amountPaid = null,Object? amountRefunded = null,Object? balance = null,Object? expiresAt = freezed,Object? createdAt = null,Object? lines = null,Object? refunds = null,}) {
   return _then(Booking(
 reference: null == reference ? _self.reference : reference // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as BookingStatus,paymentStatus: null == paymentStatus ? _self.paymentStatus : paymentStatus // ignore: cast_nullable_to_non_nullable
 as BookingPaymentStatus,fulfilmentStatus: null == fulfilmentStatus ? _self.fulfilmentStatus : fulfilmentStatus // ignore: cast_nullable_to_non_nullable
-as FulfilmentStatus,rejectionReason: freezed == rejectionReason ? _self.rejectionReason : rejectionReason // ignore: cast_nullable_to_non_nullable
+as FulfilmentStatus,reviewed: null == reviewed ? _self.reviewed : reviewed // ignore: cast_nullable_to_non_nullable
+as bool,rejectionReason: freezed == rejectionReason ? _self.rejectionReason : rejectionReason // ignore: cast_nullable_to_non_nullable
 as String?,total: null == total ? _self.total : total // ignore: cast_nullable_to_non_nullable
 as Money,amountPaid: null == amountPaid ? _self.amountPaid : amountPaid // ignore: cast_nullable_to_non_nullable
 as Money,amountRefunded: null == amountRefunded ? _self.amountRefunded : amountRefunded // ignore: cast_nullable_to_non_nullable
@@ -207,10 +208,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String reference, @JsonKey(unknownEnumValue: BookingStatus.unknown)  BookingStatus status, @JsonKey(unknownEnumValue: BookingPaymentStatus.unknown)  BookingPaymentStatus paymentStatus, @JsonKey(unknownEnumValue: FulfilmentStatus.unknown)  FulfilmentStatus fulfilmentStatus,  String? rejectionReason,  Money total,  Money amountPaid,  Money amountRefunded,  Money balance, @UtcDateTimeConverter()  DateTime? expiresAt, @UtcDateTimeConverter()  DateTime createdAt,  List<BookingLine> lines,  List<BookingRefund> refunds)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String reference, @JsonKey(unknownEnumValue: BookingStatus.unknown)  BookingStatus status, @JsonKey(unknownEnumValue: BookingPaymentStatus.unknown)  BookingPaymentStatus paymentStatus, @JsonKey(unknownEnumValue: FulfilmentStatus.unknown)  FulfilmentStatus fulfilmentStatus,  bool reviewed,  String? rejectionReason,  Money total,  Money amountPaid,  Money amountRefunded,  Money balance, @UtcDateTimeConverter()  DateTime? expiresAt, @UtcDateTimeConverter()  DateTime createdAt,  List<BookingLine> lines,  List<BookingRefund> refunds)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Booking() when $default != null:
-return $default(_that.reference,_that.status,_that.paymentStatus,_that.fulfilmentStatus,_that.rejectionReason,_that.total,_that.amountPaid,_that.amountRefunded,_that.balance,_that.expiresAt,_that.createdAt,_that.lines,_that.refunds);case _:
+return $default(_that.reference,_that.status,_that.paymentStatus,_that.fulfilmentStatus,_that.reviewed,_that.rejectionReason,_that.total,_that.amountPaid,_that.amountRefunded,_that.balance,_that.expiresAt,_that.createdAt,_that.lines,_that.refunds);case _:
   return orElse();
 
 }
@@ -228,10 +229,10 @@ return $default(_that.reference,_that.status,_that.paymentStatus,_that.fulfilmen
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String reference, @JsonKey(unknownEnumValue: BookingStatus.unknown)  BookingStatus status, @JsonKey(unknownEnumValue: BookingPaymentStatus.unknown)  BookingPaymentStatus paymentStatus, @JsonKey(unknownEnumValue: FulfilmentStatus.unknown)  FulfilmentStatus fulfilmentStatus,  String? rejectionReason,  Money total,  Money amountPaid,  Money amountRefunded,  Money balance, @UtcDateTimeConverter()  DateTime? expiresAt, @UtcDateTimeConverter()  DateTime createdAt,  List<BookingLine> lines,  List<BookingRefund> refunds)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String reference, @JsonKey(unknownEnumValue: BookingStatus.unknown)  BookingStatus status, @JsonKey(unknownEnumValue: BookingPaymentStatus.unknown)  BookingPaymentStatus paymentStatus, @JsonKey(unknownEnumValue: FulfilmentStatus.unknown)  FulfilmentStatus fulfilmentStatus,  bool reviewed,  String? rejectionReason,  Money total,  Money amountPaid,  Money amountRefunded,  Money balance, @UtcDateTimeConverter()  DateTime? expiresAt, @UtcDateTimeConverter()  DateTime createdAt,  List<BookingLine> lines,  List<BookingRefund> refunds)  $default,) {final _that = this;
 switch (_that) {
 case _Booking():
-return $default(_that.reference,_that.status,_that.paymentStatus,_that.fulfilmentStatus,_that.rejectionReason,_that.total,_that.amountPaid,_that.amountRefunded,_that.balance,_that.expiresAt,_that.createdAt,_that.lines,_that.refunds);case _:
+return $default(_that.reference,_that.status,_that.paymentStatus,_that.fulfilmentStatus,_that.reviewed,_that.rejectionReason,_that.total,_that.amountPaid,_that.amountRefunded,_that.balance,_that.expiresAt,_that.createdAt,_that.lines,_that.refunds);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -248,10 +249,10 @@ return $default(_that.reference,_that.status,_that.paymentStatus,_that.fulfilmen
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String reference, @JsonKey(unknownEnumValue: BookingStatus.unknown)  BookingStatus status, @JsonKey(unknownEnumValue: BookingPaymentStatus.unknown)  BookingPaymentStatus paymentStatus, @JsonKey(unknownEnumValue: FulfilmentStatus.unknown)  FulfilmentStatus fulfilmentStatus,  String? rejectionReason,  Money total,  Money amountPaid,  Money amountRefunded,  Money balance, @UtcDateTimeConverter()  DateTime? expiresAt, @UtcDateTimeConverter()  DateTime createdAt,  List<BookingLine> lines,  List<BookingRefund> refunds)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String reference, @JsonKey(unknownEnumValue: BookingStatus.unknown)  BookingStatus status, @JsonKey(unknownEnumValue: BookingPaymentStatus.unknown)  BookingPaymentStatus paymentStatus, @JsonKey(unknownEnumValue: FulfilmentStatus.unknown)  FulfilmentStatus fulfilmentStatus,  bool reviewed,  String? rejectionReason,  Money total,  Money amountPaid,  Money amountRefunded,  Money balance, @UtcDateTimeConverter()  DateTime? expiresAt, @UtcDateTimeConverter()  DateTime createdAt,  List<BookingLine> lines,  List<BookingRefund> refunds)?  $default,) {final _that = this;
 switch (_that) {
 case _Booking() when $default != null:
-return $default(_that.reference,_that.status,_that.paymentStatus,_that.fulfilmentStatus,_that.rejectionReason,_that.total,_that.amountPaid,_that.amountRefunded,_that.balance,_that.expiresAt,_that.createdAt,_that.lines,_that.refunds);case _:
+return $default(_that.reference,_that.status,_that.paymentStatus,_that.fulfilmentStatus,_that.reviewed,_that.rejectionReason,_that.total,_that.amountPaid,_that.amountRefunded,_that.balance,_that.expiresAt,_that.createdAt,_that.lines,_that.refunds);case _:
   return null;
 
 }
@@ -263,13 +264,14 @@ return $default(_that.reference,_that.status,_that.paymentStatus,_that.fulfilmen
 @JsonSerializable()
 
 class _Booking extends Booking {
-  const _Booking({required this.reference, @JsonKey(unknownEnumValue: BookingStatus.unknown) required this.status, @JsonKey(unknownEnumValue: BookingPaymentStatus.unknown) required this.paymentStatus, @JsonKey(unknownEnumValue: FulfilmentStatus.unknown) required this.fulfilmentStatus, required this.rejectionReason, required this.total, required this.amountPaid, required this.amountRefunded, required this.balance, @UtcDateTimeConverter() required this.expiresAt, @UtcDateTimeConverter() required this.createdAt, required  List<BookingLine> lines,  List<BookingRefund> refunds = const <BookingRefund>[]}): _lines = lines,_refunds = refunds,super._();
+  const _Booking({required this.reference, @JsonKey(unknownEnumValue: BookingStatus.unknown) required this.status, @JsonKey(unknownEnumValue: BookingPaymentStatus.unknown) required this.paymentStatus, @JsonKey(unknownEnumValue: FulfilmentStatus.unknown) required this.fulfilmentStatus, this.reviewed = false, required this.rejectionReason, required this.total, required this.amountPaid, required this.amountRefunded, required this.balance, @UtcDateTimeConverter() required this.expiresAt, @UtcDateTimeConverter() required this.createdAt, required  List<BookingLine> lines,  List<BookingRefund> refunds = const <BookingRefund>[]}): _lines = lines,_refunds = refunds,super._();
   factory _Booking.fromJson(Map<String, dynamic> json) => _$BookingFromJson(json);
 
 @override final  String reference;
 @override@JsonKey(unknownEnumValue: BookingStatus.unknown) final  BookingStatus status;
 @override@JsonKey(unknownEnumValue: BookingPaymentStatus.unknown) final  BookingPaymentStatus paymentStatus;
 @override@JsonKey(unknownEnumValue: FulfilmentStatus.unknown) final  FulfilmentStatus fulfilmentStatus;
+@override@JsonKey() final  bool reviewed;
 @override final  String? rejectionReason;
 @override final  Money total;
 @override final  Money amountPaid;
@@ -305,18 +307,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Booking&&(identical(other.reference, reference) || other.reference == reference)&&(identical(other.status, status) || other.status == status)&&(identical(other.paymentStatus, paymentStatus) || other.paymentStatus == paymentStatus)&&(identical(other.fulfilmentStatus, fulfilmentStatus) || other.fulfilmentStatus == fulfilmentStatus)&&(identical(other.rejectionReason, rejectionReason) || other.rejectionReason == rejectionReason)&&(identical(other.total, total) || other.total == total)&&(identical(other.amountPaid, amountPaid) || other.amountPaid == amountPaid)&&(identical(other.amountRefunded, amountRefunded) || other.amountRefunded == amountRefunded)&&(identical(other.balance, balance) || other.balance == balance)&&(identical(other.expiresAt, expiresAt) || other.expiresAt == expiresAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&const DeepCollectionEquality().equals(other.lines, _lines)&&const DeepCollectionEquality().equals(other.refunds, _refunds));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Booking&&(identical(other.reference, reference) || other.reference == reference)&&(identical(other.status, status) || other.status == status)&&(identical(other.paymentStatus, paymentStatus) || other.paymentStatus == paymentStatus)&&(identical(other.fulfilmentStatus, fulfilmentStatus) || other.fulfilmentStatus == fulfilmentStatus)&&(identical(other.reviewed, reviewed) || other.reviewed == reviewed)&&(identical(other.rejectionReason, rejectionReason) || other.rejectionReason == rejectionReason)&&(identical(other.total, total) || other.total == total)&&(identical(other.amountPaid, amountPaid) || other.amountPaid == amountPaid)&&(identical(other.amountRefunded, amountRefunded) || other.amountRefunded == amountRefunded)&&(identical(other.balance, balance) || other.balance == balance)&&(identical(other.expiresAt, expiresAt) || other.expiresAt == expiresAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&const DeepCollectionEquality().equals(other.lines, _lines)&&const DeepCollectionEquality().equals(other.refunds, _refunds));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,reference,status,paymentStatus,fulfilmentStatus,rejectionReason,total,amountPaid,amountRefunded,balance,expiresAt,createdAt,const DeepCollectionEquality().hash(_lines),const DeepCollectionEquality().hash(_refunds));
+    return Object.hash(runtimeType,reference,status,paymentStatus,fulfilmentStatus,reviewed,rejectionReason,total,amountPaid,amountRefunded,balance,expiresAt,createdAt,const DeepCollectionEquality().hash(_lines),const DeepCollectionEquality().hash(_refunds));
 }
 
 @override
 String toString() {
-    return 'Booking(reference: $reference, status: $status, paymentStatus: $paymentStatus, fulfilmentStatus: $fulfilmentStatus, rejectionReason: $rejectionReason, total: $total, amountPaid: $amountPaid, amountRefunded: $amountRefunded, balance: $balance, expiresAt: $expiresAt, createdAt: $createdAt, lines: $lines, refunds: $refunds)';
+    return 'Booking(reference: $reference, status: $status, paymentStatus: $paymentStatus, fulfilmentStatus: $fulfilmentStatus, reviewed: $reviewed, rejectionReason: $rejectionReason, total: $total, amountPaid: $amountPaid, amountRefunded: $amountRefunded, balance: $balance, expiresAt: $expiresAt, createdAt: $createdAt, lines: $lines, refunds: $refunds)';
 }
 
 
@@ -327,7 +329,7 @@ abstract mixin class _$BookingCopyWith<$Res> implements $BookingCopyWith<$Res> {
   factory _$BookingCopyWith(_Booking value, $Res Function(_Booking) _then) = __$BookingCopyWithImpl;
 @override @useResult
 $Res call({
- String reference,@JsonKey(unknownEnumValue: BookingStatus.unknown) BookingStatus status,@JsonKey(unknownEnumValue: BookingPaymentStatus.unknown) BookingPaymentStatus paymentStatus,@JsonKey(unknownEnumValue: FulfilmentStatus.unknown) FulfilmentStatus fulfilmentStatus, String? rejectionReason, Money total, Money amountPaid, Money amountRefunded, Money balance,@UtcDateTimeConverter() DateTime? expiresAt,@UtcDateTimeConverter() DateTime createdAt, List<BookingLine> lines, List<BookingRefund> refunds
+ String reference,@JsonKey(unknownEnumValue: BookingStatus.unknown) BookingStatus status,@JsonKey(unknownEnumValue: BookingPaymentStatus.unknown) BookingPaymentStatus paymentStatus,@JsonKey(unknownEnumValue: FulfilmentStatus.unknown) FulfilmentStatus fulfilmentStatus, bool reviewed, String? rejectionReason, Money total, Money amountPaid, Money amountRefunded, Money balance,@UtcDateTimeConverter() DateTime? expiresAt,@UtcDateTimeConverter() DateTime createdAt, List<BookingLine> lines, List<BookingRefund> refunds
 });
 
 
@@ -344,13 +346,14 @@ class __$BookingCopyWithImpl<$Res>
 
 /// Create a copy of Booking
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? reference = null,Object? status = null,Object? paymentStatus = null,Object? fulfilmentStatus = null,Object? rejectionReason = freezed,Object? total = null,Object? amountPaid = null,Object? amountRefunded = null,Object? balance = null,Object? expiresAt = freezed,Object? createdAt = null,Object? lines = null,Object? refunds = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? reference = null,Object? status = null,Object? paymentStatus = null,Object? fulfilmentStatus = null,Object? reviewed = null,Object? rejectionReason = freezed,Object? total = null,Object? amountPaid = null,Object? amountRefunded = null,Object? balance = null,Object? expiresAt = freezed,Object? createdAt = null,Object? lines = null,Object? refunds = null,}) {
   return _then(_Booking(
 reference: null == reference ? _self.reference : reference // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as BookingStatus,paymentStatus: null == paymentStatus ? _self.paymentStatus : paymentStatus // ignore: cast_nullable_to_non_nullable
 as BookingPaymentStatus,fulfilmentStatus: null == fulfilmentStatus ? _self.fulfilmentStatus : fulfilmentStatus // ignore: cast_nullable_to_non_nullable
-as FulfilmentStatus,rejectionReason: freezed == rejectionReason ? _self.rejectionReason : rejectionReason // ignore: cast_nullable_to_non_nullable
+as FulfilmentStatus,reviewed: null == reviewed ? _self.reviewed : reviewed // ignore: cast_nullable_to_non_nullable
+as bool,rejectionReason: freezed == rejectionReason ? _self.rejectionReason : rejectionReason // ignore: cast_nullable_to_non_nullable
 as String?,total: null == total ? _self.total : total // ignore: cast_nullable_to_non_nullable
 as Money,amountPaid: null == amountPaid ? _self.amountPaid : amountPaid // ignore: cast_nullable_to_non_nullable
 as Money,amountRefunded: null == amountRefunded ? _self.amountRefunded : amountRefunded // ignore: cast_nullable_to_non_nullable

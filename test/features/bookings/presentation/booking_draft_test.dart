@@ -61,6 +61,39 @@ void main() {
     );
   });
 
+  test('a package on a hotel sends the day picked for it, and only that', () {
+    final hotel = _listing('hotel', {
+      'options': [
+        {
+          'id': 9,
+          'name': 'New Year package',
+          'description': null,
+          'availability': 'capacity',
+          'price': {
+            'amount_minor': 500000,
+            'currency': 'PHP',
+            'formatted': '₱5,000.00',
+          },
+          'min_nights': null,
+          'max_nights': null,
+        },
+      ],
+    });
+    expect(BookingDraft.needsDay(hotel, hotel.options.single), isTrue);
+    final tour = _listing('tour');
+    expect(BookingDraft.needsDay(tour, tour.options.first), isFalse);
+    final room = _listing('hotel');
+    expect(BookingDraft.needsDay(room, room.options.first), isFalse);
+
+    final draft = const BookingDraft()
+        .withQuantity(9, 2)
+        .withDay(9, CalendarDate.parse('2026-12-31'));
+    expect(draft.day(9), CalendarDate.parse('2026-12-31'));
+    final line = lines(draft, hotel, stay).single;
+    expect(line['starts_on'], '2026-12-31');
+    expect(line, isNot(contains('ends_on')));
+  });
+
   test('a visa has no guests', () {
     final visa = _listing('visa');
     final id = visa.options.first.id;

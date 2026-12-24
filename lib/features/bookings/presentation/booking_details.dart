@@ -3,6 +3,7 @@ import 'package:dgte_degrees/core/app_config/feature.dart';
 import 'package:dgte_degrees/features/bookings/data/booking.dart';
 import 'package:dgte_degrees/features/bookings/data/booking_payment.dart';
 import 'package:dgte_degrees/features/bookings/data/booking_status.dart';
+import 'package:dgte_degrees/features/bookings/presentation/booked_listings.dart';
 import 'package:dgte_degrees/features/bookings/presentation/booking_banner.dart';
 import 'package:dgte_degrees/features/bookings/presentation/booking_help.dart';
 import 'package:dgte_degrees/features/bookings/presentation/booking_lines.dart';
@@ -104,6 +105,7 @@ class BookingDetails extends ConsumerWidget {
                   title: l10n.bookingWhat,
                   child: BookingLines(booking: booking),
                 ),
+                BookedListings(booking: booking),
                 BookingPayments(payments: payments, onRetry: onReloadPayments),
                 if (booking.refunds.isNotEmpty)
                   BookingRefunds(refunds: booking.refunds),

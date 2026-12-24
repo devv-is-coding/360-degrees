@@ -13,6 +13,11 @@ _BookingLine _$BookingLineFromJson(Map<String, dynamic> json) => $checkedCreate(
     final val = _BookingLine(
       optionId: $checkedConvert('option_id', (v) => (v as num?)?.toInt()),
       listingName: $checkedConvert('listing_name', (v) => v as String),
+      listingSlug: $checkedConvert('listing_slug', (v) => v as String?),
+      imageUrl: $checkedConvert(
+        'image_url',
+        (v) => v == null ? null : Uri.parse(v as String),
+      ),
       optionName: $checkedConvert('option_name', (v) => v as String),
       type: $checkedConvert(
         'type',
@@ -54,6 +59,8 @@ _BookingLine _$BookingLineFromJson(Map<String, dynamic> json) => $checkedCreate(
   fieldKeyMap: const {
     'optionId': 'option_id',
     'listingName': 'listing_name',
+    'listingSlug': 'listing_slug',
+    'imageUrl': 'image_url',
     'optionName': 'option_name',
     'startsOn': 'starts_on',
     'endsOn': 'ends_on',
@@ -66,6 +73,8 @@ Map<String, dynamic> _$BookingLineToJson(_BookingLine instance) =>
     <String, dynamic>{
       'option_id': instance.optionId,
       'listing_name': instance.listingName,
+      'listing_slug': instance.listingSlug,
+      'image_url': instance.imageUrl?.toString(),
       'option_name': instance.optionName,
       'type': _$ListingTypeEnumMap[instance.type]!,
       'quantity': instance.quantity,

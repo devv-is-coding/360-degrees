@@ -79,17 +79,19 @@ class BookingsRepository {
     decode: (data) => BookingRefund.fromJson(data! as Map<String, Object?>),
   );
 
-  /// Reviews what it was for, once; empty words are left out. Gives the slug of the listing
-  /// the review went to.
+  /// Reviews what it was for, once; empty words are left out. A booking for several listings
+  /// needs the slug of the [listing] reviewed. Gives the slug the review went to.
   Future<String> review(
     String reference, {
     required int rating,
+    String? listing,
     String title = '',
     String content = '',
   }) => _api.post(
     '${_path(reference)}/review',
     body: {
       'rating': rating,
+      'listing': ?listing,
       if (title.isNotEmpty) 'title': title,
       if (content.isNotEmpty) 'content': content,
     },
