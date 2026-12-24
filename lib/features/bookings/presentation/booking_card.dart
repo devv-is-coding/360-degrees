@@ -7,6 +7,7 @@ import 'package:dgte_degrees/features/bookings/data/booking_group.dart';
 import 'package:dgte_degrees/features/bookings/data/booking_line.dart';
 import 'package:dgte_degrees/features/bookings/presentation/booking_standing.dart';
 import 'package:dgte_degrees/features/bookings/presentation/booking_text.dart';
+import 'package:dgte_degrees/features/bookings/presentation/check_in_buttons.dart';
 import 'package:dgte_degrees/features/bookings/presentation/review_button.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_type.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_photo.dart';
@@ -43,6 +44,10 @@ class BookingCard extends ConsumerWidget {
         ? bookingLineGuests(lines.single, l10n)
         : null;
     final canReview = !isUpcoming && ReviewButton.isNeeded(ref, booking);
+    // From the day before: some leave for the first stop at night.
+    final canCheckIn =
+        booking.startsBy(today.addDays(1)) &&
+        CheckInButtons.isNeeded(ref, booking);
     final daysLeft = _daysLeft(lines, today.daysUntil);
     final total = Text(
       booking.total.formatted,
@@ -98,6 +103,10 @@ class BookingCard extends ConsumerWidget {
                       ),
                   ],
                 ),
+                if (canCheckIn) ...[
+                  const SizedBox(height: 12),
+                  CheckInButtons(booking: booking),
+                ],
               ],
             )
           : null,

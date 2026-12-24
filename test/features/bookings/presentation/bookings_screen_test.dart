@@ -80,6 +80,9 @@ void main() {
     expect(find.text('Waiting for approval'), findsOneWidget);
     expect(find.text('Not paid'), findsOneWidget);
     expect(find.text('₱998.00'), findsOneWidget);
+    // A tour has dates, and no nights.
+    expect(find.text('10–13 Mar 2027'), findsOneWidget);
+    expect(find.text('In 82 days'), findsOneWidget);
     expect(find.text('Hotel Palwa and 1 more'), findsOneWidget);
     expect(find.text('5–7 Jan 2027 · 2 nights'), findsOneWidget);
     expect(find.text('In 18 days'), findsOneWidget);
@@ -223,6 +226,65 @@ void main() {
     expect(find.text('No past bookings'), findsOneWidget);
   });
 
+  group('checking in', () {
+    Future<void> openWith(
+      WidgetTester tester,
+      Map<String, Object?> line, {
+      List<String> features = const ['catalog', 'bookings', 'qr_check_in'],
+    }) async {
+      api.on('GET', 'bookings', [
+        listingsPage([
+          booking({
+            'status': 'approved',
+            ...money(99800, paid: 99800),
+            'lines': [line],
+          }),
+        ]),
+      ]);
+      await open(tester, features: features, size: const Size(400, 1400));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('a trip tomorrow leads to scanning its stops', (tester) async {
+      await openWith(
+        tester,
+        line({'starts_on': '2026-12-19', 'ends_on': '2026-12-20'}),
+      );
+      expect(find.text('Show my code'), findsNothing);
+      await tester.tap(find.text('Scan to check in'));
+      await tester.pumpAndSettle();
+      expect(location(), '/bookings/BK-QZTR-104233/scan');
+    });
+
+    testWidgets('a stay today leads to its code', (tester) async {
+      await openWith(
+        tester,
+        line({
+          'type': 'hotel',
+          'nights': 1,
+          'starts_on': '2026-12-18',
+          'ends_on': '2026-12-19',
+        }),
+      );
+      expect(find.text('Scan to check in'), findsNothing);
+      expect(find.text('Show my code'), findsOneWidget);
+    });
+
+    testWidgets('one far off, or without the feature, does not', (
+      tester,
+    ) async {
+      await openWith(tester, line());
+      expect(find.text('Scan to check in'), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+      await openWith(
+        tester,
+        line({'starts_on': '2026-12-18'}),
+        features: const ['catalog', 'bookings'],
+      );
+      expect(find.text('Scan to check in'), findsNothing);
+    });
+  });
+
   testWidgets('leads to the agency by phone and email', (tester) async {
     final opened = <Uri>[];
     api.on('GET', 'bookings', [
@@ -242,6 +304,28 @@ void main() {
     await tester.tap(find.textContaining('Call '));
     await tester.tap(find.text('Send an email'));
     expect(opened.map((link) => link.scheme), ['tel', 'mailto']);
+  });
+
+  testWidgets('leads to Messenger and the office too', (tester) async {
+    final opened = <Uri>[];
+    api.on('GET', 'bookings', [
+      listingsPage([booking()]),
+    ]);
+    container = await pumpApp(
+      tester,
+      api,
+      features: ['catalog', 'bookings'],
+      token: 't1',
+      opened: opened,
+      size: const Size(400, 1400),
+    );
+    await tester.pumpAndSettle();
+    container.read(appRouterProvider).go('/bookings');
+    await tester.pumpAndSettle();
+    expect(find.text('12 Rizal Boulevard, Dumaguete'), findsOneWidget);
+    expect(find.text('Mon to Sat, 8 AM to 6 PM'), findsOneWidget);
+    await tester.tap(find.text('Message us'));
+    expect(opened, [Uri.parse('https://m.me/dumaguete-tours')]);
   });
 
   testWidgets('coming back to the app reads them again', (tester) async {
