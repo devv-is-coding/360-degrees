@@ -25,12 +25,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabAccount => 'Account';
 
   @override
-  String get signInTitle => 'Sign in';
-
-  @override
-  String get comingSoon => 'Coming soon';
-
-  @override
   String get loading => 'Loading';
 
   @override
@@ -1419,4 +1413,316 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookingHelpEmail => 'Send an email';
+
+  @override
+  String saveTrip(String name) {
+    return 'Save $name';
+  }
+
+  @override
+  String unsaveTrip(String name) {
+    return 'Remove $name from saved trips';
+  }
+
+  @override
+  String savedDone(String name) {
+    return '$name is in your saved trips.';
+  }
+
+  @override
+  String get savedTitle => 'Saved trips';
+
+  @override
+  String get savedEmptyTitle => 'No saved trips yet';
+
+  @override
+  String get savedEmpty => 'Tap the heart on a trip to keep it here.';
+
+  @override
+  String get savedRemoved => 'Removed from saved trips.';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String alertsIntro(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new since you last looked.',
+      one: '1 new since you last looked.',
+      zero: 'You\'re all caught up.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String alertsUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count unread',
+      one: '1 unread',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get alertsMarkAll => 'Mark all as read';
+
+  @override
+  String get alertsNew => 'New';
+
+  @override
+  String get alertsEmptyTitle => 'No alerts yet';
+
+  @override
+  String get alertsEmpty =>
+      'News about your bookings, payments and account shows up here.';
+
+  @override
+  String get reviewLeave => 'Leave a review';
+
+  @override
+  String get reviewQuestion => 'How was it?';
+
+  @override
+  String reviewStars(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stars',
+      one: '1 star',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewWord1 => 'Poor';
+
+  @override
+  String get reviewWord2 => 'Fair';
+
+  @override
+  String get reviewWord3 => 'Good';
+
+  @override
+  String get reviewWord4 => 'Very good';
+
+  @override
+  String get reviewWord5 => 'Excellent';
+
+  @override
+  String get reviewStarsRequired => 'Tap a star to rate it.';
+
+  @override
+  String get reviewTitleField => 'Title (optional)';
+
+  @override
+  String get reviewContentField => 'Your review (optional)';
+
+  @override
+  String get reviewNote =>
+      'Your name and review show on the trip\'s page for everyone.';
+
+  @override
+  String get reviewSend => 'Post review';
+
+  @override
+  String get reviewSent => 'Thank you. Your review is on the trip\'s page.';
+
+  @override
+  String get reviewNotNow =>
+      'This booking can\'t be reviewed. It has to be paid in full first.';
+
+  @override
+  String get tabHelp => 'Help';
+
+  @override
+  String get helpIntro => 'Ask the assistant, or talk to a person.';
+
+  @override
+  String get chatTitle => 'Talk to an agent';
+
+  @override
+  String get chatCardNote => 'Chat with our staff here in the app.';
+
+  @override
+  String get chatCardWaiting => 'Waiting for an agent';
+
+  @override
+  String chatCardActive(String name) {
+    return 'You\'re chatting with $name.';
+  }
+
+  @override
+  String get chatCardActiveNoName => 'Your chat is open.';
+
+  @override
+  String chatWith(String name) {
+    return 'Chat with $name';
+  }
+
+  @override
+  String get chatAskIntro =>
+      'Tell us what you need. When an agent is free, they answer right here.';
+
+  @override
+  String get chatMessageField => 'How can we help?';
+
+  @override
+  String get chatMessageRequired => 'Write what you need help with.';
+
+  @override
+  String get chatStart => 'Ask for an agent';
+
+  @override
+  String get chatAddDetails => 'Add my details';
+
+  @override
+  String get chatWaitingNote =>
+      'We\'ve sent your message. You can leave this screen and come back.';
+
+  @override
+  String get chatBusyNote =>
+      'Our agents are busy right now. Your message is still waiting for them.';
+
+  @override
+  String get chatWithdraw => 'Cancel request';
+
+  @override
+  String get chatWithdrawn => 'Your request is cancelled.';
+
+  @override
+  String chatJoined(String name) {
+    return '$name joined the chat.';
+  }
+
+  @override
+  String get chatWrite => 'Write a message';
+
+  @override
+  String get chatSend => 'Send';
+
+  @override
+  String get chatSending => 'Sending…';
+
+  @override
+  String get chatSaidByYou => 'You said';
+
+  @override
+  String get chatSaidByAgent => 'The agent said';
+
+  @override
+  String get chatEnd => 'End chat';
+
+  @override
+  String get chatEndTitle => 'End this chat?';
+
+  @override
+  String get chatEndBody =>
+      'The agent can\'t answer any more after that. You can always start a new chat.';
+
+  @override
+  String get chatKeep => 'Keep chatting';
+
+  @override
+  String get chatEnded => 'This chat has ended.';
+
+  @override
+  String get chatNew => 'Start a new chat';
+
+  @override
+  String get chatSignInAgain =>
+      'To chat, sign in once more. Your chat needs a fresh sign-in on this phone.';
+
+  @override
+  String get chatSignIn => 'Sign in again';
+
+  @override
+  String get chatRefused =>
+      'Your message didn\'t go through. Try sending it again.';
+
+  @override
+  String get chatUnreadable => 'The messages can\'t be loaded right now.';
+
+  @override
+  String get assistantTitle => 'Ask the assistant';
+
+  @override
+  String get assistantNote =>
+      'Quick answers about our trips and how booking works.';
+
+  @override
+  String get assistantAsk1 => 'What trips do you have?';
+
+  @override
+  String get assistantAsk2 => 'How do I book?';
+
+  @override
+  String get assistantAsk3 => 'How much is the deposit?';
+
+  @override
+  String get assistantHint => 'Ask a question…';
+
+  @override
+  String get assistantFinePrint =>
+      'Answers come from Google\'s AI and can be wrong. Don\'t share personal details.';
+
+  @override
+  String get assistantThinking => 'The assistant is writing…';
+
+  @override
+  String get assistantSaid => 'The assistant said';
+
+  @override
+  String get assistantClear => 'Start over';
+
+  @override
+  String get assistantOffline =>
+      'You\'re offline. Check your connection and ask again.';
+
+  @override
+  String get assistantBusy =>
+      'The assistant is busy right now. Try again in a while, or talk to an agent.';
+
+  @override
+  String get assistantRefused =>
+      'The assistant can\'t answer that one. An agent can help you.';
+
+  @override
+  String get assistantUnavailable =>
+      'The assistant isn\'t available right now. An agent can help you.';
+
+  @override
+  String get assistantNoticeTitle => 'Before you ask';
+
+  @override
+  String get assistantNoticeGoogle =>
+      'Google\'s AI writes the answers. Google can use what you type to improve its products, and people may read it.';
+
+  @override
+  String get assistantNoticePrivate =>
+      'Don\'t type names, passport or card numbers, or anything else that is private.';
+
+  @override
+  String get assistantNoticeSent =>
+      'The app sends only your questions, not your name, bookings or account.';
+
+  @override
+  String get assistantNoticeWrong =>
+      'Answers can be wrong. Prices and dates on the trip\'s page are the ones that count.';
+
+  @override
+  String get assistantNoticeAdult =>
+      'The assistant is only for people aged 18 or older.';
+
+  @override
+  String get assistantAccept => 'I\'m 18 or older, continue';
+
+  @override
+  String get notNow => 'Not now';
+
+  @override
+  String get chatStalled => 'New messages can\'t be loaded right now.';
 }

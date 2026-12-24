@@ -121,18 +121,6 @@ abstract class AppLocalizations {
   /// **'Account'**
   String get tabAccount;
 
-  /// Title of the sign-in screen.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in'**
-  String get signInTitle;
-
-  /// Shown on a screen that is not built yet.
-  ///
-  /// In en, this message translates to:
-  /// **'Coming soon'**
-  String get comingSoon;
-
   /// Screen reader label of the progress indicator while something loads.
   ///
   /// In en, this message translates to:
@@ -2256,6 +2244,516 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send an email'**
   String get bookingHelpEmail;
+
+  /// Label of the heart of a trip that is not saved
+  ///
+  /// In en, this message translates to:
+  /// **'Save {name}'**
+  String saveTrip(String name);
+
+  /// Label of the heart of a saved trip
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name} from saved trips'**
+  String unsaveTrip(String name);
+
+  /// Shown after a guest who tapped a heart has signed in
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is in your saved trips.'**
+  String savedDone(String name);
+
+  /// Row and title of the list of saved trips
+  ///
+  /// In en, this message translates to:
+  /// **'Saved trips'**
+  String get savedTitle;
+
+  /// Shown when no trip is saved
+  ///
+  /// In en, this message translates to:
+  /// **'No saved trips yet'**
+  String get savedEmptyTitle;
+
+  /// Shown under savedEmptyTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the heart on a trip to keep it here.'**
+  String get savedEmpty;
+
+  /// Shown after a trip was taken off the list of saved trips
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from saved trips.'**
+  String get savedRemoved;
+
+  /// Button that takes back what was just done
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// Under the heading of the Alerts tab: how many alerts are unread
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{You\'re all caught up.} =1{1 new since you last looked.} other{{count} new since you last looked.}}'**
+  String alertsIntro(int count);
+
+  /// Read out with the Alerts tab, for the number on its icon
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 unread} other{{count} unread}}'**
+  String alertsUnread(int count);
+
+  /// Button on the Alerts tab
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get alertsMarkAll;
+
+  /// Read out with an unread alert, for its dot
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get alertsNew;
+
+  /// Shown when there is no news
+  ///
+  /// In en, this message translates to:
+  /// **'No alerts yet'**
+  String get alertsEmptyTitle;
+
+  /// Shown under alertsEmptyTitle
+  ///
+  /// In en, this message translates to:
+  /// **'News about your bookings, payments and account shows up here.'**
+  String get alertsEmpty;
+
+  /// Button on a booking that can be reviewed, and title of the form
+  ///
+  /// In en, this message translates to:
+  /// **'Leave a review'**
+  String get reviewLeave;
+
+  /// Question above the stars
+  ///
+  /// In en, this message translates to:
+  /// **'How was it?'**
+  String get reviewQuestion;
+
+  /// Label of one star of five
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 star} other{{count} stars}}'**
+  String reviewStars(int count);
+
+  /// What one star means
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get reviewWord1;
+
+  /// What two stars mean
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get reviewWord2;
+
+  /// What three stars mean
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get reviewWord3;
+
+  /// What four stars mean
+  ///
+  /// In en, this message translates to:
+  /// **'Very good'**
+  String get reviewWord4;
+
+  /// What five stars mean
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent'**
+  String get reviewWord5;
+
+  /// Shown when the form is sent without stars
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a star to rate it.'**
+  String get reviewStarsRequired;
+
+  /// Field for a review's title
+  ///
+  /// In en, this message translates to:
+  /// **'Title (optional)'**
+  String get reviewTitleField;
+
+  /// Field for a review's words
+  ///
+  /// In en, this message translates to:
+  /// **'Your review (optional)'**
+  String get reviewContentField;
+
+  /// Under the review form
+  ///
+  /// In en, this message translates to:
+  /// **'Your name and review show on the trip\'s page for everyone.'**
+  String get reviewNote;
+
+  /// Button that sends the review
+  ///
+  /// In en, this message translates to:
+  /// **'Post review'**
+  String get reviewSend;
+
+  /// Shown once the review was sent
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. Your review is on the trip\'s page.'**
+  String get reviewSent;
+
+  /// Shown instead of the form
+  ///
+  /// In en, this message translates to:
+  /// **'This booking can\'t be reviewed. It has to be paid in full first.'**
+  String get reviewNotNow;
+
+  /// Navigation tab and heading: the assistant and agents
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get tabHelp;
+
+  /// Under the heading of the Help tab
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the assistant, or talk to a person.'**
+  String get helpIntro;
+
+  /// Card on the Help tab, button, and title of the chat screen
+  ///
+  /// In en, this message translates to:
+  /// **'Talk to an agent'**
+  String get chatTitle;
+
+  /// On the card, when there is no chat
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with our staff here in the app.'**
+  String get chatCardNote;
+
+  /// On the card, and heading while nobody took the chat
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for an agent'**
+  String get chatCardWaiting;
+
+  /// On the card during a chat
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re chatting with {name}.'**
+  String chatCardActive(String name);
+
+  /// On the card during a chat whose agent has no name
+  ///
+  /// In en, this message translates to:
+  /// **'Your chat is open.'**
+  String get chatCardActiveNoName;
+
+  /// Title of the chat screen once an agent took it
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with {name}'**
+  String chatWith(String name);
+
+  /// Above the form that asks for a chat
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what you need. When an agent is free, they answer right here.'**
+  String get chatAskIntro;
+
+  /// Field for the first message
+  ///
+  /// In en, this message translates to:
+  /// **'How can we help?'**
+  String get chatMessageField;
+
+  /// The first message is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Write what you need help with.'**
+  String get chatMessageRequired;
+
+  /// Button that asks for a chat
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for an agent'**
+  String get chatStart;
+
+  /// Button shown when the profile lacks a name or number
+  ///
+  /// In en, this message translates to:
+  /// **'Add my details'**
+  String get chatAddDetails;
+
+  /// While nobody took the chat
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ve sent your message. You can leave this screen and come back.'**
+  String get chatWaitingNote;
+
+  /// After ten minutes without an agent
+  ///
+  /// In en, this message translates to:
+  /// **'Our agents are busy right now. Your message is still waiting for them.'**
+  String get chatBusyNote;
+
+  /// Button that withdraws the chat
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel request'**
+  String get chatWithdraw;
+
+  /// Shown once the chat is withdrawn
+  ///
+  /// In en, this message translates to:
+  /// **'Your request is cancelled.'**
+  String get chatWithdrawn;
+
+  /// At the start of the messages
+  ///
+  /// In en, this message translates to:
+  /// **'{name} joined the chat.'**
+  String chatJoined(String name);
+
+  /// Hint of the message field
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message'**
+  String get chatWrite;
+
+  /// Label of the send button
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get chatSend;
+
+  /// Under a message still on its way
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get chatSending;
+
+  /// Read out before a message of the customer
+  ///
+  /// In en, this message translates to:
+  /// **'You said'**
+  String get chatSaidByYou;
+
+  /// Read out before a message of the agent
+  ///
+  /// In en, this message translates to:
+  /// **'The agent said'**
+  String get chatSaidByAgent;
+
+  /// Button that ends the chat
+  ///
+  /// In en, this message translates to:
+  /// **'End chat'**
+  String get chatEnd;
+
+  /// Title of the question before ending it
+  ///
+  /// In en, this message translates to:
+  /// **'End this chat?'**
+  String get chatEndTitle;
+
+  /// Body of the question before ending it
+  ///
+  /// In en, this message translates to:
+  /// **'The agent can\'t answer any more after that. You can always start a new chat.'**
+  String get chatEndBody;
+
+  /// Button that keeps the chat
+  ///
+  /// In en, this message translates to:
+  /// **'Keep chatting'**
+  String get chatKeep;
+
+  /// In the place of the message field
+  ///
+  /// In en, this message translates to:
+  /// **'This chat has ended.'**
+  String get chatEnded;
+
+  /// Button after a chat ended
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new chat'**
+  String get chatNew;
+
+  /// The Firebase session is missing
+  ///
+  /// In en, this message translates to:
+  /// **'To chat, sign in once more. Your chat needs a fresh sign-in on this phone.'**
+  String get chatSignInAgain;
+
+  /// Button that signs out and opens sign-in
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again'**
+  String get chatSignIn;
+
+  /// Sending was refused
+  ///
+  /// In en, this message translates to:
+  /// **'Your message didn\'t go through. Try sending it again.'**
+  String get chatRefused;
+
+  /// The messages could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The messages can\'t be loaded right now.'**
+  String get chatUnreadable;
+
+  /// Heading of the assistant on the Help tab
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the assistant'**
+  String get assistantTitle;
+
+  /// Under assistantTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Quick answers about our trips and how booking works.'**
+  String get assistantNote;
+
+  /// Suggested question
+  ///
+  /// In en, this message translates to:
+  /// **'What trips do you have?'**
+  String get assistantAsk1;
+
+  /// Suggested question
+  ///
+  /// In en, this message translates to:
+  /// **'How do I book?'**
+  String get assistantAsk2;
+
+  /// Suggested question
+  ///
+  /// In en, this message translates to:
+  /// **'How much is the deposit?'**
+  String get assistantAsk3;
+
+  /// Hint of the question field
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a question…'**
+  String get assistantHint;
+
+  /// Always under the question field
+  ///
+  /// In en, this message translates to:
+  /// **'Answers come from Google\'s AI and can be wrong. Don\'t share personal details.'**
+  String get assistantFinePrint;
+
+  /// Read out while the answer is awaited
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant is writing…'**
+  String get assistantThinking;
+
+  /// Read out before an answer
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant said'**
+  String get assistantSaid;
+
+  /// Button that clears the questions and answers
+  ///
+  /// In en, this message translates to:
+  /// **'Start over'**
+  String get assistantClear;
+
+  /// The assistant could not be reached
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Check your connection and ask again.'**
+  String get assistantOffline;
+
+  /// Out of free answers
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant is busy right now. Try again in a while, or talk to an agent.'**
+  String get assistantBusy;
+
+  /// The model declined
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant can\'t answer that one. An agent can help you.'**
+  String get assistantRefused;
+
+  /// The assistant does not work
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant isn\'t available right now. An agent can help you.'**
+  String get assistantUnavailable;
+
+  /// Title of the notice before the first question
+  ///
+  /// In en, this message translates to:
+  /// **'Before you ask'**
+  String get assistantNoticeTitle;
+
+  /// In the notice
+  ///
+  /// In en, this message translates to:
+  /// **'Google\'s AI writes the answers. Google can use what you type to improve its products, and people may read it.'**
+  String get assistantNoticeGoogle;
+
+  /// In the notice
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t type names, passport or card numbers, or anything else that is private.'**
+  String get assistantNoticePrivate;
+
+  /// In the notice
+  ///
+  /// In en, this message translates to:
+  /// **'The app sends only your questions, not your name, bookings or account.'**
+  String get assistantNoticeSent;
+
+  /// In the notice
+  ///
+  /// In en, this message translates to:
+  /// **'Answers can be wrong. Prices and dates on the trip\'s page are the ones that count.'**
+  String get assistantNoticeWrong;
+
+  /// In the notice
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant is only for people aged 18 or older.'**
+  String get assistantNoticeAdult;
+
+  /// Button that accepts the notice
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m 18 or older, continue'**
+  String get assistantAccept;
+
+  /// Button that closes a question without doing anything
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notNow;
+
+  /// Above the messages when listening for new ones failed
+  ///
+  /// In en, this message translates to:
+  /// **'New messages can\'t be loaded right now.'**
+  String get chatStalled;
 }
 
 class _AppLocalizationsDelegate
