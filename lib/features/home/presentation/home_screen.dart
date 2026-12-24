@@ -5,6 +5,7 @@ import 'package:dgte_degrees/app/router/app_route.dart';
 import 'package:dgte_degrees/core/app_config/app_config_provider.dart';
 import 'package:dgte_degrees/core/auth/session_controller.dart';
 import 'package:dgte_degrees/core/auth/session_state.dart';
+import 'package:dgte_degrees/features/app_update/presentation/update_notice.dart';
 import 'package:dgte_degrees/features/help/data/assistant_consent.dart';
 import 'package:dgte_degrees/features/home/presentation/home_tab_label.dart';
 import 'package:dgte_degrees/features/notifications/presentation/alerts_icon.dart';
@@ -131,27 +132,33 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       // A navigation bar needs two destinations; with one tab there is nothing to switch.
       bottomNavigationBar: tabs.length < 2
           ? null
-          : DecoratedBox(
-              position: DecorationPosition.foreground,
-              decoration: BoxDecoration(
-                border: Border(
-                  top: BorderSide(color: theme.colorScheme.outlineVariant),
-                ),
-              ),
-              child: NavigationBar(
-                // Bookings without a tab are opened from Account, always the last.
-                selectedIndex: current < 0 ? tabs.length - 1 : current,
-                onDestinationSelected: (index) =>
-                    _open(AppRoute.homeTabs.indexOf(tabs[index])),
-                destinations: [
-                  for (final tab in tabs)
-                    NavigationDestination(
-                      icon: _iconOf(tab),
-                      selectedIcon: _iconOf(tab, isShown: true),
-                      label: homeTabLabel(tab, l10n),
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const UpdateNotice(),
+                DecoratedBox(
+                  position: DecorationPosition.foreground,
+                  decoration: BoxDecoration(
+                    border: Border(
+                      top: BorderSide(color: theme.colorScheme.outlineVariant),
                     ),
-                ],
-              ),
+                  ),
+                  child: NavigationBar(
+                    // Bookings without a tab are opened from Account, always the last.
+                    selectedIndex: current < 0 ? tabs.length - 1 : current,
+                    onDestinationSelected: (index) =>
+                        _open(AppRoute.homeTabs.indexOf(tabs[index])),
+                    destinations: [
+                      for (final tab in tabs)
+                        NavigationDestination(
+                          icon: _iconOf(tab),
+                          selectedIcon: _iconOf(tab, isShown: true),
+                          label: homeTabLabel(tab, l10n),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
             ),
     );
     // Explore's photo asks for light icons over it; every other screen gets these.
