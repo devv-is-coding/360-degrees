@@ -66,6 +66,7 @@ Performance must be top notch, on old, low-end phones as well as new ones.
 Use Flutter's own development run command to run and try the app.
 
 - Run it with `flutter run` (debug mode, with hot reload and hot restart). Check the available targets first with `flutter devices`, and pick one with `-d <device-id>`.
+- **The user's phone comes first** (the user's rule, 2026-12-24): when `flutter devices` lists a physical phone, test on it before any emulator. Use the Android Studio emulator only when no phone is connected, or for what the phone can't show (another screen size or Android version), and say why. When another app is open on the phone, install without touching or capturing the screen, and ask the user to open the app.
 - Use `flutter run --profile` only to measure performance (see section 4), and `--release` only to check a release build. Never judge speed from a debug build.
 - Watch the run output and treat any exception, red error screen, overflow warning or failed assertion as a bug to fix, not as noise.
 - If no device or emulator is available, say so plainly. Never claim the app was run when it wasn't.
