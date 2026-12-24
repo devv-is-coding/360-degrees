@@ -128,7 +128,15 @@ Until all three secrets exist, the deploy job skips with a warning instead of fa
 
 The address `360-degrees.devv-travels.world` is a custom domain of the Pages project, with a CNAME record at the DNS provider (Spaceship) pointing to `360-degrees-travel.pages.dev`. Never add a record under the backend's name (such as `get.360degrees`) unless `360degrees` has its own A record: the domain's catch-all record then stops covering `360degrees`, and the API goes down.
 
-The site icons in `web/` come from `assets/branding/logo_source.png`: after changing it or `flutter_launcher_icons.yaml`, run `dart run flutter_launcher_icons`.
+### The icon and the opening screen
+
+The app and site icons come from `assets/branding/logo_source.png`. After changing it or `flutter_launcher_icons.yaml`:
+
+1. Run `dart run flutter_launcher_icons`.
+2. Undo two faults of that tool: `git restore ios/Runner.xcodeproj/project.pbxproj ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json`, and delete the 50x50, 57x57 and 72x72 icons it adds next to that last file.
+3. Cut the logo to its circle for the opening screens: `android/app/src/main/res/drawable-xxhdpi/launch_logo.png` (384 px) and `LaunchImage` in `ios/Runner/Assets.xcassets/` (128, 256 and 384 px).
+
+The opening screen shows before Flutter runs, so its colours are written in the Android and iOS files. `test/platform/opening_screen_test.dart` fails when they differ from the app's theme.
 
 ### The API contract
 
