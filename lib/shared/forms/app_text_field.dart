@@ -17,6 +17,7 @@ class AppTextField extends StatelessWidget {
     this.autofillHints,
     this.maxLength = 255,
     this.maxLines = 1,
+    this.minLines = 1,
     this.prefix,
     this.action = TextInputAction.next,
     this.onSubmitted,
@@ -39,6 +40,9 @@ class AppTextField extends StatelessWidget {
   /// More than one makes the field grow as it fills, and Enter start a new line.
   final int maxLines;
 
+  /// How tall an empty field is, to show that more than a word is welcome.
+  final int minLines;
+
   /// Shown before the text, such as a currency.
   final String? prefix;
   final TextInputAction action;
@@ -54,6 +58,7 @@ class AppTextField extends StatelessWidget {
       controller: controller,
       decoration: InputDecoration(
         labelText: label,
+        alignLabelWithHint: minLines > 1,
         helperText: helper,
         prefixText: prefix,
         suffixIcon: suffix,
@@ -66,7 +71,7 @@ class AppTextField extends StatelessWidget {
       textCapitalization: capitalization,
       autofillHints: autofillHints,
       inputFormatters: [LengthLimitingTextInputFormatter(maxLength)],
-      minLines: 1,
+      minLines: minLines,
       maxLines: maxLines,
       textInputAction: maxLines > 1 ? TextInputAction.newline : action,
       onFieldSubmitted: onSubmitted == null ? null : (_) => onSubmitted(),

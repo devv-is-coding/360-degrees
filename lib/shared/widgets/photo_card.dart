@@ -3,22 +3,37 @@ import 'package:material_ui/material_ui.dart';
 
 /// A card with a [photo] down its start side, a [badge] on the photo, and the [child] next to
 /// it. With large text the photo goes on top, so the words get the whole width. The whole card
-/// is one button.
+/// is one button, except for the [action] in its top corner.
 class PhotoCard extends StatelessWidget {
   const PhotoCard({
     required this.photo,
     required this.onTap,
     required this.child,
     this.badge,
+    this.action,
     this.footer,
     super.key,
   });
 
   static const double _photoWidth = 120;
 
+  /// How much of its first lines a [child] next to the photo leaves to the [action].
+  static const double actionRoom = 36;
+
+  /// How far down the [child] next to the photo the [action] reaches.
+  static const double actionDepth = 34;
+
+  /// Whether the text is so large that the photo goes on top.
+  static bool isStacked(BuildContext context) =>
+      MediaQuery.textScalerOf(context).scale(1) > 1.3;
+
   /// Fills the box it is given.
   final Widget photo;
   final Widget? badge;
+
+  /// A button of its own, over the card's top end corner. Next to the photo it lies over the
+  /// [child], which leaves [actionRoom] free there.
+  final Widget? action;
   final VoidCallback onTap;
   final Widget child;
 
@@ -27,8 +42,9 @@ class PhotoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isLarge = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    final isLarge = isStacked(context);
     final badge = this.badge;
+    final action = this.action;
     final footer = this.footer;
     final picture = Stack(
       fit: StackFit.expand,
@@ -44,7 +60,7 @@ class PhotoCard extends StatelessWidget {
           ),
       ],
     );
-    return MergeSemantics(
+    final card = MergeSemantics(
       child: Card(
         child: InkWell(
           onTap: onTap,
@@ -84,6 +100,13 @@ class PhotoCard extends StatelessWidget {
           ),
         ),
       ),
+    );
+    if (action == null) return card;
+    return Stack(
+      children: [
+        card,
+        PositionedDirectional(top: 4, end: 4, child: action),
+      ],
     );
   }
 }

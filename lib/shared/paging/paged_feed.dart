@@ -12,6 +12,7 @@ class PagedFeed<T> {
     this.next,
     this.loadingMore = false,
     this.moreFailure,
+    this.meta = const {},
   });
 
   final Object Function(T item) idOf;
@@ -24,11 +25,33 @@ class PagedFeed<T> {
   /// Why the last try to load more failed; null when it did not.
   final ApiFailure? moreFailure;
 
-  PagedFeed<T> asLoadingMore() =>
-      PagedFeed(idOf: idOf, items: items, next: next, loadingMore: true);
+  /// What the last page said about the whole list ([ApiPage.meta]).
+  final Map<String, Object?> meta;
 
-  PagedFeed<T> withFailure(ApiFailure failure) =>
-      PagedFeed(idOf: idOf, items: items, next: next, moreFailure: failure);
+  PagedFeed<T> asLoadingMore() => PagedFeed(
+    idOf: idOf,
+    items: items,
+    next: next,
+    loadingMore: true,
+    meta: meta,
+  );
+
+  PagedFeed<T> withFailure(ApiFailure failure) => PagedFeed(
+    idOf: idOf,
+    items: items,
+    next: next,
+    moreFailure: failure,
+    meta: meta,
+  );
+
+  PagedFeed<T> withMeta(Map<String, Object?> meta) => PagedFeed(
+    idOf: idOf,
+    items: items,
+    next: next,
+    loadingMore: loadingMore,
+    moreFailure: moreFailure,
+    meta: meta,
+  );
 
   /// Only the items that pass [test]; the rest of the pages can still bring more.
   PagedFeed<T> where(bool Function(T item) test) => PagedFeed(
@@ -37,6 +60,7 @@ class PagedFeed<T> {
     next: next,
     loadingMore: loadingMore,
     moreFailure: moreFailure,
+    meta: meta,
   );
 
   bool has(T item) => items.any((other) => idOf(other) == idOf(item));
@@ -50,6 +74,7 @@ class PagedFeed<T> {
     ],
     next: next,
     moreFailure: moreFailure,
+    meta: meta,
   );
 
   /// With [page] at the end. An item added meanwhile pushes others onto the next page, so one
@@ -60,6 +85,7 @@ class PagedFeed<T> {
       idOf: idOf,
       items: [...items, ...page.items.where((item) => known.add(idOf(item)))],
       next: page.next,
+      meta: page.meta,
     );
   }
 }
