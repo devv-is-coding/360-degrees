@@ -1,10 +1,9 @@
-import 'package:dgte_degrees/app/theme/app_component_themes.dart';
-import 'package:dgte_degrees/app/theme/app_palette.dart';
 import 'package:dgte_degrees/app/theme/app_typography.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_summary.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_photo.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_placeholder.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_rating_label.dart';
+import 'package:dgte_degrees/features/catalog/presentation/photo_tile.dart';
 import 'package:dgte_degrees/features/wishlist/presentation/save_button.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:dgte_degrees/shared/widgets/large_heading.dart';
@@ -52,8 +51,18 @@ class LovedListings extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  _Photo(
-                    listing: listings[index],
+                  PhotoTile(
+                    photo: ListingPhoto(
+                      url: listings[index].imageUrl,
+                      placeholder: ListingPlaceholder(
+                        type: listings[index].type,
+                      ),
+                    ),
+                    title: listings[index].name,
+                    detail: ListingRatingLabel(
+                      rating: listings[index].rating,
+                      color: onPhoto,
+                    ),
                     onTap: () => onTap(listings[index]),
                   ),
                   PositionedDirectional(
@@ -68,72 +77,6 @@ class LovedListings extends StatelessWidget {
         ),
         const SizedBox(height: 12),
       ],
-    );
-  }
-}
-
-class _Photo extends StatelessWidget {
-  const _Photo({required this.listing, required this.onTap});
-
-  final ListingSummary listing;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final navy = AppPalette.dark.paper;
-    return MergeSemantics(
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(appCardRadius),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            ListingPhoto(
-              url: listing.imageUrl,
-              placeholder: ListingPlaceholder(type: listing.type),
-            ),
-            DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  stops: const [0.2, 0.6, 1],
-                  colors: [
-                    navy.withValues(alpha: 0),
-                    navy.withValues(alpha: 0.65),
-                    navy.withValues(alpha: 0.9),
-                  ],
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: LargeHeading(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      listing.name,
-                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                        color: onPhoto,
-                        fontWeight: FontWeight.w700,
-                      ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 2),
-                    ListingRatingLabel(rating: listing.rating, color: onPhoto),
-                  ],
-                ),
-              ),
-            ),
-            Material(
-              type: MaterialType.transparency,
-              child: InkWell(onTap: onTap),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

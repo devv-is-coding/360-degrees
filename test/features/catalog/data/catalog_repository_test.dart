@@ -267,6 +267,30 @@ void main() {
     expect(request.headers['accept'], 'application/json');
   });
 
+  test('destinations reads the places the tours stop at', () async {
+    api.on('GET', 'destinations', [
+      FakeReply.json(200, {
+        'data': [
+          fixture('catalog/destination.json'),
+          {
+            'name': 'Siquijor',
+            'country_code': null,
+            'image_url': null,
+            'trips': 1,
+          },
+        ],
+      }),
+    ]);
+
+    final places = await start().read(catalogRepositoryProvider).destinations();
+
+    expect(places.first.name, 'Apo Island Marine Sanctuary');
+    expect(places.first.countryCode, 'PH');
+    expect(places.first.imageUrl, isNotNull);
+    expect(places.first.trips, 2);
+    expect(places.last.imageUrl, isNull);
+  });
+
   test('nextDeparture asks for the soonest tour from today', () async {
     api.on('GET', 'listings', [
       FakeReply.json(200, _page([_listing('soon')])),

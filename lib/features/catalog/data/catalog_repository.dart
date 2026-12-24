@@ -2,6 +2,7 @@ import 'package:dgte_degrees/core/network/api_client.dart';
 import 'package:dgte_degrees/core/network/api_failure.dart';
 import 'package:dgte_degrees/core/network/api_page.dart';
 import 'package:dgte_degrees/core/time/calendar_date.dart';
+import 'package:dgte_degrees/features/catalog/data/destination.dart';
 import 'package:dgte_degrees/features/catalog/data/listing.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_media.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_query.dart';
@@ -57,6 +58,15 @@ class CatalogRepository {
     decode: (data) => [
       for (final stock in data! as List<Object?>)
         OptionStock.fromJson(stock! as Map<String, Object?>),
+    ],
+  );
+
+  /// The places the published tours stop at, most visited first.
+  Future<List<Destination>> destinations() => _api.get(
+    'destinations',
+    decode: (data) => [
+      for (final place in data! as List<Object?>)
+        Destination.fromJson(place! as Map<String, Object?>),
     ],
   );
 
