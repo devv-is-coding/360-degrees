@@ -11,6 +11,7 @@ import 'package:dgte_degrees/features/catalog/presentation/listing_sort_button.d
 import 'package:dgte_degrees/features/catalog/presentation/listing_type_chips.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listings_controller.dart';
 import 'package:dgte_degrees/features/catalog/presentation/loved_listings.dart';
+import 'package:dgte_degrees/features/wishlist/presentation/save_button.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:dgte_degrees/shared/paging/paged_feed_view.dart';
 import 'package:dgte_degrees/shared/widgets/list_heading.dart';
@@ -110,8 +111,11 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
               ),
             ),
           ],
-          itemBuilder: (listing) =>
-              ListingCard(listing: listing, onTap: () => open(listing)),
+          itemBuilder: (listing) => ListingCard(
+            listing: listing,
+            onTap: () => open(listing),
+            action: SaveButton(listing: listing),
+          ),
           empty: query.filterCount > 0
               ? MessageView(
                   icon: Icons.search_off,
