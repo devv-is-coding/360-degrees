@@ -52,25 +52,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get landingGetTheApp => 'Get the app';
 
   @override
-  String get landingStoreComingSoon => 'Coming soon on';
-
-  @override
-  String get landingGooglePlay => 'Google Play';
-
-  @override
-  String get landingAppStore => 'App Store';
-
-  @override
-  String landingStoreNotOutYet(String store) {
-    return '$store: coming soon. The app isn\'t out yet.';
-  }
-
-  @override
-  String landingStoreComingSoonLabel(String store) {
-    return '$store: coming soon';
-  }
-
-  @override
   String get landingBenefitBrowseTitle => 'Browse every trip';
 
   @override
@@ -160,7 +141,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String landingInstallBody(String agencyName) {
-    return 'The $agencyName app is coming soon to Android and iPhone. Turn your “one day” into a departure date.';
+    return 'The $agencyName app is coming soon to Android. Turn your “one day” into a departure date.';
   }
 
   @override
@@ -182,9 +163,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String landingLogoLabel(String agencyName) {
     return '$agencyName logo';
   }
-
-  @override
-  String get landingStoreGetItOn => 'Get it on';
 
   @override
   String landingHeroEyebrow(String year) {
@@ -1330,7 +1308,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Find a tour, a hotel stay or help with your visa, and book it here.';
 
   @override
-  String get exploreSearch => 'Search tours by place';
+  String get exploreSearch => 'Search by name or place';
 
   @override
   String get exploreSearchClear => 'Clear search';
@@ -1725,4 +1703,123 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatStalled => 'New messages can\'t be loaded right now.';
+
+  @override
+  String get bookingHelpMessenger => 'Message us';
+
+  @override
+  String exploreNothingFound(String words) {
+    return 'Nothing found for “$words”';
+  }
+
+  @override
+  String get exploreDestinations => 'Where we go';
+
+  @override
+  String exploreTripCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count trips',
+      one: '1 trip',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String exploreTripsTo(String place) {
+    return 'Trips to $place';
+  }
+
+  @override
+  String get bookDay => 'Pick a day';
+
+  @override
+  String get bookDayRequired => 'Pick a day first';
+
+  @override
+  String get bookingSeeTrip => 'See the trip';
+
+  @override
+  String get reviewWhichRequired => 'Choose which one to review.';
+
+  @override
+  String get checkInScan => 'Scan to check in';
+
+  @override
+  String get checkInShow => 'Show my code';
+
+  @override
+  String get checkInTitle => 'Check in';
+
+  @override
+  String get checkInScanHint =>
+      'Point the camera at the code on your guide\'s phone.';
+
+  @override
+  String get checkInSending => 'Checking you in…';
+
+  @override
+  String get checkInDone => 'You\'re checked in';
+
+  @override
+  String checkInDoneAt(String stop, String time) {
+    return '$stop, $time';
+  }
+
+  @override
+  String get checkInDoneStay => 'Enjoy your stay.';
+
+  @override
+  String get checkInFailed => 'You\'re not checked in';
+
+  @override
+  String get checkInScanAgain => 'Scan again';
+
+  @override
+  String get checkInBack => 'Back to the booking';
+
+  @override
+  String get checkInCodeLabel => 'Your check-in code';
+
+  @override
+  String get checkInShowHint =>
+      'Show this code at the front desk when you arrive.';
+
+  @override
+  String get checkInCameraDenied =>
+      'The app needs the camera to scan the code. If your phone doesn\'t ask, allow the camera for this app in your phone\'s settings, then try again.';
+
+  @override
+  String get checkInCameraFailed =>
+      'The camera didn\'t start. Close other apps that use it, then try again.';
+
+  @override
+  String get landingAppComingSoon => 'Coming soon on';
+
+  @override
+  String get landingAppDownload => 'Download for';
+
+  @override
+  String get landingAndroid => 'Android';
+
+  @override
+  String get landingAppNotOutYet => 'Coming soon. The app isn\'t out yet.';
+
+  @override
+  String get landingAppComingSoonLabel => 'Android app: coming soon';
+
+  @override
+  String updateReady(String version) {
+    return 'Version $version of the app is out.';
+  }
+
+  @override
+  String get updateLater => 'Later';
+
+  @override
+  String get updateDownload => 'Download';
+
+  @override
+  String get updateFailed => 'The download page didn\'t open. Try again.';
 }
