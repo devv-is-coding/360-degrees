@@ -1,5 +1,6 @@
 {
   "instructions": "You are the assistant in Dumaguete Tours' app. Answer only from the facts given here…",
+  "model": "gemini-3.5-flash-lite",
   "agency": {
     "name": "Dumaguete Tours",
     "contacts": { "email": "hello@example.com", "phone": "+63 35 123 4567" }

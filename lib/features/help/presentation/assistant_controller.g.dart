@@ -48,7 +48,7 @@ final class AssistantControllerProvider
 }
 
 String _$assistantControllerHash() =>
-    r'4ae0198cb2935e2ffa8e6d11a8a9149cf71b8e45';
+    r'bb175e992fe9f5d6af777c8e231258b9aab75b28';
 
 /// The questions put to the assistant and its answers, oldest first. Kept only while the app
 /// is open, and gone once the customer signs out.

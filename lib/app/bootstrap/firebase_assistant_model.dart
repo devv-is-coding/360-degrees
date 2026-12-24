@@ -15,30 +15,28 @@ import 'package:flutter/foundation.dart';
 /// would send the customer's sign-in token, which has their email in it, along with every
 /// question.
 class FirebaseAssistantModel implements AssistantModel {
-  /// A stable model that needs no billing account (Firebase, *Supported models*, Dec 2026).
-  static const String _model = 'gemini-3.5-flash-lite';
-
   static const String _appName = 'assistant';
 
   Future<FirebaseApp>? _app;
 
   @override
   Stream<String> answer({
+    required String model,
     required String instructions,
     required List<AssistantTurn> history,
     required String question,
   }) async* {
     try {
       final app = await (_app ??= _start());
-      final model = FirebaseAI.googleAI(app: app).generativeModel(
-        model: _model,
+      final gemini = FirebaseAI.googleAI(app: app).generativeModel(
+        model: model,
         systemInstruction: Content.system(instructions),
         generationConfig: GenerationConfig(
           maxOutputTokens: 1024,
           temperature: 0.2,
         ),
       );
-      final pieces = model.generateContentStream([
+      final pieces = gemini.generateContentStream([
         for (final turn in history) ...[
           Content.text(turn.question),
           Content.model([TextPart(turn.answer)]),
