@@ -3,8 +3,8 @@ import 'package:dgte_degrees/core/app_config/contacts.dart';
 /// The ways to reach the agency that the landing page shows: its Messenger link, office address
 /// and opening hours, and its email and phone. Each is null when not set.
 ///
-/// app-config sends only the email and phone, so the rest are built in for now
-/// (`builtInContactsProvider`); `frontend_needs.md` asks the backend to add them to app-config.
+/// They come from app-config; a build can hold its own (`builtInContactsProvider`) for what
+/// the agency has not set there.
 class LandingContacts {
   const LandingContacts({
     this.messenger,
@@ -33,11 +33,11 @@ class LandingContacts {
       email == null &&
       phone == null;
 
-  /// These details with app-config's email and phone, which win over built-in ones.
+  /// These details with app-config's, which win over built-in ones.
   LandingContacts withConfig(Contacts? config) => LandingContacts(
-    messenger: messenger,
-    address: address,
-    hours: hours,
+    messenger: config?.messenger ?? messenger,
+    address: _set(config?.address) ?? address,
+    hours: _set(config?.openingHours) ?? hours,
     email: _set(config?.email) ?? email,
     phone: _set(config?.phone) ?? phone,
   );

@@ -101,6 +101,7 @@ class _LandingPageState extends ConsumerState<LandingPage> {
         .watch(builtInContactsProvider)
         .withConfig(config?.contacts);
     final canBook = !contacts.isEmpty;
+    final foundedYear = config?.agency.openedYear ?? agencyFoundedYear;
     final l10n = AppLocalizations.of(context);
     void lead() => _scrollTo(canBook ? _bookKey : _installKey);
     final leadLabel = canBook
@@ -131,7 +132,7 @@ class _LandingPageState extends ConsumerState<LandingPage> {
                 ),
                 LandingHero(
                   branding: branding,
-                  foundedYear: agencyFoundedYear,
+                  foundedYear: foundedYear,
                   reviews: summarizeReviews(listings),
                   nextDeparture: showListings
                       ? ref.watch(nextDepartureProvider).value
@@ -184,7 +185,7 @@ class _LandingPageState extends ConsumerState<LandingPage> {
                   ),
                   LandingFooter(
                     agencyName: branding.displayName,
-                    foundedYear: agencyFoundedYear,
+                    foundedYear: foundedYear,
                     contacts: config?.contacts,
                   ),
                 ],

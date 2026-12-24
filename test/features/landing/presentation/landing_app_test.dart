@@ -6,6 +6,7 @@ import 'package:dgte_degrees/features/catalog/data/listing_review.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_summary.dart';
 import 'package:dgte_degrees/features/catalog/data/newest_of_each_type_provider.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_photo.dart';
+import 'package:dgte_degrees/features/landing/data/app_download_provider.dart';
 import 'package:dgte_degrees/features/landing/data/built_in_contacts_provider.dart';
 import 'package:dgte_degrees/features/landing/data/landing_contacts.dart';
 import 'package:dgte_degrees/features/landing/data/landing_photo.dart';
@@ -13,8 +14,6 @@ import 'package:dgte_degrees/features/landing/data/landing_review.dart';
 import 'package:dgte_degrees/features/landing/data/landing_showcase.dart';
 import 'package:dgte_degrees/features/landing/data/landing_showcase_provider.dart';
 import 'package:dgte_degrees/features/landing/data/next_departure_provider.dart';
-import 'package:dgte_degrees/features/landing/data/store_links.dart';
-import 'package:dgte_degrees/features/landing/data/store_links_provider.dart';
 import 'package:dgte_degrees/features/landing/presentation/about_section.dart';
 import 'package:dgte_degrees/features/landing/presentation/book_with_us_section.dart';
 import 'package:dgte_degrees/features/landing/presentation/echo_rings.dart';
@@ -96,7 +95,7 @@ void main() {
     Future<List<ListingSummary>> Function()? listings,
     Future<LandingShowcase> Function(List<ListingSummary> listings)? showcase,
     ListingSummary? departure,
-    StoreLinks links = const StoreLinks(),
+    Uri? download,
     LandingContacts builtInContacts = const LandingContacts(),
     Size size = const Size(1440, 7000),
     bool motion = false,
@@ -133,7 +132,7 @@ void main() {
             );
           }),
           nextDepartureProvider.overrideWith((ref) async => departure),
-          storeLinksProvider.overrideWithValue(links),
+          appDownloadProvider.overrideWithValue(download),
           builtInContactsProvider.overrideWithValue(builtInContacts),
           linkLauncherProvider.overrideWithValue((uri) async {
             launched.add(uri);
@@ -478,16 +477,19 @@ void main() {
   });
 
   testWidgets(
-    'store badges say coming soon and are not links when links are null',
+    'the app is coming soon, for Android only, and no store is named',
     (tester) async {
       await pumpLanding(tester);
 
       expect(find.text('Coming soon on'), findsWidgets);
       final badge = find.ancestor(
-        of: find.text('Google Play').first,
+        of: find.text('Android').first,
         matching: find.byType(OutlinedButton),
       );
       expect(tester.widget<OutlinedButton>(badge).onPressed, isNull);
+      for (final name in ['Google Play', 'App Store', 'iPhone']) {
+        expect(find.textContaining(name), findsNothing);
+      }
       expect(launched, isEmpty);
     },
   );
@@ -497,13 +499,10 @@ void main() {
   ) async {
     await pumpLanding(tester);
 
-    await tester.tap(find.text('Google Play').first);
+    await tester.tap(find.text('Android').first);
     await tester.pump(const Duration(milliseconds: 100));
 
-    expect(
-      find.text("Google Play: coming soon. The app isn't out yet."),
-      findsOneWidget,
-    );
+    expect(find.text("Coming soon. The app isn't out yet."), findsOneWidget);
     expect(launched, isEmpty);
   });
 
@@ -782,18 +781,15 @@ void main() {
     await pumpLanding(tester);
 
     expect(find.textContaining('Dumaguete City'), findsWidgets);
-    expect(find.text('App Store'), findsWidgets);
   });
 
-  testWidgets('store badge opens the link when set', (tester) async {
-    final play = Uri.parse(
-      'https://play.google.com/store/apps/details?id=world.devvtravels.dumaguete',
-    );
-    await pumpLanding(tester, links: StoreLinks(googlePlay: play));
+  testWidgets('the badge opens the download once there is one', (tester) async {
+    final app = Uri.parse('https://downloads.example.com/360-degrees.apk');
+    await pumpLanding(tester, download: app);
 
-    expect(find.text('Get it on'), findsWidgets);
-    await tester.tap(find.text('Google Play').first);
-    expect(launched, [play]);
+    expect(find.text('Download for'), findsWidgets);
+    await tester.tap(find.text('Android').first);
+    expect(launched, [app]);
   });
 
   testWidgets('null logo shows the built-in logo', (tester) async {
@@ -855,11 +851,12 @@ void main() {
     expect(find.text('+63 35 123 4567'), findsNothing);
   });
 
-  testWidgets('book with us shows every way to reach the agency', (
+  testWidgets('book with us shows the built-in details app-config lacks', (
     tester,
   ) async {
     await pumpLanding(
       tester,
+      config: () async => _configWithoutContacts(),
       builtInContacts: LandingContacts(
         messenger: Uri.parse('https://m.me/example'),
         address: 'Rizal Boulevard, Dumaguete City',
@@ -874,10 +871,58 @@ void main() {
     expect(launched, [Uri.parse('https://m.me/example')]);
   });
 
+  testWidgets('book with us uses the details app-config sends', (tester) async {
+    await pumpLanding(tester);
+
+    expect(bookTitle(), findsOneWidget);
+    expect(find.text('12 Rizal Boulevard, Dumaguete'), findsOneWidget);
+    expect(find.text('Mon to Sat, 8 AM to 6 PM'), findsOneWidget);
+    await tester.tap(find.text('Message us on Messenger'));
+    expect(launched, [Uri.parse('https://m.me/dumaguete-tours')]);
+  });
+
+  testWidgets('the year the agency opened comes from app-config', (
+    tester,
+  ) async {
+    await pumpLanding(
+      tester,
+      config: () async => _config({
+        'agency': {
+          ...appConfigData()['agency']! as Map<String, Object?>,
+          'opened_year': 2009,
+        },
+      }),
+    );
+
+    expect(find.text('SINCE 2009 · MADE FOR THE JOURNEY'), findsOneWidget);
+    expect(find.textContaining('2004'), findsNothing);
+  });
+
+  testWidgets('without a year set, the page keeps the one on the logo', (
+    tester,
+  ) async {
+    await pumpLanding(
+      tester,
+      config: () async => _config({
+        'agency': {
+          ...appConfigData()['agency']! as Map<String, Object?>,
+          'opened_year': null,
+        },
+      }),
+    );
+
+    expect(find.text('SINCE 2004 · MADE FOR THE JOURNEY'), findsOneWidget);
+  });
+
   testWidgets('book with us uses the app-config phone and email', (
     tester,
   ) async {
-    await pumpLanding(tester);
+    await pumpLanding(
+      tester,
+      config: () async => _config({
+        'contacts': {'email': 'hello@example.com', 'phone': '+63 35 123 4567'},
+      }),
+    );
 
     expect(bookTitle(), findsOneWidget);
     expect(find.text('Message us on Messenger'), findsNothing);

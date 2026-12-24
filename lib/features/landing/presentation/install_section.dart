@@ -1,17 +1,17 @@
 import 'package:dgte_degrees/app/theme/app_palette.dart';
+import 'package:dgte_degrees/features/landing/presentation/app_badge.dart';
 import 'package:dgte_degrees/features/landing/presentation/echo_rings.dart';
 import 'package:dgte_degrees/features/landing/presentation/eyebrow.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_layout.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_section.dart';
 import 'package:dgte_degrees/features/landing/presentation/phone_mockup.dart';
 import 'package:dgte_degrees/features/landing/presentation/scroll_reveal.dart';
-import 'package:dgte_degrees/features/landing/presentation/store_badges.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:dgte_degrees/shared/widgets/split_heading.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// "The world is waiting": the closing call to install, on the brand colour, with the store
-/// buttons and, on wide screens, a drawing of the app on a phone showing a real [photo].
+/// "The world is waiting": the closing call to install, on the brand colour, with the
+/// download button and, on wide screens, a drawing of the app on a phone showing a real [photo].
 class InstallSection extends StatelessWidget {
   const InstallSection({required this.agencyName, this.photo, super.key});
 
@@ -52,7 +52,7 @@ class InstallSection extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 36),
-        StoreBadges(color: Colors.white, background: palette.ink),
+        AppBadge(color: Colors.white, background: palette.ink),
       ],
     );
     return ClipRect(
