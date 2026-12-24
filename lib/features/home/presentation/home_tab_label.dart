@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 String homeTabLabel(AppRoute tab, AppLocalizations l10n) => switch (tab) {
   AppRoute.explore => l10n.tabExplore,
   AppRoute.bookings => l10n.tabBookings,
+  AppRoute.help => l10n.tabHelp,
   AppRoute.notifications => l10n.tabNotifications,
   _ => l10n.tabAccount,
 };
@@ -14,6 +15,7 @@ String homeTabLabel(AppRoute tab, AppLocalizations l10n) => switch (tab) {
 IconData homeTabIcon(AppRoute tab, {bool isShown = false}) => switch (tab) {
   AppRoute.explore => isShown ? Icons.explore : Icons.explore_outlined,
   AppRoute.bookings => isShown ? Icons.luggage : Icons.luggage_outlined,
+  AppRoute.help => isShown ? Icons.forum : Icons.forum_outlined,
   AppRoute.notifications =>
     isShown ? Icons.notifications : Icons.notifications_outlined,
   _ => isShown ? Icons.person : Icons.person_outline,

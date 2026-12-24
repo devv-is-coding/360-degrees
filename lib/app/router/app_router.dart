@@ -16,11 +16,14 @@ import 'package:dgte_degrees/features/bookings/presentation/book_screen.dart';
 import 'package:dgte_degrees/features/bookings/presentation/booking_screen.dart';
 import 'package:dgte_degrees/features/bookings/presentation/bookings_screen.dart';
 import 'package:dgte_degrees/features/bookings/presentation/refund_screen.dart';
+import 'package:dgte_degrees/features/bookings/presentation/review_screen.dart';
 import 'package:dgte_degrees/features/catalog/presentation/explore_screen.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_screen.dart';
+import 'package:dgte_degrees/features/help/presentation/chat_screen.dart';
+import 'package:dgte_degrees/features/help/presentation/help_screen.dart';
 import 'package:dgte_degrees/features/home/presentation/home_screen.dart';
-import 'package:dgte_degrees/features/home/presentation/home_tab_label.dart';
-import 'package:dgte_degrees/shared/widgets/placeholder_screen.dart';
+import 'package:dgte_degrees/features/notifications/presentation/notifications_screen.dart';
+import 'package:dgte_degrees/features/wishlist/presentation/saved_trips_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -127,6 +130,36 @@ GoRouter appRouter(Ref ref) {
                               reference: state.pathParameters['reference']!,
                             ),
                           ),
+                          GoRoute(
+                            path: 'review',
+                            parentNavigatorKey: root,
+                            builder: (context, state) => ReviewScreen(
+                              reference: state.pathParameters['reference']!,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  )
+                else if (tab == AppRoute.help)
+                  GoRoute(
+                    path: tab.path,
+                    builder: (context, state) => const HelpScreen(),
+                    routes: [
+                      GoRoute(
+                        path: _under(tab, AppRoute.helpChat.path),
+                        parentNavigatorKey: root,
+                        builder: (context, state) => const ChatScreen(),
+                        routes: [
+                          GoRoute(
+                            path: _under(
+                              AppRoute.helpChat,
+                              AppRoute.chatDetailsPath,
+                            ),
+                            parentNavigatorKey: root,
+                            builder: (context, state) =>
+                                ProfileScreen(returnTo: AppRoute.helpChat.path),
+                          ),
                         ],
                       ),
                     ],
@@ -136,6 +169,19 @@ GoRouter appRouter(Ref ref) {
                     path: tab.path,
                     builder: (context, state) => const AccountScreen(),
                     routes: [
+                      GoRoute(
+                        path: _under(tab, AppRoute.accountSaved.path),
+                        builder: (context, state) => const SavedTripsScreen(),
+                        routes: [
+                          // Its own page here, so going back returns to the list.
+                          GoRoute(
+                            path: ':slug',
+                            builder: (context, state) => ListingScreen(
+                              slug: state.pathParameters['slug']!,
+                            ),
+                          ),
+                        ],
+                      ),
                       for (final (route, screen) in const [
                         (AppRoute.accountProfile, ProfileScreen()),
                         (AppRoute.accountEmail, ChangeEmailScreen()),
@@ -151,9 +197,7 @@ GoRouter appRouter(Ref ref) {
                 else
                   GoRoute(
                     path: tab.path,
-                    builder: (context, state) => PlaceholderScreen(
-                      title: (l10n) => homeTabLabel(tab, l10n),
-                    ),
+                    builder: (context, state) => const NotificationsScreen(),
                   ),
               ],
             ),
