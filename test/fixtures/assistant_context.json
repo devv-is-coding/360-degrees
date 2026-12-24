@@ -1,0 +1,21 @@
+{
+  "instructions": "You are the assistant in Dumaguete Tours' app. Answer only from the facts given here…",
+  "agency": {
+    "name": "Dumaguete Tours",
+    "contacts": { "email": "hello@example.com", "phone": "+63 35 123 4567" }
+  },
+  "booking_rules": {
+    "deposit_percentage": 30,
+    "hold_minutes": 30,
+    "needs_agency_approval": true,
+    "cancellation_window": null
+  },
+  "listings": [
+    {
+      "name": "Apo Island Day Trip",
+      "type": "tour",
+      "description": "Snorkel with sea turtles…",
+      "from_price": { "amount_minor": 129900, "currency": "PHP", "formatted": "₱1,299.00" }
+    }
+  ]
+}
