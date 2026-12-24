@@ -48,7 +48,7 @@ final class SessionControllerProvider
   SessionController create() => SessionController();
 }
 
-String _$sessionControllerHash() => r'81ff32b458cf7e0a42eed080caf2d973d6415b0b';
+String _$sessionControllerHash() => r'd00a6e6dd37179e35710958c0346dad8243333b1';
 
 /// The customer's session on this device: restored from the [TokenStore] at launch, set by a
 /// sign-in, and wiped by a sign-out or by the API refusing the token (`401 unauthenticated`).

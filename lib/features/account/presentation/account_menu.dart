@@ -60,6 +60,8 @@ class AccountMenu extends ConsumerWidget {
                   l10n.accountBookings,
                   AppRoute.bookings,
                 ),
+              if (ref.watch(hasFeatureProvider(Feature.reviews)))
+                (Icons.favorite_border, l10n.savedTitle, AppRoute.accountSaved),
               (
                 Icons.person_outline,
                 l10n.accountDetails,

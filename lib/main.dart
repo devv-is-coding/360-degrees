@@ -1,6 +1,8 @@
 import 'package:dgte_degrees/app/app.dart';
+import 'package:dgte_degrees/app/bootstrap/firebase_assistant_model.dart';
 import 'package:dgte_degrees/app/bootstrap/firebase_auth_session.dart';
 import 'package:dgte_degrees/app/bootstrap/firebase_setup.dart';
+import 'package:dgte_degrees/app/bootstrap/firestore_chat_room.dart';
 import 'package:dgte_degrees/app/bootstrap/font_licenses.dart';
 import 'package:dgte_degrees/app/bootstrap/missing_settings_app.dart';
 import 'package:dgte_degrees/app/bootstrap/read_environment.dart';
@@ -11,6 +13,9 @@ import 'package:dgte_degrees/core/appearance/theme_mode_store_provider.dart';
 import 'package:dgte_degrees/core/auth/firebase_session_provider.dart';
 import 'package:dgte_degrees/core/config/app_environment.dart';
 import 'package:dgte_degrees/core/config/app_environment_provider.dart';
+import 'package:dgte_degrees/features/help/data/assistant_model_provider.dart';
+import 'package:dgte_degrees/features/help/data/chat_room_provider.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -44,6 +49,13 @@ Future<void> main() async {
         themeModeStoreProvider.overrideWithValue(themeModes),
         savedThemeModeProvider.overrideWithValue(themeMode),
         firebaseSessionProvider.overrideWithValue(FirebaseAuthSession()),
+        chatRoomProvider.overrideWithValue(
+          FirestoreChatRoom(
+            firestore: chatFirestore,
+            uid: () => FirebaseAuth.instance.currentUser?.uid,
+          ),
+        ),
+        assistantModelProvider.overrideWithValue(FirebaseAssistantModel()),
       ],
       child: const App(),
     ),

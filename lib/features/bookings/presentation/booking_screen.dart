@@ -4,11 +4,11 @@ import 'package:dgte_degrees/features/bookings/presentation/booking_details.dart
 import 'package:dgte_degrees/features/bookings/presentation/booking_payments_provider.dart';
 import 'package:dgte_degrees/features/bookings/presentation/booking_provider.dart';
 import 'package:dgte_degrees/features/bookings/presentation/bookings_controller.dart';
-import 'package:dgte_degrees/features/bookings/presentation/customer_scope.dart';
 import 'package:dgte_degrees/features/bookings/presentation/pay_controller.dart';
 import 'package:dgte_degrees/features/bookings/presentation/pay_state.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:dgte_degrees/shared/widgets/async_value_view.dart';
+import 'package:dgte_degrees/shared/widgets/customer_scope.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 

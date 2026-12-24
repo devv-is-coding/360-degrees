@@ -15,6 +15,7 @@ import 'package:dgte_degrees/features/catalog/presentation/listing_reviews.dart'
 import 'package:dgte_degrees/features/catalog/presentation/listing_section.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_type_label.dart';
 import 'package:dgte_degrees/features/catalog/presentation/map_page_scroll_view.dart';
+import 'package:dgte_degrees/features/wishlist/presentation/save_button.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:dgte_degrees/shared/widgets/async_value_view.dart';
 import 'package:dgte_degrees/shared/widgets/content_width.dart';
@@ -92,6 +93,8 @@ class _ListingPage extends StatelessWidget {
                 ),
               ),
             ),
+            actionsPadding: const EdgeInsetsDirectional.only(end: 12),
+            actions: [SaveButton(listing: summary)],
             flexibleSpace: FlexibleSpaceBar(
               collapseMode: CollapseMode.pin,
               background: ClipPath(

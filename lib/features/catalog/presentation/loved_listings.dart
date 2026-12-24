@@ -5,6 +5,7 @@ import 'package:dgte_degrees/features/catalog/data/listing_summary.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_photo.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_placeholder.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_rating_label.dart';
+import 'package:dgte_degrees/features/wishlist/presentation/save_button.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:dgte_degrees/shared/widgets/large_heading.dart';
 import 'package:dgte_degrees/shared/widgets/list_heading.dart';
@@ -48,9 +49,19 @@ class LovedListings extends StatelessWidget {
             separatorBuilder: (context, _) => const SizedBox(width: 12),
             itemBuilder: (context, index) => AspectRatio(
               aspectRatio: 5 / 6,
-              child: _Photo(
-                listing: listings[index],
-                onTap: () => onTap(listings[index]),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  _Photo(
+                    listing: listings[index],
+                    onTap: () => onTap(listings[index]),
+                  ),
+                  PositionedDirectional(
+                    top: 4,
+                    end: 4,
+                    child: SaveButton(listing: listings[index]),
+                  ),
+                ],
               ),
             ),
           ),

@@ -15,6 +15,9 @@ import 'package:dgte_degrees/core/time/today_provider.dart';
 import 'package:dgte_degrees/features/account/data/google_sign_in_available_provider.dart';
 import 'package:dgte_degrees/features/account/data/transfer_store_provider.dart';
 import 'package:dgte_degrees/features/catalog/presentation/map_tiles_provider.dart';
+import 'package:dgte_degrees/features/help/data/assistant_consent.dart';
+import 'package:dgte_degrees/features/help/data/assistant_model_provider.dart';
+import 'package:dgte_degrees/features/help/data/chat_room_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -22,6 +25,8 @@ import 'package:material_ui/material_ui.dart';
 import 'app_config_fixture.dart';
 import 'blank_tiles.dart';
 import 'fake_api.dart';
+import 'fake_assistant.dart';
+import 'fake_chat_room.dart';
 import 'fake_firebase_session.dart';
 import 'memory_app_config_cache.dart';
 import 'memory_theme_mode_store.dart';
@@ -52,6 +57,9 @@ Future<ProviderContainer> pumpApp(
   List<BlankTiles>? maps,
   DateTime Function()? now,
   bool linksOpen = true,
+  FakeChatRoom? chatRoom,
+  FakeAssistantModel? assistant,
+  MemoryAssistantConsentStore? consent,
   MemoryThemeModeStore? themeModes,
   ThemeMode savedThemeMode = ThemeMode.system,
 }) async {
@@ -104,6 +112,13 @@ Future<ProviderContainer> pumpApp(
         themeModes ?? MemoryThemeModeStore(),
       ),
       savedThemeModeProvider.overrideWithValue(savedThemeMode),
+      chatRoomProvider.overrideWithValue(chatRoom ?? FakeChatRoom()),
+      assistantModelProvider.overrideWithValue(
+        assistant ?? FakeAssistantModel(),
+      ),
+      assistantConsentStoreProvider.overrideWithValue(
+        consent ?? MemoryAssistantConsentStore(),
+      ),
       todayProvider.overrideWithValue(CalendarDate.parse('2026-12-18')),
       clockProvider.overrideWithValue(
         now ?? () => DateTime.utc(2026, 12, 18, 4),

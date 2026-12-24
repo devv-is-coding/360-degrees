@@ -13,12 +13,20 @@ enum AppRoute {
   /// Without the feature nothing new can be booked, but customers keep the bookings they have
   /// (docs/API.md, *Bookings*): only the tab goes.
   bookings('/bookings', tabFeature: Feature.bookings, requiresSignIn: true),
+  help('/help', feature: Feature.chat),
+  helpChat('/help/chat', feature: Feature.chat, requiresSignIn: true),
+  review(
+    '/bookings/:reference/review',
+    feature: Feature.reviews,
+    requiresSignIn: true,
+  ),
   notifications(
     '/notifications',
     feature: Feature.notifications,
     requiresSignIn: true,
   ),
   account('/account'),
+  accountSaved('/account/saved', requiresSignIn: true),
   accountProfile('/account/profile', requiresSignIn: true),
   accountEmail('/account/email', requiresSignIn: true),
   accountPassword('/account/password', requiresSignIn: true),
@@ -42,6 +50,10 @@ enum AppRoute {
   static String listingPath(String slug) =>
       '${explore.path}/${Uri.encodeComponent(slug)}';
 
+  /// The path of the page of a saved listing, under [accountSaved].
+  static String savedTripPath(String slug) =>
+      '${accountSaved.path}/${Uri.encodeComponent(slug)}';
+
   /// The path of the form that books the listing [slug].
   static String bookPath(String slug) => '${listingPath(slug)}/book';
 
@@ -52,6 +64,13 @@ enum AppRoute {
   /// The path of the form that asks for a booking's money back.
   static String refundPath(String reference) =>
       '${bookingPath(reference)}/refund';
+
+  /// The path of the form that reviews what a booking was for.
+  static String reviewPath(String reference) =>
+      '${bookingPath(reference)}/review';
+
+  /// The path of the details an agent needs first, under [helpChat].
+  static final String chatDetailsPath = '${helpChat.path}/details';
 
   /// The screens under [signIn].
   static final String signUpPath = '${signIn.path}/new';
@@ -71,6 +90,7 @@ enum AppRoute {
   static const List<AppRoute> homeTabs = [
     explore,
     bookings,
+    help,
     notifications,
     account,
   ];

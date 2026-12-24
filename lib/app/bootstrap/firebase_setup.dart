@@ -10,9 +10,10 @@ import 'package:flutter/foundation.dart';
 /// Starts Firebase before the first frame: crash reporting through Crashlytics and App Check.
 ///
 /// Crashlytics sends reports only outside debug builds. App Check uses Play Integrity and
-/// App Attest in release, and the debug providers in debug (their token is printed to the
-/// log, to register in the Firebase console). On the web only Firebase itself starts:
-/// Crashlytics has no web SDK, and App Check comes with the landing page (Phase 9).
+/// App Attest in release. Debug and profile builds don't come from a store, so they use the
+/// debug providers (their token is printed to the log, to register in the Firebase console).
+/// On the web only Firebase itself starts: Crashlytics has no web SDK, and App Check comes with
+/// the landing page (Phase 9).
 ///
 /// The app talks to the agency's API without Firebase, so a failure here is logged and the
 /// app starts anyway.
@@ -30,15 +31,19 @@ Future<void> setUpFirebase() async {
           unawaited(crashlytics.recordError(error, stack, fatal: fatal)),
     );
 
-    await FirebaseAppCheck.instance.activate(
-      providerAndroid: kDebugMode
-          ? const AndroidDebugProvider()
-          : const AndroidPlayIntegrityProvider(),
-      providerApple: kDebugMode
-          ? const AppleDebugProvider()
-          : const AppleAppAttestWithDeviceCheckFallbackProvider(),
-    );
+    await activateAppCheck(Firebase.app());
   } on Exception catch (error, stack) {
     debugPrint('Firebase did not start: $error\n$stack');
   }
 }
+
+/// Has [app] prove to Firebase that its requests come from this app.
+Future<void> activateAppCheck(FirebaseApp app) =>
+    FirebaseAppCheck.instanceFor(app: app).activate(
+      providerAndroid: kReleaseMode
+          ? const AndroidPlayIntegrityProvider()
+          : const AndroidDebugProvider(),
+      providerApple: kReleaseMode
+          ? const AppleAppAttestWithDeviceCheckFallbackProvider()
+          : const AppleDebugProvider(),
+    );

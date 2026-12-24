@@ -20,14 +20,6 @@
   "@tabAccount": {
     "description": "Bottom navigation tab: the customer's account and settings."
   },
-  "signInTitle": "Sign in",
-  "@signInTitle": {
-    "description": "Title of the sign-in screen."
-  },
-  "comingSoon": "Coming soon",
-  "@comingSoon": {
-    "description": "Shown on a screen that is not built yet."
-  },
   "loading": "Loading",
   "@loading": {
     "description": "Screen reader label of the progress indicator while something loads."
@@ -1887,5 +1879,390 @@
   "bookingHelpEmail": "Send an email",
   "@bookingHelpEmail": {
     "description": "Button that writes to the agency"
+  },
+  "saveTrip": "Save {name}",
+  "@saveTrip": {
+    "description": "Label of the heart of a trip that is not saved",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unsaveTrip": "Remove {name} from saved trips",
+  "@unsaveTrip": {
+    "description": "Label of the heart of a saved trip",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "savedDone": "{name} is in your saved trips.",
+  "@savedDone": {
+    "description": "Shown after a guest who tapped a heart has signed in",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "savedTitle": "Saved trips",
+  "@savedTitle": {
+    "description": "Row and title of the list of saved trips"
+  },
+  "savedEmptyTitle": "No saved trips yet",
+  "@savedEmptyTitle": {
+    "description": "Shown when no trip is saved"
+  },
+  "savedEmpty": "Tap the heart on a trip to keep it here.",
+  "@savedEmpty": {
+    "description": "Shown under savedEmptyTitle"
+  },
+  "savedRemoved": "Removed from saved trips.",
+  "@savedRemoved": {
+    "description": "Shown after a trip was taken off the list of saved trips"
+  },
+  "undo": "Undo",
+  "@undo": {
+    "description": "Button that takes back what was just done"
+  },
+  "alertsIntro": "{count, plural, =0{You're all caught up.} =1{1 new since you last looked.} other{{count} new since you last looked.}}",
+  "@alertsIntro": {
+    "description": "Under the heading of the Alerts tab: how many alerts are unread",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "alertsUnread": "{count, plural, =1{1 unread} other{{count} unread}}",
+  "@alertsUnread": {
+    "description": "Read out with the Alerts tab, for the number on its icon",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "alertsMarkAll": "Mark all as read",
+  "@alertsMarkAll": {
+    "description": "Button on the Alerts tab"
+  },
+  "alertsNew": "New",
+  "@alertsNew": {
+    "description": "Read out with an unread alert, for its dot"
+  },
+  "alertsEmptyTitle": "No alerts yet",
+  "@alertsEmptyTitle": {
+    "description": "Shown when there is no news"
+  },
+  "alertsEmpty": "News about your bookings, payments and account shows up here.",
+  "@alertsEmpty": {
+    "description": "Shown under alertsEmptyTitle"
+  },
+  "reviewLeave": "Leave a review",
+  "@reviewLeave": {
+    "description": "Button on a booking that can be reviewed, and title of the form"
+  },
+  "reviewQuestion": "How was it?",
+  "@reviewQuestion": {
+    "description": "Question above the stars"
+  },
+  "reviewStars": "{count, plural, =1{1 star} other{{count} stars}}",
+  "@reviewStars": {
+    "description": "Label of one star of five",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewWord1": "Poor",
+  "@reviewWord1": {
+    "description": "What one star means"
+  },
+  "reviewWord2": "Fair",
+  "@reviewWord2": {
+    "description": "What two stars mean"
+  },
+  "reviewWord3": "Good",
+  "@reviewWord3": {
+    "description": "What three stars mean"
+  },
+  "reviewWord4": "Very good",
+  "@reviewWord4": {
+    "description": "What four stars mean"
+  },
+  "reviewWord5": "Excellent",
+  "@reviewWord5": {
+    "description": "What five stars mean"
+  },
+  "reviewStarsRequired": "Tap a star to rate it.",
+  "@reviewStarsRequired": {
+    "description": "Shown when the form is sent without stars"
+  },
+  "reviewTitleField": "Title (optional)",
+  "@reviewTitleField": {
+    "description": "Field for a review's title"
+  },
+  "reviewContentField": "Your review (optional)",
+  "@reviewContentField": {
+    "description": "Field for a review's words"
+  },
+  "reviewNote": "Your name and review show on the trip's page for everyone.",
+  "@reviewNote": {
+    "description": "Under the review form"
+  },
+  "reviewSend": "Post review",
+  "@reviewSend": {
+    "description": "Button that sends the review"
+  },
+  "reviewSent": "Thank you. Your review is on the trip's page.",
+  "@reviewSent": {
+    "description": "Shown once the review was sent"
+  },
+  "reviewNotNow": "This booking can't be reviewed. It has to be paid in full first.",
+  "@reviewNotNow": {
+    "description": "Shown instead of the form"
+  },
+  "tabHelp": "Help",
+  "@tabHelp": {
+    "description": "Navigation tab and heading: the assistant and agents"
+  },
+  "helpIntro": "Ask the assistant, or talk to a person.",
+  "@helpIntro": {
+    "description": "Under the heading of the Help tab"
+  },
+  "chatTitle": "Talk to an agent",
+  "@chatTitle": {
+    "description": "Card on the Help tab, button, and title of the chat screen"
+  },
+  "chatCardNote": "Chat with our staff here in the app.",
+  "@chatCardNote": {
+    "description": "On the card, when there is no chat"
+  },
+  "chatCardWaiting": "Waiting for an agent",
+  "@chatCardWaiting": {
+    "description": "On the card, and heading while nobody took the chat"
+  },
+  "chatCardActive": "You're chatting with {name}.",
+  "@chatCardActive": {
+    "description": "On the card during a chat",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatCardActiveNoName": "Your chat is open.",
+  "@chatCardActiveNoName": {
+    "description": "On the card during a chat whose agent has no name"
+  },
+  "chatWith": "Chat with {name}",
+  "@chatWith": {
+    "description": "Title of the chat screen once an agent took it",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatAskIntro": "Tell us what you need. When an agent is free, they answer right here.",
+  "@chatAskIntro": {
+    "description": "Above the form that asks for a chat"
+  },
+  "chatMessageField": "How can we help?",
+  "@chatMessageField": {
+    "description": "Field for the first message"
+  },
+  "chatMessageRequired": "Write what you need help with.",
+  "@chatMessageRequired": {
+    "description": "The first message is empty"
+  },
+  "chatStart": "Ask for an agent",
+  "@chatStart": {
+    "description": "Button that asks for a chat"
+  },
+  "chatAddDetails": "Add my details",
+  "@chatAddDetails": {
+    "description": "Button shown when the profile lacks a name or number"
+  },
+  "chatWaitingNote": "We've sent your message. You can leave this screen and come back.",
+  "@chatWaitingNote": {
+    "description": "While nobody took the chat"
+  },
+  "chatBusyNote": "Our agents are busy right now. Your message is still waiting for them.",
+  "@chatBusyNote": {
+    "description": "After ten minutes without an agent"
+  },
+  "chatWithdraw": "Cancel request",
+  "@chatWithdraw": {
+    "description": "Button that withdraws the chat"
+  },
+  "chatWithdrawn": "Your request is cancelled.",
+  "@chatWithdrawn": {
+    "description": "Shown once the chat is withdrawn"
+  },
+  "chatJoined": "{name} joined the chat.",
+  "@chatJoined": {
+    "description": "At the start of the messages",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatWrite": "Write a message",
+  "@chatWrite": {
+    "description": "Hint of the message field"
+  },
+  "chatSend": "Send",
+  "@chatSend": {
+    "description": "Label of the send button"
+  },
+  "chatSending": "Sending…",
+  "@chatSending": {
+    "description": "Under a message still on its way"
+  },
+  "chatSaidByYou": "You said",
+  "@chatSaidByYou": {
+    "description": "Read out before a message of the customer"
+  },
+  "chatSaidByAgent": "The agent said",
+  "@chatSaidByAgent": {
+    "description": "Read out before a message of the agent"
+  },
+  "chatEnd": "End chat",
+  "@chatEnd": {
+    "description": "Button that ends the chat"
+  },
+  "chatEndTitle": "End this chat?",
+  "@chatEndTitle": {
+    "description": "Title of the question before ending it"
+  },
+  "chatEndBody": "The agent can't answer any more after that. You can always start a new chat.",
+  "@chatEndBody": {
+    "description": "Body of the question before ending it"
+  },
+  "chatKeep": "Keep chatting",
+  "@chatKeep": {
+    "description": "Button that keeps the chat"
+  },
+  "chatEnded": "This chat has ended.",
+  "@chatEnded": {
+    "description": "In the place of the message field"
+  },
+  "chatNew": "Start a new chat",
+  "@chatNew": {
+    "description": "Button after a chat ended"
+  },
+  "chatSignInAgain": "To chat, sign in once more. Your chat needs a fresh sign-in on this phone.",
+  "@chatSignInAgain": {
+    "description": "The Firebase session is missing"
+  },
+  "chatSignIn": "Sign in again",
+  "@chatSignIn": {
+    "description": "Button that signs out and opens sign-in"
+  },
+  "chatRefused": "Your message didn't go through. Try sending it again.",
+  "@chatRefused": {
+    "description": "Sending was refused"
+  },
+  "chatUnreadable": "The messages can't be loaded right now.",
+  "@chatUnreadable": {
+    "description": "The messages could not be read"
+  },
+  "assistantTitle": "Ask the assistant",
+  "@assistantTitle": {
+    "description": "Heading of the assistant on the Help tab"
+  },
+  "assistantNote": "Quick answers about our trips and how booking works.",
+  "@assistantNote": {
+    "description": "Under assistantTitle"
+  },
+  "assistantAsk1": "What trips do you have?",
+  "@assistantAsk1": {
+    "description": "Suggested question"
+  },
+  "assistantAsk2": "How do I book?",
+  "@assistantAsk2": {
+    "description": "Suggested question"
+  },
+  "assistantAsk3": "How much is the deposit?",
+  "@assistantAsk3": {
+    "description": "Suggested question"
+  },
+  "assistantHint": "Ask a question…",
+  "@assistantHint": {
+    "description": "Hint of the question field"
+  },
+  "assistantFinePrint": "Answers come from Google's AI and can be wrong. Don't share personal details.",
+  "@assistantFinePrint": {
+    "description": "Always under the question field"
+  },
+  "assistantThinking": "The assistant is writing…",
+  "@assistantThinking": {
+    "description": "Read out while the answer is awaited"
+  },
+  "assistantSaid": "The assistant said",
+  "@assistantSaid": {
+    "description": "Read out before an answer"
+  },
+  "assistantClear": "Start over",
+  "@assistantClear": {
+    "description": "Button that clears the questions and answers"
+  },
+  "assistantOffline": "You're offline. Check your connection and ask again.",
+  "@assistantOffline": {
+    "description": "The assistant could not be reached"
+  },
+  "assistantBusy": "The assistant is busy right now. Try again in a while, or talk to an agent.",
+  "@assistantBusy": {
+    "description": "Out of free answers"
+  },
+  "assistantRefused": "The assistant can't answer that one. An agent can help you.",
+  "@assistantRefused": {
+    "description": "The model declined"
+  },
+  "assistantUnavailable": "The assistant isn't available right now. An agent can help you.",
+  "@assistantUnavailable": {
+    "description": "The assistant does not work"
+  },
+  "assistantNoticeTitle": "Before you ask",
+  "@assistantNoticeTitle": {
+    "description": "Title of the notice before the first question"
+  },
+  "assistantNoticeGoogle": "Google's AI writes the answers. Google can use what you type to improve its products, and people may read it.",
+  "@assistantNoticeGoogle": {
+    "description": "In the notice"
+  },
+  "assistantNoticePrivate": "Don't type names, passport or card numbers, or anything else that is private.",
+  "@assistantNoticePrivate": {
+    "description": "In the notice"
+  },
+  "assistantNoticeSent": "The app sends only your questions, not your name, bookings or account.",
+  "@assistantNoticeSent": {
+    "description": "In the notice"
+  },
+  "assistantNoticeWrong": "Answers can be wrong. Prices and dates on the trip's page are the ones that count.",
+  "@assistantNoticeWrong": {
+    "description": "In the notice"
+  },
+  "assistantNoticeAdult": "The assistant is only for people aged 18 or older.",
+  "@assistantNoticeAdult": {
+    "description": "In the notice"
+  },
+  "assistantAccept": "I'm 18 or older, continue",
+  "@assistantAccept": {
+    "description": "Button that accepts the notice"
+  },
+  "notNow": "Not now",
+  "@notNow": {
+    "description": "Button that closes a question without doing anything"
+  },
+  "chatStalled": "New messages can't be loaded right now.",
+  "@chatStalled": {
+    "description": "Above the messages when listening for new ones failed"
   }
 }

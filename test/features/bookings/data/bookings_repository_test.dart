@@ -136,4 +136,38 @@ void main() {
       );
     });
   }
+
+  test('reviews a booking, and gives the listing it went to', () async {
+    api.on('POST', 'bookings/BK-1/review', [
+      const FakeReply.json(201, {
+        'data': {
+          'id': 9,
+          'listing': {'slug': 'apo-island', 'name': 'Apo Island Day Trip'},
+          'rating': 4,
+          'title': 'Lovely day',
+          'content': 'Turtles everywhere.',
+          'created_at': '2026-12-12T04:00:00+00:00',
+        },
+      }),
+    ]);
+
+    expect(
+      await repository.review(
+        'BK-1',
+        rating: 4,
+        title: 'Lovely day',
+        content: 'Turtles everywhere.',
+      ),
+      'apo-island',
+    );
+    await repository.review('BK-1', rating: 5);
+
+    final sent = api.requestsTo('POST', 'bookings/BK-1/review');
+    expect(sent.first.data, {
+      'rating': 4,
+      'title': 'Lovely day',
+      'content': 'Turtles everywhere.',
+    });
+    expect(sent.last.data, {'rating': 5});
+  });
 }

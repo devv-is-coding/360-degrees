@@ -5,11 +5,14 @@ import 'package:material_ui/material_ui.dart';
 
 /// The customer's name and mobile number.
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
+  const ProfileScreen({this.returnTo, super.key});
+
+  /// The path to go to once saved; the account's when null.
+  final String? returnTo;
 
   @override
   Widget build(BuildContext context) => SignedInPage(
     title: AppLocalizations.of(context).accountDetails,
-    builder: (account) => ProfileForm(account: account),
+    builder: (account) => ProfileForm(account: account, returnTo: returnTo),
   );
 }

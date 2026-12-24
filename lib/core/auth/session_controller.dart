@@ -76,10 +76,20 @@ class SessionController extends _$SessionController {
     }
   }
 
+  /// Done once no sign-in to Firebase is on its way, whether it worked or not.
+  Future<void> firebaseSettled() => _enteringFirebase;
+  Future<void> _enteringFirebase = Future.value();
+
   /// Runs [signIn], a sign-in to Firebase for the customer with [token]. It can finish after
   /// they signed out, so it is undone then: nobody stays in Firebase alone. Failing leaves the
   /// app usable: only what needs Firebase waits until the next sign-in.
-  Future<void> alongside(String token, Future<void> Function() signIn) async {
+  Future<void> alongside(String token, Future<void> Function() signIn) =>
+      _enteringFirebase = _enterFirebase(token, signIn);
+
+  Future<void> _enterFirebase(
+    String token,
+    Future<void> Function() signIn,
+  ) async {
     try {
       await signIn();
     } on FirebaseSessionFailure {

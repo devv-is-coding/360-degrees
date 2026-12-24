@@ -160,4 +160,54 @@ void main() {
       expect(read.canAskRefund, isFalse);
     });
   });
+
+  group('can be reviewed', () {
+    Map<String, Object?> line(String name) => {
+      ...(booking()['lines']! as List<Object?>).single! as Map<String, Object?>,
+      'listing_name': name,
+    };
+
+    test('once paid in full, whatever went back since', () {
+      expect(_booking(money(99800, paid: 99800)).canReview, isTrue);
+      expect(
+        _booking(money(99800, paid: 99800, refunded: 5000)).canReview,
+        isTrue,
+      );
+      expect(_booking(money(99800, paid: 30000)).canReview, isFalse);
+      expect(_booking().canReview, isFalse);
+    });
+
+    test('called off, only when money went back', () {
+      for (final status in ['cancelled', 'rejected', 'expired']) {
+        expect(
+          _booking({'status': status, ...money(99800, paid: 99800)}).canReview,
+          isFalse,
+        );
+        expect(
+          _booking({
+            'status': status,
+            ...money(99800, paid: 99800, refunded: 99800),
+          }).canReview,
+          isTrue,
+        );
+      }
+    });
+
+    test('for one listing only: its lines do not say which slug to name', () {
+      expect(
+        _booking({
+          ...money(99800, paid: 99800),
+          'lines': [line('A'), line('A')],
+        }).canReview,
+        isTrue,
+      );
+      expect(
+        _booking({
+          ...money(99800, paid: 99800),
+          'lines': [line('A'), line('B')],
+        }).canReview,
+        isFalse,
+      );
+    });
+  });
 }

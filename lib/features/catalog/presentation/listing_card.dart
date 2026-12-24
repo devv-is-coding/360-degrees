@@ -15,10 +15,21 @@ import 'package:material_ui/material_ui.dart';
 /// One listing in the Explore list: its photo and rating, name, dates or summary, kind, and
 /// cheapest price, whichever of them the agency has filled in.
 class ListingCard extends StatelessWidget {
-  const ListingCard({required this.listing, required this.onTap, super.key});
+  const ListingCard({
+    required this.listing,
+    required this.onTap,
+    this.action,
+    super.key,
+  });
 
   final ListingSummary listing;
   final VoidCallback onTap;
+
+  /// Between the name and the line under it.
+  static const double _gap = 4;
+
+  /// A button in the card's corner, such as its heart.
+  final Widget? action;
 
   @override
   Widget build(BuildContext context) {
@@ -30,8 +41,10 @@ class ListingCard extends StatelessWidget {
     final price = listing.fromPrice;
     final departs = listing.departsOn;
     final returns = listing.returnsOn;
+    final isUnderAction = action != null && !PhotoCard.isStacked(context);
     return PhotoCard(
       onTap: onTap,
+      action: action,
       photo: ListingPhoto(
         url: listing.imageUrl,
         placeholder: ListingPlaceholder(type: listing.type),
@@ -48,14 +61,23 @@ class ListingCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            listing.name,
-            style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-            maxLines: 3,
-            overflow: TextOverflow.ellipsis,
+          Container(
+            padding: EdgeInsetsDirectional.only(
+              end: isUnderAction ? PhotoCard.actionRoom : 0,
+            ),
+            // Under a one-line name, the button would cover the words that follow.
+            constraints: BoxConstraints(
+              minHeight: isUnderAction ? PhotoCard.actionDepth - _gap : 0,
+            ),
+            child: Text(
+              listing.name,
+              style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
           if (departs != null) ...[
-            const SizedBox(height: 4),
+            const SizedBox(height: _gap),
             DetailLine(
               icon: Icons.calendar_today_outlined,
               text: formatTripDates(
@@ -65,7 +87,7 @@ class ListingCard extends StatelessWidget {
               ),
             ),
           ] else if (summary != null && summary.isNotEmpty) ...[
-            const SizedBox(height: 4),
+            const SizedBox(height: _gap),
             Text(
               summary,
               style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
