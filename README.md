@@ -6,7 +6,7 @@ The app runs on Android and iOS. The web build is a landing page for the agency:
 
 It talks only to the agency's own REST API, on the travel-agency platform (the `tenant-platform` repository), and uses the platform's shared Firebase project for sign-in, chat messages and the AI assistant.
 
-> **Status:** the API layer, app shell and web landing page are built, and the first version of the app's catalog (browsing and listing pages). The other features are built next, phase by phase.
+> **Status:** built: the web landing page, accounts, the catalog, bookings and payments, reviews, saved trips, alerts, the chat with an agent and the assistant. Still to come: checking in with QR codes and the release itself.
 
 ## Identity
 
@@ -64,7 +64,7 @@ On Windows, always run Flutter from the same spelling of the folder, `D:\...`, n
 The app uses the platform's Firebase project, `devv-travels`. Its config files (`lib/firebase_options.dart`, `android/app/google-services.json`, `firebase.json`) were written by `flutterfire configure` and hold only public identifiers, so they are committed. Rerun `flutterfire configure` after adding a platform or a Firebase package that needs a Gradle plugin.
 
 - Crashlytics reports crashes from profile and release builds only; debug builds send nothing.
-- App Check uses Play Integrity and App Attest in release builds. Debug builds use the debug provider, which prints a debug token to the device log (`DebugAppCheckProvider`); register it in the Firebase console (App Check, *Manage debug tokens*) once App Check is enforced.
+- App Check uses Play Integrity and App Attest in release builds. Debug and profile builds use the debug provider, which prints a debug token to the device log (`DebugAppCheckProvider`); register it in the Firebase console (App Check, *Manage debug tokens*). The assistant runs in a Firebase app of its own and has a token of its own, printed at the first question. A debug token lets anyone pass as the app: never commit or share it.
 
 #### Google sign-in
 
@@ -76,6 +76,21 @@ The app uses the platform's Firebase project, `devv-travels`. Its config files (
 4. Add `--dart-define=GOOGLE_SIGN_IN=true` to the run or build command.
 
 It is on Android only for now.
+
+#### Chat with an agent
+
+The API opens and ends a chat; its messages are in Firestore, under rules that belong to the backend (`tenant-platform/firestore.rules`). A customer needs a Firebase session to read them. The app opens one at each sign-in with the same email and password, so an account that exists only in the backend's demo data can sign in but not chat. The phone keeps no copy of the messages.
+
+#### The assistant
+
+The assistant in the Help tab is Google's Gemini through Firebase AI Logic, on the free plan. It is given only what the agency publishes (`GET assistant/context`) and what was typed. It runs in a Firebase app of its own, without the customer's sign-in, because the SDK would otherwise send Google their account's token with every question. On the free plan Google may use what is typed and have people read it, so customers accept a notice first and confirm they are 18 or older.
+
+To switch it on (until then it says it isn't available, and points to an agent):
+
+1. Firebase console, project `devv-travels`: *AI Logic*, *Get started*, choose the *Gemini Developer API*, and accept Google's terms. No card is needed.
+2. *App Check*: step 1 turns on its enforcement for AI Logic within minutes, and from then on Google refuses a build it doesn't know. For debug and profile builds, add the assistant's debug token (see *Firebase* above), one for each device. Release builds use Play Integrity, whose setup goes through the Play Console.
+
+The model is the constant `_model` in `lib/app/bootstrap/firebase_assistant_model.dart`; Google retires models about once a year.
 
 ### The web landing page
 

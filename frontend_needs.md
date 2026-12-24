@@ -11,3 +11,5 @@ Plain requests from the app and its web landing page to the `tenant-platform` ba
 - Add a list of the agency's destinations (name, picture, number of trips), so Explore can show places to pick from.
 - Let customers search listings by name as well as by place, because `GET listings` now only searches the places of tours.
 - Say in API.md which date a fixed-capacity option on a listing that is not a tour needs when it is booked, or stop asking for one, because the app can't book those options today.
+- Say on each booking whether the customer already reviewed it, so the app can hide "Leave a review" after a reinstall or on another phone; today it only finds out when the API refuses the second review.
+- Send the name of the AI model to use with `GET assistant/context`, so the assistant can move to a new model when Google retires the old one, without a new release of the app.
