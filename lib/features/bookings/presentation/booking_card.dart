@@ -7,6 +7,7 @@ import 'package:dgte_degrees/features/bookings/data/booking_group.dart';
 import 'package:dgte_degrees/features/bookings/data/booking_line.dart';
 import 'package:dgte_degrees/features/bookings/presentation/booking_standing.dart';
 import 'package:dgte_degrees/features/bookings/presentation/booking_text.dart';
+import 'package:dgte_degrees/features/bookings/presentation/review_button.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_type.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_placeholder.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
@@ -17,7 +18,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A [booking] in the list: what, when and for whom, where it stands, and what it comes to.
-/// While it is still to come it also counts the days, and leads to paying what is left.
+/// While it is still to come it also counts the days, and leads to paying what is left; once
+/// it is over, to reviewing it.
 class BookingCard extends ConsumerWidget {
   const BookingCard({required this.booking, required this.onTap, super.key});
 
@@ -39,6 +41,7 @@ class BookingCard extends ConsumerWidget {
     final guests = lines.length == 1
         ? bookingLineGuests(lines.single, l10n)
         : null;
+    final canReview = !isUpcoming && ReviewButton.isNeeded(ref, booking);
     final daysLeft = _daysLeft(lines, today.daysUntil);
     final total = Text(
       booking.total.formatted,
@@ -65,7 +68,7 @@ class BookingCard extends ConsumerWidget {
               ),
             )
           : null,
-      footer: isUpcoming
+      footer: isUpcoming || canReview
           ? Wrap(
               alignment: WrapAlignment.spaceBetween,
               crossAxisAlignment: WrapCrossAlignment.center,
@@ -73,7 +76,9 @@ class BookingCard extends ConsumerWidget {
               runSpacing: 8,
               children: [
                 total,
-                if (booking.canPay)
+                if (canReview)
+                  ReviewButton(booking: booking)
+                else if (booking.canPay)
                   FilledButton(
                     onPressed: onTap,
                     child: Text(l10n.bookingViewAndPay),
@@ -126,7 +131,7 @@ class BookingCard extends ConsumerWidget {
           ],
           const SizedBox(height: 10),
           BookingStanding(booking: booking),
-          if (!isUpcoming) ...[const SizedBox(height: 10), total],
+          if (!isUpcoming && !canReview) ...[const SizedBox(height: 10), total],
         ],
       ),
     );

@@ -79,6 +79,23 @@ abstract class Booking with _$Booking {
     );
   }
 
+  /// Whether it can be reviewed: paid in full, and when it was called off only if money went
+  /// back. One for several listings needs a slug its lines do not carry (`frontend_needs.md`).
+  bool get canReview {
+    final isCalledOff = switch (status) {
+      BookingStatus.cancelled ||
+      BookingStatus.rejected ||
+      BookingStatus.expired => true,
+      BookingStatus.pending ||
+      BookingStatus.approved ||
+      BookingStatus.unknown => false,
+    };
+    return amountPaid.amountMinor > 0 &&
+        balance.amountMinor == 0 &&
+        (!isCalledOff || amountRefunded.amountMinor > 0) &&
+        {for (final line in lines) line.listingName}.length == 1;
+  }
+
   /// Whether money can be asked back: only once it is paid in full, and one request at a time.
   /// Being cancelled does not matter.
   bool get canAskRefund =>

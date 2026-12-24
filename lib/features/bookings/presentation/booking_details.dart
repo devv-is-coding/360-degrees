@@ -12,6 +12,7 @@ import 'package:dgte_degrees/features/bookings/presentation/booking_standing.dar
 import 'package:dgte_degrees/features/bookings/presentation/cancel_booking_dialog.dart';
 import 'package:dgte_degrees/features/bookings/presentation/pay_panel.dart';
 import 'package:dgte_degrees/features/bookings/presentation/pay_state.dart';
+import 'package:dgte_degrees/features/bookings/presentation/review_button.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_section.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:dgte_degrees/shared/widgets/content_width.dart';
@@ -22,7 +23,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Everything about one [booking], what is owed first, and what can still be done with it.
-class BookingDetails extends StatelessWidget {
+class BookingDetails extends ConsumerWidget {
   const BookingDetails({
     required this.booking,
     required this.payments,
@@ -65,7 +66,7 @@ class BookingDetails extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final text = theme.textTheme;
@@ -107,6 +108,11 @@ class BookingDetails extends StatelessWidget {
                 if (booking.refunds.isNotEmpty)
                   BookingRefunds(refunds: booking.refunds),
                 const SizedBox(height: 32),
+                if (ReviewButton.isNeeded(ref, booking))
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: ReviewButton(booking: booking),
+                  ),
                 if (booking.canAskRefund)
                   FeatureGate(
                     feature: Feature.bookings,
