@@ -196,13 +196,13 @@ void main() {
     expect(find.text('Trip all'), findsNothing);
   });
 
-  testWidgets('searching looks for tours by place, and clearing ends it', (
+  testWidgets('searching looks by name or place, and clearing ends it', (
     tester,
   ) async {
     api.answer(
       'GET',
       'listings',
-      (r) => listingsPage([_item(r.uri.queryParameters['locality'] ?? 'all')]),
+      (r) => listingsPage([_item(r.uri.queryParameters['search'] ?? 'all')]),
     );
     await pumpApp(tester, api);
     await tester.pumpAndSettle();
@@ -210,16 +210,19 @@ void main() {
     await tester.enterText(find.byType(TextField), ' Siquijor ');
     await tester.testTextInput.receiveAction(TextInputAction.search);
     await tester.pumpAndSettle();
-    expect(lastQuery()['locality'], 'Siquijor');
+    expect(lastQuery()['search'], 'Siquijor');
+    expect(lastQuery(), isNot(contains('locality')));
     expect(find.text('Trip Siquijor'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Clear search'));
     await tester.pumpAndSettle();
-    expect(lastQuery(), isNot(contains('locality')));
+    expect(lastQuery(), isNot(contains('search')));
     expect(find.text('Siquijor'), findsNothing);
   });
 
-  testWidgets('searching from the hotels looks for tours', (tester) async {
+  testWidgets('searching from the hotels stays with the hotels', (
+    tester,
+  ) async {
     api.on('GET', 'listings', [
       listingsPage([_item('a')]),
     ]);
@@ -230,13 +233,142 @@ void main() {
     await tester.enterText(find.byType(TextField), 'Cebu');
     await tester.testTextInput.receiveAction(TextInputAction.search);
     await tester.pumpAndSettle();
-    expect(lastQuery(), containsPair('type', 'tour'));
-    expect(lastQuery(), containsPair('locality', 'Cebu'));
+    expect(lastQuery(), containsPair('type', 'hotel'));
+    expect(lastQuery(), containsPair('search', 'Cebu'));
   });
 
-  testWidgets('the search field follows the place set in the filters', (
+  testWidgets('a search that finds nothing says what for, and can be cleared', (
     tester,
   ) async {
+    api.answer(
+      'GET',
+      'listings',
+      (r) => listingsPage([
+        if (!r.uri.queryParameters.containsKey('search')) _item('all'),
+      ]),
+    );
+    await pumpApp(tester, api, size: const Size(400, 1400));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Atlantis');
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pumpAndSettle();
+    expect(find.text('Nothing found for “Atlantis”'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Clear search'));
+    await tester.pumpAndSettle();
+    expect(find.text('Trip all'), findsOneWidget);
+    expect(find.text('Atlantis'), findsNothing);
+  });
+
+  group('destinations', () {
+    void places(List<(String, int)> places) => api.on('GET', 'destinations', [
+      FakeReply.json(200, {
+        'data': [
+          for (final (name, trips) in places)
+            {
+              'name': name,
+              'country_code': 'PH',
+              'image_url': null,
+              'trips': trips,
+            },
+        ],
+      }),
+    ]);
+
+    testWidgets('a place lists its tours, and tapped again all of them', (
+      tester,
+    ) async {
+      places([('Apo Island', 2), ('Siquijor', 1)]);
+      api.answer(
+        'GET',
+        'listings',
+        (r) =>
+            listingsPage([_item(r.uri.queryParameters['locality'] ?? 'all')]),
+      );
+      await pumpApp(tester, api, size: const Size(400, 1400));
+      await tester.pumpAndSettle();
+      expect(find.text('Where we go'), findsOneWidget);
+      expect(find.text('2 trips'), findsOneWidget);
+      expect(find.text('1 trip'), findsOneWidget);
+
+      await tester.tap(find.text('Apo Island'));
+      await tester.pumpAndSettle();
+      expect(lastQuery()['locality'], 'Apo Island');
+      expect(find.text('Trips to Apo Island'), findsOneWidget);
+      expect(find.text('Trip Apo Island'), findsOneWidget);
+      // Still there, to pick another or go back to all.
+      await tester.tap(find.text('Apo Island'));
+      await tester.pumpAndSettle();
+      expect(lastQuery(), isNot(contains('locality')));
+      expect(find.text('Trip all'), findsOneWidget);
+    });
+
+    testWidgets('a screen reader hears which place is picked', (tester) async {
+      places([('Apo Island', 2)]);
+      api.on('GET', 'listings', [
+        listingsPage([_item('a')]),
+      ]);
+      await pumpApp(tester, api, size: const Size(400, 1400));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Apo Island'));
+      await tester.pumpAndSettle();
+      expect(
+        tester.getSemantics(find.text('Apo Island')),
+        isSemantics(isButton: true, isSelected: true),
+      );
+    });
+
+    testWidgets('are not shown for hotels, or while searching', (tester) async {
+      places([('Apo Island', 2)]);
+      api.on('GET', 'listings', [
+        listingsPage([_item('a')]),
+      ]);
+      await pumpApp(tester, api, size: const Size(400, 1400));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ChoiceChip, 'Hotel stays'));
+      await tester.pumpAndSettle();
+      expect(find.text('Where we go'), findsNothing);
+      await tester.tap(find.widgetWithText(ChoiceChip, 'All'));
+      await tester.pumpAndSettle();
+      expect(find.text('Where we go'), findsOneWidget);
+      await tester.enterText(find.byType(TextField), 'Cebu');
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await tester.pumpAndSettle();
+      expect(find.text('Where we go'), findsNothing);
+    });
+
+    testWidgets('that fail or are none leave the page as it is', (
+      tester,
+    ) async {
+      for (final reply in [
+        const FakeReply.connectionError(),
+        const FakeReply.json(200, {'data': <Object?>[]}),
+      ]) {
+        api
+          ..on('GET', 'destinations', [reply])
+          ..on('GET', 'listings', [
+            listingsPage([_item('a')]),
+          ]);
+        await pumpApp(tester, api, size: const Size(400, 1400));
+        await tester.pumpAndSettle();
+        expect(find.text('Where we go'), findsNothing);
+        expect(find.text('Trip a'), findsOneWidget);
+        await tester.pumpWidget(const SizedBox());
+      }
+    });
+
+    testWidgets('long names fit a small phone at double size', (tester) async {
+      places([('The Marine Sanctuary of Apo Island ' * 2, 12)]);
+      api.on('GET', 'listings', [
+        listingsPage([_item('a')]),
+      ]);
+      await pumpApp(tester, api, size: const Size(320, 900), textScale: 2);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    });
+  });
+
+  testWidgets('a place set in the filters heads the list', (tester) async {
     api.on('GET', 'listings', [
       listingsPage([_item('a')]),
     ]);
@@ -247,7 +379,8 @@ void main() {
     await tester.enterText(find.widgetWithText(TextField, 'Place'), 'Bohol');
     await tester.tap(find.text('Show results'));
     await tester.pumpAndSettle();
-    expect(find.widgetWithText(TextField, 'Bohol'), findsOneWidget);
+    expect(find.text('Trips to Bohol'), findsOneWidget);
+    expect(find.widgetWithText(TextField, 'Bohol'), findsNothing);
   });
 
   testWidgets('well rated listings also show in a row, best first', (

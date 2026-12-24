@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../support/account_replies.dart';
 import '../../../support/booking_replies.dart';
 import '../../../support/fake_api.dart';
+import '../../../support/fixtures.dart';
 import '../../../support/pump_app.dart';
 import '../../../support/real_fonts.dart';
 
@@ -61,6 +62,9 @@ void main() {
     container.read(appRouterProvider).go('/$_path');
     await tester.pumpAndSettle();
   }
+
+  String location() =>
+      container.read(appRouterProvider).routeInformationProvider.value.uri.path;
 
   Map<String, Object?> held(Duration left) => {
     'expires_at': _now.add(left).toIso8601String(),
@@ -129,6 +133,70 @@ void main() {
     expect(find.text('Failed'), findsOneWidget);
     // Partly paid, it is not lost at the deadline any more.
     expect(find.textContaining('Held for you'), findsNothing);
+  });
+
+  testWidgets('a tour shows its dates, not a stay', (tester) async {
+    await open(tester, [bookingReply()]);
+    expect(find.text('10–13 Mar 2027'), findsOneWidget);
+    expect(find.text('Arrive'), findsNothing);
+    expect(find.textContaining('night'), findsNothing);
+  });
+
+  testWidgets("opens the trip's page, and back returns to the booking", (
+    tester,
+  ) async {
+    api.on('GET', 'listings/apo-island', [
+      FakeReply.json(200, {'data': fixture('catalog/tour.json')}),
+    ]);
+    await open(tester, [bookingReply()]);
+    await tester.ensureVisible(find.text('See the trip'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('See the trip'));
+    await tester.pumpAndSettle();
+    expect(location(), '/bookings/BK-QZTR-104233/trip/apo-island');
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(location(), '/bookings/BK-QZTR-104233');
+  });
+
+  testWidgets('a trip no longer on sale has no page to open', (tester) async {
+    final line =
+        (booking()['lines']! as List<Object?>).single! as Map<String, Object?>;
+    await open(tester, [
+      bookingReply({
+        'lines': [
+          {...line, 'listing_slug': null, 'image_url': null},
+        ],
+      }),
+    ]);
+    expect(find.text('Apo Island Day Trip'), findsWidgets);
+    expect(find.text('See the trip'), findsNothing);
+  });
+
+  testWidgets('an approved trip can be checked in to, whenever it is', (
+    tester,
+  ) async {
+    await open(
+      tester,
+      [
+        bookingReply({'status': 'approved', ...money(99800, paid: 99800)}),
+      ],
+      features: const ['catalog', 'bookings', 'qr_check_in'],
+    );
+    await tester.tap(find.text('Scan to check in'));
+    await tester.pumpAndSettle();
+    expect(location(), '/$_path/scan');
+  });
+
+  testWidgets('one waiting for approval cannot be checked in to', (
+    tester,
+  ) async {
+    await open(
+      tester,
+      [bookingReply()],
+      features: const ['catalog', 'bookings', 'qr_check_in'],
+    );
+    expect(find.text('Scan to check in'), findsNothing);
   });
 
   testWidgets('says why it was declined', (tester) async {

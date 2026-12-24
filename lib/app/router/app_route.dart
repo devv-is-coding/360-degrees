@@ -20,6 +20,16 @@ enum AppRoute {
     feature: Feature.reviews,
     requiresSignIn: true,
   ),
+  bookingCode(
+    '/bookings/:reference/code',
+    feature: Feature.qrCheckIn,
+    requiresSignIn: true,
+  ),
+  scanStop(
+    '/bookings/:reference/scan',
+    feature: Feature.qrCheckIn,
+    requiresSignIn: true,
+  ),
   notifications(
     '/notifications',
     feature: Feature.notifications,
@@ -61,6 +71,10 @@ enum AppRoute {
   static String bookingPath(String reference) =>
       '${bookings.path}/${Uri.encodeComponent(reference)}';
 
+  /// The path of the page of the listing [slug] that a booking is for, under that booking.
+  static String bookedTripPath(String reference, String slug) =>
+      '${bookingPath(reference)}/trip/${Uri.encodeComponent(slug)}';
+
   /// The path of the form that asks for a booking's money back.
   static String refundPath(String reference) =>
       '${bookingPath(reference)}/refund';
@@ -68,6 +82,14 @@ enum AppRoute {
   /// The path of the form that reviews what a booking was for.
   static String reviewPath(String reference) =>
       '${bookingPath(reference)}/review';
+
+  /// The path of a booking's own QR code, for a hotel's staff to scan.
+  static String bookingCodePath(String reference) =>
+      '${bookingPath(reference)}/code';
+
+  /// The path of the camera that scans the code of a stop on a booking's tour.
+  static String scanStopPath(String reference) =>
+      '${bookingPath(reference)}/scan';
 
   /// The path of the details an agent needs first, under [helpChat].
   static final String chatDetailsPath = '${helpChat.path}/details';

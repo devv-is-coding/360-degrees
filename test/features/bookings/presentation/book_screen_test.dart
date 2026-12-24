@@ -544,6 +544,68 @@ void main() {
     });
   });
 
+  testWidgets('a package asks for its day, and counts none left', (
+    tester,
+  ) async {
+    api.on('POST', 'bookings', [
+      validationReply({
+        'lines.0.starts_on': ['That day has passed.'],
+      }),
+      bookingReply({}, 201),
+    ]);
+    final hotel = _details('hotel');
+    hotel['options'] = [
+      {
+        ...(hotel['options']! as List<Object?>).first! as Map<String, Object?>,
+        'id': 9,
+        'name': 'New Year package',
+        'availability': 'capacity',
+        'min_nights': null,
+        'max_nights': null,
+      },
+    ];
+    await open(
+      tester,
+      hotel,
+      // Counts every day together, so it says nothing of one day.
+      availability: [
+        const FakeReply.json(200, {
+          'data': [
+            {
+              'option_id': 9,
+              'name': 'New Year package',
+              'availability': 'capacity',
+              'available': 0,
+              'nights': null,
+            },
+          ],
+        }),
+      ],
+    );
+    expect(find.textContaining('left'), findsNothing);
+    expect(find.text('Pick your nights'), findsNothing);
+    await tap(tester, find.text('Book now'));
+    expect(find.text('Pick a day first'), findsOneWidget);
+    expect(api.requestsTo('POST', 'bookings'), isEmpty);
+
+    await tap(tester, find.text('Pick a day'));
+    await tap(tester, find.text('31'));
+    await tap(tester, find.text('OK'));
+    expect(find.text('Pick a day first'), findsNothing);
+    expect(find.text('31 Dec 2026'), findsOneWidget);
+    await tap(tester, find.text('Book now'));
+    expect(sentLines().single, containsPair('starts_on', '2026-12-31'));
+    expect(sentLines().single, isNot(contains('ends_on')));
+    expect(find.text('That day has passed.'), findsOneWidget);
+
+    await tap(tester, find.text('31 Dec 2026'));
+    await tap(tester, find.text('30'));
+    await tap(tester, find.text('OK'));
+    expect(find.text('That day has passed.'), findsNothing);
+    await tap(tester, find.text('Book now'));
+    expect(sentLines(1).single, containsPair('starts_on', '2026-12-30'));
+  });
+
   testWidgets('a visa asks for no guests and starts with its only option', (
     tester,
   ) async {

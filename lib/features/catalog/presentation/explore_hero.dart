@@ -28,7 +28,7 @@ class ExploreHero extends StatelessWidget {
   final ListingQuery query;
   final double statusBar;
 
-  /// Gets the place to look for, or null for none.
+  /// Gets the words to look for, or null for none.
   final ValueChanged<String?> onSearch;
   final VoidCallback onFilter;
 

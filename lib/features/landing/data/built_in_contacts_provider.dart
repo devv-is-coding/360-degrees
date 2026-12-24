@@ -3,8 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'built_in_contacts_provider.g.dart';
 
-/// The agency's Messenger link, office address and opening hours, until app-config sends them
-/// (`frontend_needs.md`). Not set yet: fill them in from the agency's real details, never
-/// placeholders.
+/// Contact details built into the page, for what the agency has not set in app-config, which
+/// wins. None now: only the agency's real details may go here, never placeholders.
 @riverpod
 LandingContacts builtInContacts(Ref ref) => const LandingContacts();

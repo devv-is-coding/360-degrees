@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:dgte_degrees/core/auth/session_controller.dart';
 import 'package:dgte_degrees/core/auth/session_state.dart';
 import 'package:dgte_degrees/core/network/api_failure.dart';
+import 'package:dgte_degrees/features/help/data/assistant_facts.dart';
 import 'package:dgte_degrees/features/help/data/assistant_facts_repository_provider.dart';
 import 'package:dgte_degrees/features/help/data/assistant_failure.dart';
 import 'package:dgte_degrees/features/help/data/assistant_model_provider.dart';
@@ -66,11 +67,10 @@ class AssistantController extends _$AssistantController {
         ref.mounted && state.isNotEmpty && identical(state.last, turn);
 
     show(turn);
-    final String instructions;
+    final AssistantFacts facts;
     try {
       // Read for each question: prices change.
-      final facts = await ref.read(assistantFactsRepositoryProvider).facts();
-      instructions = facts.instructions;
+      facts = await ref.read(assistantFactsRepositoryProvider).facts();
     } on ApiFailure catch (failure) {
       if (isCurrent()) {
         show(
@@ -92,7 +92,8 @@ class AssistantController extends _$AssistantController {
     _answering = ref
         .read(assistantModelProvider)
         .answer(
-          instructions: instructions,
+          model: facts.model,
+          instructions: facts.instructions,
           history: answered.length > _remembered
               ? answered.sublist(answered.length - _remembered)
               : answered,

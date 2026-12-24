@@ -18,7 +18,7 @@ class BookingLines extends StatelessWidget {
     final severalListings =
         booking.lines.map((line) => line.listingName).toSet().length > 1;
     // The banner above shows it already.
-    final isOneStay = bookingStay(booking) != null;
+    final hasOneDate = bookingDates(booking, locale) != null;
     final muted = theme.textTheme.bodyMedium?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
@@ -33,7 +33,7 @@ class BookingLines extends StatelessWidget {
             amount: line.lineTotal,
             style: theme.textTheme.titleMedium,
           ),
-          if (!isOneStay)
+          if (!hasOneDate)
             if (bookingLineDates(line, locale) case final dates?)
               Text(switch (line.nights) {
                 null => dates,

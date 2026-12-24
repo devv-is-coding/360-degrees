@@ -1,8 +1,11 @@
 import 'package:dgte_degrees/app/router/app_route.dart';
 import 'package:dgte_degrees/core/app_config/app_config_provider.dart';
+import 'package:dgte_degrees/features/catalog/data/destination.dart';
+import 'package:dgte_degrees/features/catalog/data/destinations_provider.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_query.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_summary.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_type.dart';
+import 'package:dgte_degrees/features/catalog/presentation/destinations.dart';
 import 'package:dgte_degrees/features/catalog/presentation/explore_hero.dart';
 import 'package:dgte_degrees/features/catalog/presentation/explore_query.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_card.dart';
@@ -45,6 +48,10 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
     final loved = query == const ListingQuery()
         ? LovedListings.pick(listings)
         : const <ListingSummary>[];
+    // Only tours stop at places, and words are looked for in place names already.
+    final places = query.coversTours && query.search == null
+        ? ref.watch(destinationsProvider).value ?? const <Destination>[]
+        : const <Destination>[];
     final statusBar = MediaQuery.paddingOf(context).top;
     void open(ListingSummary listing) =>
         context.go(AppRoute.listingPath(listing.slug));
@@ -68,7 +75,9 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
           clip: statusBar > 0 ? Clip.none : Clip.hardEdge,
           feed: feed,
           onRefresh: () {
-            ref.invalidate(listingsControllerProvider(query));
+            ref
+              ..invalidate(destinationsProvider)
+              ..invalidate(listingsControllerProvider(query));
             return ref.read(listingsControllerProvider(query).future);
           },
           onRetry: () => ref.invalidate(listingsControllerProvider(query)),
@@ -82,7 +91,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                 photo: _photo,
                 query: query,
                 statusBar: statusBar,
-                onSearch: (place) => show(query.withPlace(place)),
+                onSearch: (words) => show(query.copyWith(search: words)),
                 onFilter: filter,
               ),
             ),
@@ -92,6 +101,14 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                 onSelected: (type) => show(query.withType(type)),
               ),
             ),
+            if (places.isNotEmpty)
+              SliverToBoxAdapter(
+                child: Destinations(
+                  destinations: places,
+                  selected: query.locality,
+                  onSelected: (place) => show(query.withPlace(place)),
+                ),
+              ),
             if (loved.isNotEmpty)
               SliverToBoxAdapter(
                 child: LovedListings(listings: loved, onTap: open),
@@ -99,6 +116,9 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
             SliverToBoxAdapter(
               child: ListHeading(
                 switch (query.type) {
+                  _ when query.locality != null => l10n.exploreTripsTo(
+                    query.locality!,
+                  ),
                   ListingType.tour => l10n.catalogTours,
                   ListingType.hotel => l10n.catalogHotels,
                   ListingType.visa => l10n.catalogVisas,
@@ -116,12 +136,19 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
             onTap: () => open(listing),
             action: SaveButton(listing: listing),
           ),
-          empty: query.filterCount > 0
+          empty: query.filterCount > 0 || query.search != null
               ? MessageView(
                   icon: Icons.search_off,
-                  message: l10n.catalogNoMatch,
-                  actionLabel: l10n.catalogClearFilters,
-                  onAction: () => show(query.withoutFilters()),
+                  message: switch (query.search) {
+                    final words? when query.filterCount == 0 =>
+                      l10n.exploreNothingFound(words),
+                    _ => l10n.catalogNoMatch,
+                  },
+                  actionLabel: query.filterCount == 0
+                      ? l10n.exploreSearchClear
+                      : l10n.catalogClearFilters,
+                  onAction: () =>
+                      show(ListingQuery(type: query.type, sort: query.sort)),
                 )
               : MessageView(
                   icon: Icons.luggage_outlined,

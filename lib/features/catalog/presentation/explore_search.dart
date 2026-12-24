@@ -1,9 +1,10 @@
 import 'package:dgte_degrees/features/catalog/data/listing_query.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Looks for tours by the places they stop at, with the button for the other filters at its
-/// end. It shows the place [query] looks for, whichever way that was set.
+/// Looks for listings by name, and tours by the places they stop at too, with the button for the
+/// filters at its end. It shows the words [query] looks for.
 class ExploreSearch extends StatefulWidget {
   const ExploreSearch({
     required this.query,
@@ -14,7 +15,7 @@ class ExploreSearch extends StatefulWidget {
 
   final ListingQuery query;
 
-  /// Gets the place to look for, or null for none.
+  /// Gets the words to look for, or null for none.
   final ValueChanged<String?> onSearch;
   final VoidCallback onFilter;
 
@@ -23,29 +24,29 @@ class ExploreSearch extends StatefulWidget {
 }
 
 class _ExploreSearchState extends State<ExploreSearch> {
-  late final _place = TextEditingController(text: widget.query.locality);
+  late final _words = TextEditingController(text: widget.query.search);
 
   @override
   void didUpdateWidget(ExploreSearch oldWidget) {
     super.didUpdateWidget(oldWidget);
-    final place = widget.query.locality ?? '';
-    if ((oldWidget.query.locality ?? '') != place) _place.text = place;
+    final words = widget.query.search ?? '';
+    if ((oldWidget.query.search ?? '') != words) _words.text = words;
   }
 
   @override
   void dispose() {
-    _place.dispose();
+    _words.dispose();
     super.dispose();
   }
 
   void _search(String text) {
-    final place = text.trim();
-    widget.onSearch(place.isEmpty ? null : place);
+    final words = text.trim();
+    widget.onSearch(words.isEmpty ? null : words);
   }
 
   void _clear() {
-    _place.clear();
-    if (widget.query.locality != null) widget.onSearch(null);
+    _words.clear();
+    if (widget.query.search != null) widget.onSearch(null);
   }
 
   @override
@@ -66,8 +67,11 @@ class _ExploreSearchState extends State<ExploreSearch> {
             ),
             Expanded(
               child: TextField(
-                controller: _place,
+                controller: _words,
                 onSubmitted: _search,
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(ListingQuery.maxSearch),
+                ],
                 textInputAction: TextInputAction.search,
                 textCapitalization: TextCapitalization.words,
                 decoration: InputDecoration(
@@ -85,8 +89,8 @@ class _ExploreSearchState extends State<ExploreSearch> {
               ),
             ),
             ListenableBuilder(
-              listenable: _place,
-              builder: (context, _) => _place.text.isEmpty
+              listenable: _words,
+              builder: (context, _) => _words.text.isEmpty
                   ? const SizedBox.shrink()
                   : IconButton(
                       onPressed: _clear,

@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AgencyInfo {
 
- String get name;@JsonKey(unknownEnumValue: AgencyStatus.unknown) AgencyStatus get status; bool get readOnly; String? get notice;
+ String get name;@JsonKey(unknownEnumValue: AgencyStatus.unknown) AgencyStatus get status; bool get readOnly; String? get notice; int? get openedYear;
 /// Create a copy of AgencyInfo
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $AgencyInfoCopyWith<AgencyInfo> get copyWith => _$AgencyInfoCopyWithImpl<AgencyI
 @override
 bool operator ==(Object other) {
   final _this = this as AgencyInfo;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AgencyInfo&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.readOnly, _this.readOnly) || other.readOnly == _this.readOnly)&&(identical(other.notice, _this.notice) || other.notice == _this.notice));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AgencyInfo&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.readOnly, _this.readOnly) || other.readOnly == _this.readOnly)&&(identical(other.notice, _this.notice) || other.notice == _this.notice)&&(identical(other.openedYear, _this.openedYear) || other.openedYear == _this.openedYear));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as AgencyInfo;
-  return Object.hash(runtimeType,_this.name,_this.status,_this.readOnly,_this.notice);
+  return Object.hash(runtimeType,_this.name,_this.status,_this.readOnly,_this.notice,_this.openedYear);
 }
 
 @override
 String toString() {
   final _this = this as AgencyInfo;
-  return 'AgencyInfo(name: ${_this.name}, status: ${_this.status}, readOnly: ${_this.readOnly}, notice: ${_this.notice})';
+  return 'AgencyInfo(name: ${_this.name}, status: ${_this.status}, readOnly: ${_this.readOnly}, notice: ${_this.notice}, openedYear: ${_this.openedYear})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $AgencyInfoCopyWith<$Res>  {
   factory $AgencyInfoCopyWith(AgencyInfo value, $Res Function(AgencyInfo) _then) = _$AgencyInfoCopyWithImpl;
 @useResult
 $Res call({
- String name,@JsonKey(unknownEnumValue: AgencyStatus.unknown) AgencyStatus status, bool readOnly, String? notice
+ String name,@JsonKey(unknownEnumValue: AgencyStatus.unknown) AgencyStatus status, bool readOnly, String? notice, int? openedYear
 });
 
 
@@ -71,13 +71,14 @@ class _$AgencyInfoCopyWithImpl<$Res>
 
 /// Create a copy of AgencyInfo
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? status = null,Object? readOnly = null,Object? notice = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? status = null,Object? readOnly = null,Object? notice = freezed,Object? openedYear = freezed,}) {
   return _then(AgencyInfo(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as AgencyStatus,readOnly: null == readOnly ? _self.readOnly : readOnly // ignore: cast_nullable_to_non_nullable
 as bool,notice: freezed == notice ? _self.notice : notice // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,openedYear: freezed == openedYear ? _self.openedYear : openedYear // ignore: cast_nullable_to_non_nullable
+as int?,
   ));
 }
 
@@ -162,10 +163,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name, @JsonKey(unknownEnumValue: AgencyStatus.unknown)  AgencyStatus status,  bool readOnly,  String? notice)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name, @JsonKey(unknownEnumValue: AgencyStatus.unknown)  AgencyStatus status,  bool readOnly,  String? notice,  int? openedYear)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AgencyInfo() when $default != null:
-return $default(_that.name,_that.status,_that.readOnly,_that.notice);case _:
+return $default(_that.name,_that.status,_that.readOnly,_that.notice,_that.openedYear);case _:
   return orElse();
 
 }
@@ -183,10 +184,10 @@ return $default(_that.name,_that.status,_that.readOnly,_that.notice);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name, @JsonKey(unknownEnumValue: AgencyStatus.unknown)  AgencyStatus status,  bool readOnly,  String? notice)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name, @JsonKey(unknownEnumValue: AgencyStatus.unknown)  AgencyStatus status,  bool readOnly,  String? notice,  int? openedYear)  $default,) {final _that = this;
 switch (_that) {
 case _AgencyInfo():
-return $default(_that.name,_that.status,_that.readOnly,_that.notice);case _:
+return $default(_that.name,_that.status,_that.readOnly,_that.notice,_that.openedYear);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -203,10 +204,10 @@ return $default(_that.name,_that.status,_that.readOnly,_that.notice);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name, @JsonKey(unknownEnumValue: AgencyStatus.unknown)  AgencyStatus status,  bool readOnly,  String? notice)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name, @JsonKey(unknownEnumValue: AgencyStatus.unknown)  AgencyStatus status,  bool readOnly,  String? notice,  int? openedYear)?  $default,) {final _that = this;
 switch (_that) {
 case _AgencyInfo() when $default != null:
-return $default(_that.name,_that.status,_that.readOnly,_that.notice);case _:
+return $default(_that.name,_that.status,_that.readOnly,_that.notice,_that.openedYear);case _:
   return null;
 
 }
@@ -218,13 +219,14 @@ return $default(_that.name,_that.status,_that.readOnly,_that.notice);case _:
 @JsonSerializable()
 
 class _AgencyInfo implements AgencyInfo {
-  const _AgencyInfo({required this.name, @JsonKey(unknownEnumValue: AgencyStatus.unknown) required this.status, required this.readOnly, required this.notice});
+  const _AgencyInfo({required this.name, @JsonKey(unknownEnumValue: AgencyStatus.unknown) required this.status, required this.readOnly, required this.notice, this.openedYear});
   factory _AgencyInfo.fromJson(Map<String, dynamic> json) => _$AgencyInfoFromJson(json);
 
 @override final  String name;
 @override@JsonKey(unknownEnumValue: AgencyStatus.unknown) final  AgencyStatus status;
 @override final  bool readOnly;
 @override final  String? notice;
+@override final  int? openedYear;
 
 /// Create a copy of AgencyInfo
 /// with the given fields replaced by the non-null parameter values.
@@ -239,18 +241,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AgencyInfo&&(identical(other.name, name) || other.name == name)&&(identical(other.status, status) || other.status == status)&&(identical(other.readOnly, readOnly) || other.readOnly == readOnly)&&(identical(other.notice, notice) || other.notice == notice));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AgencyInfo&&(identical(other.name, name) || other.name == name)&&(identical(other.status, status) || other.status == status)&&(identical(other.readOnly, readOnly) || other.readOnly == readOnly)&&(identical(other.notice, notice) || other.notice == notice)&&(identical(other.openedYear, openedYear) || other.openedYear == openedYear));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,name,status,readOnly,notice);
+    return Object.hash(runtimeType,name,status,readOnly,notice,openedYear);
 }
 
 @override
 String toString() {
-    return 'AgencyInfo(name: $name, status: $status, readOnly: $readOnly, notice: $notice)';
+    return 'AgencyInfo(name: $name, status: $status, readOnly: $readOnly, notice: $notice, openedYear: $openedYear)';
 }
 
 
@@ -261,7 +263,7 @@ abstract mixin class _$AgencyInfoCopyWith<$Res> implements $AgencyInfoCopyWith<$
   factory _$AgencyInfoCopyWith(_AgencyInfo value, $Res Function(_AgencyInfo) _then) = __$AgencyInfoCopyWithImpl;
 @override @useResult
 $Res call({
- String name,@JsonKey(unknownEnumValue: AgencyStatus.unknown) AgencyStatus status, bool readOnly, String? notice
+ String name,@JsonKey(unknownEnumValue: AgencyStatus.unknown) AgencyStatus status, bool readOnly, String? notice, int? openedYear
 });
 
 
@@ -278,13 +280,14 @@ class __$AgencyInfoCopyWithImpl<$Res>
 
 /// Create a copy of AgencyInfo
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? status = null,Object? readOnly = null,Object? notice = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? status = null,Object? readOnly = null,Object? notice = freezed,Object? openedYear = freezed,}) {
   return _then(_AgencyInfo(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as AgencyStatus,readOnly: null == readOnly ? _self.readOnly : readOnly // ignore: cast_nullable_to_non_nullable
 as bool,notice: freezed == notice ? _self.notice : notice // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,openedYear: freezed == openedYear ? _self.openedYear : openedYear // ignore: cast_nullable_to_non_nullable
+as int?,
   ));
 }
 

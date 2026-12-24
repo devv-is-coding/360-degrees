@@ -7,6 +7,7 @@ import 'package:dgte_degrees/core/auth/firebase_session_provider.dart';
 import 'package:dgte_degrees/core/auth/token_store_provider.dart';
 import 'package:dgte_degrees/core/config/app_environment.dart';
 import 'package:dgte_degrees/core/config/app_environment_provider.dart';
+import 'package:dgte_degrees/core/device/keep_awake_provider.dart';
 import 'package:dgte_degrees/core/links/link_launcher_provider.dart';
 import 'package:dgte_degrees/core/network/dio_provider.dart';
 import 'package:dgte_degrees/core/time/calendar_date.dart';
@@ -14,7 +15,10 @@ import 'package:dgte_degrees/core/time/clock_provider.dart';
 import 'package:dgte_degrees/core/time/today_provider.dart';
 import 'package:dgte_degrees/features/account/data/google_sign_in_available_provider.dart';
 import 'package:dgte_degrees/features/account/data/transfer_store_provider.dart';
+import 'package:dgte_degrees/features/app_update/data/app_release.dart';
+import 'package:dgte_degrees/features/app_update/data/newer_release_provider.dart';
 import 'package:dgte_degrees/features/catalog/presentation/map_tiles_provider.dart';
+import 'package:dgte_degrees/features/check_in/presentation/stop_scanner_provider.dart';
 import 'package:dgte_degrees/features/help/data/assistant_consent.dart';
 import 'package:dgte_degrees/features/help/data/assistant_model_provider.dart';
 import 'package:dgte_degrees/features/help/data/chat_room_provider.dart';
@@ -28,6 +32,7 @@ import 'fake_api.dart';
 import 'fake_assistant.dart';
 import 'fake_chat_room.dart';
 import 'fake_firebase_session.dart';
+import 'fake_stop_scanner.dart';
 import 'memory_app_config_cache.dart';
 import 'memory_theme_mode_store.dart';
 import 'memory_token_store.dart';
@@ -38,7 +43,7 @@ import 'test_container.dart';
 /// [features], on 18 December 2026.
 /// [appConfig] answers `GET app-config` instead of those features.
 /// The caller pumps on. Links opened outside the app land in [opened]; without [linksOpen]
-/// they fail to open.
+/// they fail to open. Each time the screen is told to stay on or not lands in [awake].
 Future<ProviderContainer> pumpApp(
   WidgetTester tester,
   FakeApi api, {
@@ -62,6 +67,9 @@ Future<ProviderContainer> pumpApp(
   MemoryAssistantConsentStore? consent,
   MemoryThemeModeStore? themeModes,
   ThemeMode savedThemeMode = ThemeMode.system,
+  FakeStopScanner? scanner,
+  List<bool>? awake,
+  AppRelease? newerRelease,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -128,6 +136,13 @@ Future<ProviderContainer> pumpApp(
         maps?.add(tiles);
         return tiles;
       }),
+      stopScannerProvider.overrideWithValue(
+        (scanner ?? FakeStopScanner()).build,
+      ),
+      keepAwakeProvider.overrideWithValue(({required on}) async {
+        awake?.add(on);
+      }),
+      newerReleaseProvider.overrideWith((ref) async => newerRelease),
       linkLauncherProvider.overrideWithValue((link) async {
         opened?.add(link);
         return linksOpen;

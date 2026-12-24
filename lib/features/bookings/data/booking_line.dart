@@ -6,13 +6,17 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'booking_line.freezed.dart';
 part 'booking_line.g.dart';
 
-/// One option booked, as it was when it was booked (docs/API.md, *Bookings*, `lines`). [nights]
-/// and the days are set on stays only.
+/// One option booked, as it was when it was booked (docs/API.md, *Bookings*, `lines`). The days
+/// are a tour's own, a stay's, or the one a package is for; null for a service without any.
+/// [nights] is set on stays only. [listingSlug] is null once the listing is no longer on sale,
+/// and [imageUrl] is its picture as it is now.
 @freezed
 abstract class BookingLine with _$BookingLine {
   const factory BookingLine({
     required int? optionId,
     required String listingName,
+    String? listingSlug,
+    Uri? imageUrl,
     required String optionName,
     @JsonKey(unknownEnumValue: ListingType.unknown) required ListingType type,
     required int quantity,

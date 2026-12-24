@@ -31,7 +31,12 @@ void main() {
     expect(line.listingName, 'Apo Island Day Trip');
     expect(line.type, ListingType.tour);
     expect(line.quantity, 2);
-    expect(line.adults, isNull);
+    expect(line.adults, 2);
+    expect(line.listingSlug, 'apo-island');
+    expect(line.imageUrl, isNotNull);
+    expect(line.startsOn, CalendarDate.parse('2027-03-10'));
+    expect(line.nights, isNull);
+    expect(read.reviewed, isFalse);
     expect(line.lineTotal.amountMinor, 99800);
   });
 
@@ -114,6 +119,75 @@ void main() {
     );
   });
 
+  group('checking in', () {
+    Map<String, Object?> line(
+      String type, {
+      String? startsOn = '2026-12-19',
+    }) => {
+      ...(booking()['lines']! as List<Object?>).single! as Map<String, Object?>,
+      'type': type,
+      'starts_on': startsOn,
+    };
+    Booking of(
+      List<String> types, {
+      String status = 'approved',
+      String fulfilment = 'not_started',
+    }) => _booking({
+      'status': status,
+      'fulfilment_status': fulfilment,
+      'lines': [for (final type in types) line(type)],
+    });
+
+    test('a tour scans its stops, a hotel shows a code, a visa neither', () {
+      expect(of(['tour']).canScanStops, isTrue);
+      expect(of(['tour']).canShowCode, isFalse);
+      expect(of(['hotel']).canScanStops, isFalse);
+      expect(of(['hotel']).canShowCode, isTrue);
+      expect(of(['visa']).canScanStops, isFalse);
+      expect(of(['visa']).canShowCode, isFalse);
+    });
+
+    test('only while approved, and before it is over', () {
+      for (final (status, fulfilment) in [
+        ('pending', 'not_started'),
+        ('cancelled', 'not_started'),
+        ('approved', 'completed'),
+        ('approved', 'no_show'),
+      ]) {
+        final booked = of(
+          ['tour', 'hotel'],
+          status: status,
+          fulfilment: fulfilment,
+        );
+        expect(booked.canScanStops, isFalse, reason: '$status $fulfilment');
+        expect(booked.canShowCode, isFalse, reason: '$status $fulfilment');
+      }
+    });
+
+    test('a tour has more stops after the first; a hotel code works once', () {
+      expect(of(['tour'], fulfilment: 'checked_in').canScanStops, isTrue);
+      expect(of(['hotel'], fulfilment: 'checked_in').canShowCode, isFalse);
+      // It may have been the tour they checked in to.
+      expect(
+        of(['hotel', 'tour'], fulfilment: 'checked_in').canShowCode,
+        isTrue,
+      );
+    });
+
+    test('is near from the day before it starts', () {
+      final booked = of(['tour']);
+      expect(booked.startsBy(CalendarDate.parse('2026-12-18')), isFalse);
+      expect(booked.startsBy(CalendarDate.parse('2026-12-19')), isTrue);
+      expect(booked.startsBy(CalendarDate.parse('2026-12-25')), isTrue);
+      expect(
+        _booking({
+          'lines': [line('visa', startsOn: null)],
+        }).startsBy(CalendarDate.parse('2026-12-25')),
+        isFalse,
+      );
+    });
+  });
+
   group('a refund', () {
     test('can be asked for once it is paid in full', () {
       expect(_booking().canAskRefund, isFalse);
@@ -162,10 +236,16 @@ void main() {
   });
 
   group('can be reviewed', () {
-    Map<String, Object?> line(String name) => {
+    Map<String, Object?> line(String name, [String? slug]) => {
       ...(booking()['lines']! as List<Object?>).single! as Map<String, Object?>,
       'listing_name': name,
+      'listing_slug': slug,
     };
+
+    test('once only', () {
+      final paid = {...money(99800, paid: 99800), 'reviewed': true};
+      expect(_booking(paid).canReview, isFalse);
+    });
 
     test('once paid in full, whatever went back since', () {
       expect(_booking(money(99800, paid: 99800)).canReview, isTrue);
@@ -193,7 +273,7 @@ void main() {
       }
     });
 
-    test('for one listing only: its lines do not say which slug to name', () {
+    test('for several listings, those still on sale', () {
       expect(
         _booking({
           ...money(99800, paid: 99800),
@@ -208,6 +288,13 @@ void main() {
         }).canReview,
         isFalse,
       );
+      final several = _booking({
+        ...money(99800, paid: 99800),
+        'lines': [line('A', 'a'), line('A', 'a'), line('B'), line('C', 'c')],
+      });
+      expect(several.canReview, isTrue);
+      expect(several.reviewChoices, {'a': 'A', 'c': 'C'});
+      expect(_booking(money(99800, paid: 99800)).reviewChoices, isEmpty);
     });
   });
 }

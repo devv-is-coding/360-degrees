@@ -1,83 +1,36 @@
 import 'package:dgte_degrees/core/links/link_launcher_provider.dart';
-import 'package:dgte_degrees/features/landing/data/store_links_provider.dart';
+import 'package:dgte_degrees/features/landing/data/app_download_provider.dart';
 import 'package:dgte_degrees/features/landing/presentation/hover_motion.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The Google Play and App Store buttons, drawn in [color] on [background] (on the section
-/// itself, outlined, when null).
+/// The button that gets the Android app, drawn in [color] on [background] (on the section itself,
+/// outlined, when null).
 ///
-/// A store without a link says "Coming soon on", has a faded border, and explains on tap
-/// that the app is not out yet. These are the page's own
-/// buttons, not the stores' badge artwork, which has its own rules and needs a real listing.
-class StoreBadges extends ConsumerWidget {
-  const StoreBadges({required this.color, this.background, super.key});
+/// Until the app is published it says "Coming soon on", has a faded border, and explains on tap
+/// that the app is not out yet.
+class AppBadge extends ConsumerWidget {
+  const AppBadge({required this.color, this.background, super.key});
 
   final Color color;
   final Color? background;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final links = ref.watch(storeLinksProvider);
+    final link = ref.watch(appDownloadProvider);
     final launch = ref.watch(linkLauncherProvider);
     final l10n = AppLocalizations.of(context);
-    return Wrap(
-      spacing: 12,
-      runSpacing: 12,
-      children: [
-        _StoreBadge(
-          color: color,
-          background: background,
-          icon: Icons.play_arrow_outlined,
-          store: l10n.landingGooglePlay,
-          link: links.googlePlay,
-          launch: launch,
-        ),
-        _StoreBadge(
-          color: color,
-          background: background,
-          icon: Icons.phone_iphone,
-          store: l10n.landingAppStore,
-          link: links.appStore,
-          launch: launch,
-        ),
-      ],
-    );
-  }
-}
-
-class _StoreBadge extends StatelessWidget {
-  const _StoreBadge({
-    required this.color,
-    required this.background,
-    required this.icon,
-    required this.store,
-    required this.link,
-    required this.launch,
-  });
-
-  final Color color;
-  final Color? background;
-  final IconData icon;
-  final String store;
-  final Uri? link;
-  final LinkLauncher launch;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
-    final link = this.link;
     final background = this.background;
     final rest =
         background ?? (link == null ? color.withValues(alpha: 0.45) : color);
-    // A store that isn't out yet only brightens its border; a link lifts, as it can be followed.
+    // An app that isn't out yet only brightens its border; a link lifts, as it can be followed.
     final lit = link == null ? color.withValues(alpha: 0.7) : color;
     final content = Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 26, color: color),
+        Icon(Icons.android, size: 26, color: color),
         const SizedBox(width: 12),
         Flexible(
           child: Column(
@@ -86,11 +39,14 @@ class _StoreBadge extends StatelessWidget {
             children: [
               Text(
                 link == null
-                    ? l10n.landingStoreComingSoon
-                    : l10n.landingStoreGetItOn,
+                    ? l10n.landingAppComingSoon
+                    : l10n.landingAppDownload,
                 style: text.labelMedium?.copyWith(color: color),
               ),
-              Text(store, style: text.titleMedium?.copyWith(color: color)),
+              Text(
+                l10n.landingAndroid,
+                style: text.titleMedium?.copyWith(color: color),
+              ),
             ],
           ),
         ),
@@ -126,12 +82,12 @@ class _StoreBadge extends StatelessWidget {
     if (link != null) return button;
     // Not out yet: a tap or hover says so instead of doing nothing.
     return Tooltip(
-      message: l10n.landingStoreNotOutYet(store),
+      message: l10n.landingAppNotOutYet,
       triggerMode: TooltipTriggerMode.tap,
       showDuration: const Duration(seconds: 4),
       excludeFromSemantics: true,
       child: Semantics(
-        label: l10n.landingStoreComingSoonLabel(store),
+        label: l10n.landingAppComingSoonLabel,
         excludeSemantics: true,
         child: button,
       ),

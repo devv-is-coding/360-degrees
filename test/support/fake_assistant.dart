@@ -5,6 +5,7 @@ import 'package:dgte_degrees/features/help/data/assistant_model.dart';
 import 'package:dgte_degrees/features/help/data/assistant_turn.dart';
 
 typedef AssistantAsk = ({
+  String model,
   String instructions,
   List<AssistantTurn> history,
   String question,
@@ -19,11 +20,13 @@ class FakeAssistantModel implements AssistantModel {
 
   @override
   Stream<String> answer({
+    required String model,
     required String instructions,
     required List<AssistantTurn> history,
     required String question,
   }) {
     asked.add((
+      model: model,
       instructions: instructions,
       history: history,
       question: question,

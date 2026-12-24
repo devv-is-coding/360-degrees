@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ListingQuery {
 
- ListingType? get type; ListingSort get sort; int? get minPrice; int? get maxPrice; String? get locality; CalendarDate? get departsFrom; CalendarDate? get departsTo;
+ ListingType? get type; ListingSort get sort; int? get minPrice; int? get maxPrice; String? get search; String? get locality; CalendarDate? get departsFrom; CalendarDate? get departsTo;
 /// Create a copy of ListingQuery
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $ListingQueryCopyWith<ListingQuery> get copyWith => _$ListingQueryCopyWithImpl<L
 @override
 bool operator ==(Object other) {
   final _this = this as ListingQuery;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ListingQuery&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.sort, _this.sort) || other.sort == _this.sort)&&(identical(other.minPrice, _this.minPrice) || other.minPrice == _this.minPrice)&&(identical(other.maxPrice, _this.maxPrice) || other.maxPrice == _this.maxPrice)&&(identical(other.locality, _this.locality) || other.locality == _this.locality)&&(identical(other.departsFrom, _this.departsFrom) || other.departsFrom == _this.departsFrom)&&(identical(other.departsTo, _this.departsTo) || other.departsTo == _this.departsTo));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ListingQuery&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.sort, _this.sort) || other.sort == _this.sort)&&(identical(other.minPrice, _this.minPrice) || other.minPrice == _this.minPrice)&&(identical(other.maxPrice, _this.maxPrice) || other.maxPrice == _this.maxPrice)&&(identical(other.search, _this.search) || other.search == _this.search)&&(identical(other.locality, _this.locality) || other.locality == _this.locality)&&(identical(other.departsFrom, _this.departsFrom) || other.departsFrom == _this.departsFrom)&&(identical(other.departsTo, _this.departsTo) || other.departsTo == _this.departsTo));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ListingQuery;
-  return Object.hash(runtimeType,_this.type,_this.sort,_this.minPrice,_this.maxPrice,_this.locality,_this.departsFrom,_this.departsTo);
+  return Object.hash(runtimeType,_this.type,_this.sort,_this.minPrice,_this.maxPrice,_this.search,_this.locality,_this.departsFrom,_this.departsTo);
 }
 
 @override
 String toString() {
   final _this = this as ListingQuery;
-  return 'ListingQuery(type: ${_this.type}, sort: ${_this.sort}, minPrice: ${_this.minPrice}, maxPrice: ${_this.maxPrice}, locality: ${_this.locality}, departsFrom: ${_this.departsFrom}, departsTo: ${_this.departsTo})';
+  return 'ListingQuery(type: ${_this.type}, sort: ${_this.sort}, minPrice: ${_this.minPrice}, maxPrice: ${_this.maxPrice}, search: ${_this.search}, locality: ${_this.locality}, departsFrom: ${_this.departsFrom}, departsTo: ${_this.departsTo})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $ListingQueryCopyWith<$Res>  {
   factory $ListingQueryCopyWith(ListingQuery value, $Res Function(ListingQuery) _then) = _$ListingQueryCopyWithImpl;
 @useResult
 $Res call({
- ListingType? type, ListingSort sort, int? minPrice, int? maxPrice, String? locality, CalendarDate? departsFrom, CalendarDate? departsTo
+ ListingType? type, ListingSort sort, int? minPrice, int? maxPrice, String? search, String? locality, CalendarDate? departsFrom, CalendarDate? departsTo
 });
 
 
@@ -68,13 +68,14 @@ class _$ListingQueryCopyWithImpl<$Res>
 
 /// Create a copy of ListingQuery
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? type = freezed,Object? sort = null,Object? minPrice = freezed,Object? maxPrice = freezed,Object? locality = freezed,Object? departsFrom = freezed,Object? departsTo = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? type = freezed,Object? sort = null,Object? minPrice = freezed,Object? maxPrice = freezed,Object? search = freezed,Object? locality = freezed,Object? departsFrom = freezed,Object? departsTo = freezed,}) {
   return _then(ListingQuery(
 type: freezed == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as ListingType?,sort: null == sort ? _self.sort : sort // ignore: cast_nullable_to_non_nullable
 as ListingSort,minPrice: freezed == minPrice ? _self.minPrice : minPrice // ignore: cast_nullable_to_non_nullable
 as int?,maxPrice: freezed == maxPrice ? _self.maxPrice : maxPrice // ignore: cast_nullable_to_non_nullable
-as int?,locality: freezed == locality ? _self.locality : locality // ignore: cast_nullable_to_non_nullable
+as int?,search: freezed == search ? _self.search : search // ignore: cast_nullable_to_non_nullable
+as String?,locality: freezed == locality ? _self.locality : locality // ignore: cast_nullable_to_non_nullable
 as String?,departsFrom: freezed == departsFrom ? _self.departsFrom : departsFrom // ignore: cast_nullable_to_non_nullable
 as CalendarDate?,departsTo: freezed == departsTo ? _self.departsTo : departsTo // ignore: cast_nullable_to_non_nullable
 as CalendarDate?,
@@ -162,10 +163,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ListingType? type,  ListingSort sort,  int? minPrice,  int? maxPrice,  String? locality,  CalendarDate? departsFrom,  CalendarDate? departsTo)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ListingType? type,  ListingSort sort,  int? minPrice,  int? maxPrice,  String? search,  String? locality,  CalendarDate? departsFrom,  CalendarDate? departsTo)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ListingQuery() when $default != null:
-return $default(_that.type,_that.sort,_that.minPrice,_that.maxPrice,_that.locality,_that.departsFrom,_that.departsTo);case _:
+return $default(_that.type,_that.sort,_that.minPrice,_that.maxPrice,_that.search,_that.locality,_that.departsFrom,_that.departsTo);case _:
   return orElse();
 
 }
@@ -183,10 +184,10 @@ return $default(_that.type,_that.sort,_that.minPrice,_that.maxPrice,_that.locali
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ListingType? type,  ListingSort sort,  int? minPrice,  int? maxPrice,  String? locality,  CalendarDate? departsFrom,  CalendarDate? departsTo)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ListingType? type,  ListingSort sort,  int? minPrice,  int? maxPrice,  String? search,  String? locality,  CalendarDate? departsFrom,  CalendarDate? departsTo)  $default,) {final _that = this;
 switch (_that) {
 case _ListingQuery():
-return $default(_that.type,_that.sort,_that.minPrice,_that.maxPrice,_that.locality,_that.departsFrom,_that.departsTo);case _:
+return $default(_that.type,_that.sort,_that.minPrice,_that.maxPrice,_that.search,_that.locality,_that.departsFrom,_that.departsTo);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -203,10 +204,10 @@ return $default(_that.type,_that.sort,_that.minPrice,_that.maxPrice,_that.locali
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ListingType? type,  ListingSort sort,  int? minPrice,  int? maxPrice,  String? locality,  CalendarDate? departsFrom,  CalendarDate? departsTo)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ListingType? type,  ListingSort sort,  int? minPrice,  int? maxPrice,  String? search,  String? locality,  CalendarDate? departsFrom,  CalendarDate? departsTo)?  $default,) {final _that = this;
 switch (_that) {
 case _ListingQuery() when $default != null:
-return $default(_that.type,_that.sort,_that.minPrice,_that.maxPrice,_that.locality,_that.departsFrom,_that.departsTo);case _:
+return $default(_that.type,_that.sort,_that.minPrice,_that.maxPrice,_that.search,_that.locality,_that.departsFrom,_that.departsTo);case _:
   return null;
 
 }
@@ -218,13 +219,14 @@ return $default(_that.type,_that.sort,_that.minPrice,_that.maxPrice,_that.locali
 
 
 class _ListingQuery extends ListingQuery {
-  const _ListingQuery({this.type, this.sort = ListingSort.newest, this.minPrice, this.maxPrice, this.locality, this.departsFrom, this.departsTo}): super._();
+  const _ListingQuery({this.type, this.sort = ListingSort.newest, this.minPrice, this.maxPrice, this.search, this.locality, this.departsFrom, this.departsTo}): super._();
   
 
 @override final  ListingType? type;
 @override@JsonKey() final  ListingSort sort;
 @override final  int? minPrice;
 @override final  int? maxPrice;
+@override final  String? search;
 @override final  String? locality;
 @override final  CalendarDate? departsFrom;
 @override final  CalendarDate? departsTo;
@@ -239,18 +241,18 @@ _$ListingQueryCopyWith<_ListingQuery> get copyWith => __$ListingQueryCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ListingQuery&&(identical(other.type, type) || other.type == type)&&(identical(other.sort, sort) || other.sort == sort)&&(identical(other.minPrice, minPrice) || other.minPrice == minPrice)&&(identical(other.maxPrice, maxPrice) || other.maxPrice == maxPrice)&&(identical(other.locality, locality) || other.locality == locality)&&(identical(other.departsFrom, departsFrom) || other.departsFrom == departsFrom)&&(identical(other.departsTo, departsTo) || other.departsTo == departsTo));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ListingQuery&&(identical(other.type, type) || other.type == type)&&(identical(other.sort, sort) || other.sort == sort)&&(identical(other.minPrice, minPrice) || other.minPrice == minPrice)&&(identical(other.maxPrice, maxPrice) || other.maxPrice == maxPrice)&&(identical(other.search, search) || other.search == search)&&(identical(other.locality, locality) || other.locality == locality)&&(identical(other.departsFrom, departsFrom) || other.departsFrom == departsFrom)&&(identical(other.departsTo, departsTo) || other.departsTo == departsTo));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,type,sort,minPrice,maxPrice,locality,departsFrom,departsTo);
+    return Object.hash(runtimeType,type,sort,minPrice,maxPrice,search,locality,departsFrom,departsTo);
 }
 
 @override
 String toString() {
-    return 'ListingQuery(type: $type, sort: $sort, minPrice: $minPrice, maxPrice: $maxPrice, locality: $locality, departsFrom: $departsFrom, departsTo: $departsTo)';
+    return 'ListingQuery(type: $type, sort: $sort, minPrice: $minPrice, maxPrice: $maxPrice, search: $search, locality: $locality, departsFrom: $departsFrom, departsTo: $departsTo)';
 }
 
 
@@ -261,7 +263,7 @@ abstract mixin class _$ListingQueryCopyWith<$Res> implements $ListingQueryCopyWi
   factory _$ListingQueryCopyWith(_ListingQuery value, $Res Function(_ListingQuery) _then) = __$ListingQueryCopyWithImpl;
 @override @useResult
 $Res call({
- ListingType? type, ListingSort sort, int? minPrice, int? maxPrice, String? locality, CalendarDate? departsFrom, CalendarDate? departsTo
+ ListingType? type, ListingSort sort, int? minPrice, int? maxPrice, String? search, String? locality, CalendarDate? departsFrom, CalendarDate? departsTo
 });
 
 
@@ -278,13 +280,14 @@ class __$ListingQueryCopyWithImpl<$Res>
 
 /// Create a copy of ListingQuery
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? type = freezed,Object? sort = null,Object? minPrice = freezed,Object? maxPrice = freezed,Object? locality = freezed,Object? departsFrom = freezed,Object? departsTo = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? type = freezed,Object? sort = null,Object? minPrice = freezed,Object? maxPrice = freezed,Object? search = freezed,Object? locality = freezed,Object? departsFrom = freezed,Object? departsTo = freezed,}) {
   return _then(_ListingQuery(
 type: freezed == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as ListingType?,sort: null == sort ? _self.sort : sort // ignore: cast_nullable_to_non_nullable
 as ListingSort,minPrice: freezed == minPrice ? _self.minPrice : minPrice // ignore: cast_nullable_to_non_nullable
 as int?,maxPrice: freezed == maxPrice ? _self.maxPrice : maxPrice // ignore: cast_nullable_to_non_nullable
-as int?,locality: freezed == locality ? _self.locality : locality // ignore: cast_nullable_to_non_nullable
+as int?,search: freezed == search ? _self.search : search // ignore: cast_nullable_to_non_nullable
+as String?,locality: freezed == locality ? _self.locality : locality // ignore: cast_nullable_to_non_nullable
 as String?,departsFrom: freezed == departsFrom ? _self.departsFrom : departsFrom // ignore: cast_nullable_to_non_nullable
 as CalendarDate?,departsTo: freezed == departsTo ? _self.departsTo : departsTo // ignore: cast_nullable_to_non_nullable
 as CalendarDate?,

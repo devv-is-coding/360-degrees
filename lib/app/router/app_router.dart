@@ -19,6 +19,8 @@ import 'package:dgte_degrees/features/bookings/presentation/refund_screen.dart';
 import 'package:dgte_degrees/features/bookings/presentation/review_screen.dart';
 import 'package:dgte_degrees/features/catalog/presentation/explore_screen.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_screen.dart';
+import 'package:dgte_degrees/features/check_in/presentation/booking_code_screen.dart';
+import 'package:dgte_degrees/features/check_in/presentation/scan_stop_screen.dart';
 import 'package:dgte_degrees/features/help/presentation/chat_screen.dart';
 import 'package:dgte_degrees/features/help/presentation/help_screen.dart';
 import 'package:dgte_degrees/features/home/presentation/home_screen.dart';
@@ -123,6 +125,13 @@ GoRouter appRouter(Ref ref) {
                           reference: state.pathParameters['reference']!,
                         ),
                         routes: [
+                          // Its own page here, so going back returns to the booking.
+                          GoRoute(
+                            path: 'trip/:slug',
+                            builder: (context, state) => ListingScreen(
+                              slug: state.pathParameters['slug']!,
+                            ),
+                          ),
                           GoRoute(
                             path: 'refund',
                             parentNavigatorKey: root,
@@ -134,6 +143,20 @@ GoRouter appRouter(Ref ref) {
                             path: 'review',
                             parentNavigatorKey: root,
                             builder: (context, state) => ReviewScreen(
+                              reference: state.pathParameters['reference']!,
+                            ),
+                          ),
+                          GoRoute(
+                            path: 'code',
+                            parentNavigatorKey: root,
+                            builder: (context, state) => BookingCodeScreen(
+                              reference: state.pathParameters['reference']!,
+                            ),
+                          ),
+                          GoRoute(
+                            path: 'scan',
+                            parentNavigatorKey: root,
+                            builder: (context, state) => ScanStopScreen(
                               reference: state.pathParameters['reference']!,
                             ),
                           ),

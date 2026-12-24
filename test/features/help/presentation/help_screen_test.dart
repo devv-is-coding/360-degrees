@@ -204,6 +204,7 @@ void main() {
 
       expect(find.text('From ₱1,299.'), findsOneWidget);
       expect(model.asked.single.instructions, contains('Apo Island Day Trip'));
+      expect(model.asked.single.model, 'gemini-3.5-flash-lite');
       expect(model.asked.single.history, isEmpty);
       expect(find.text('How do I book?'), findsNothing);
     });

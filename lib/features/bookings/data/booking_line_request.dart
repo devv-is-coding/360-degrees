@@ -1,8 +1,8 @@
 import 'package:dgte_degrees/core/time/calendar_date.dart';
 import 'package:flutter/foundation.dart';
 
-/// One option to book (docs/API.md, `POST bookings`, `lines`). The days are for a stay, and a
-/// stay only: the API refuses them on anything else. [answers] go by question id.
+/// One option to book (docs/API.md, `POST bookings`, `lines`). A stay sends both days, a package
+/// that is not on a tour [startsOn] alone, and anything else neither: the API refuses them. [answers] go by question id.
 @immutable
 class BookingLineRequest {
   const BookingLineRequest({

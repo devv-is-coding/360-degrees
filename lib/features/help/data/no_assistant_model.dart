@@ -8,6 +8,7 @@ class NoAssistantModel implements AssistantModel {
 
   @override
   Stream<String> answer({
+    required String model,
     required String instructions,
     required List<AssistantTurn> history,
     required String question,

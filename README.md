@@ -2,17 +2,17 @@
 
 The customer app of 360 Degrees Travel & Tours, a travel agency in Dumaguete. Customers browse the agency's tours, hotel stays and visa services, book and pay, follow their bookings, chat with the agency and check in on their trips.
 
-The app runs on Android and iOS. The web build is a landing page for the agency: it promotes the app and links to the stores, with no sign-in and no booking.
+The app is released for Android only for now; the iOS version is built in CI. The web build is a landing page for the agency: it promotes the app, with no sign-in and no booking.
 
 It talks only to the agency's own REST API, on the travel-agency platform (the `tenant-platform` repository), and uses the platform's shared Firebase project for sign-in, chat messages and the AI assistant.
 
-> **Status:** built: the web landing page, accounts, the catalog, bookings and payments, reviews, saved trips, alerts, the chat with an agent and the assistant. Still to come: checking in with QR codes and the release itself.
+> **Status:** built: the web landing page, accounts, the catalog, bookings and payments, reviews, saved trips, alerts, the chat with an agent, the assistant and checking in with QR codes. Not published yet: where to is still to be chosen.
 
 ## Identity
 
 | | |
 | --- | --- |
-| Store name | 360 Degrees Travel & Tours |
+| Full name | 360 Degrees Travel & Tours |
 | Name under the icon | 360 Degrees |
 | Android application id, iOS bundle id | `world.devvtravels.dumaguete` |
 | Agency API | `https://360degrees.devv-travels.world/api/v1/` (live), `http://dumaguete.localhost:8000/api/v1/` (local Docker stack) |
@@ -64,13 +64,13 @@ On Windows, always run Flutter from the same spelling of the folder, `D:\...`, n
 The app uses the platform's Firebase project, `devv-travels`. Its config files (`lib/firebase_options.dart`, `android/app/google-services.json`, `firebase.json`) were written by `flutterfire configure` and hold only public identifiers, so they are committed. Rerun `flutterfire configure` after adding a platform or a Firebase package that needs a Gradle plugin.
 
 - Crashlytics reports crashes from profile and release builds only; debug builds send nothing.
-- App Check uses Play Integrity and App Attest in release builds. Debug and profile builds use the debug provider, which prints a debug token to the device log (`DebugAppCheckProvider`); register it in the Firebase console (App Check, *Manage debug tokens*). The assistant runs in a Firebase app of its own and has a token of its own, printed at the first question. A debug token lets anyone pass as the app: never commit or share it.
+- App Check uses Play Integrity and App Attest in release builds. Until Play Integrity is set up (*Releasing*), the assistant answers in debug and profile builds only. Debug and profile builds use the debug provider, which prints a debug token to the device log (`DebugAppCheckProvider`); register it in the Firebase console (App Check, *Manage debug tokens*). The assistant runs in a Firebase app of its own and has a token of its own, printed at the first question. A debug token lets anyone pass as the app: never commit or share it.
 
 #### Google sign-in
 
 "Continue with Google" is hidden until the build is told it can work, because Google only accepts an app whose signing key it knows. To switch it on:
 
-1. Get the SHA-1 of the key the build is signed with: `cd android && ./gradlew signingReport` (`Variant: debug` for `flutter run`; for the store, the app signing key in the Play Console).
+1. Get the SHA-1 of the key the build is signed with: `cd android && ./gradlew signingReport` (`Variant: debug` for `flutter run`, `Variant: release` for the app customers install).
 2. Firebase console, project `devv-travels`: *Project settings*, *General*, *Your apps*, the Android app `world.devvtravels.dumaguete`, *Add fingerprint*. In *Authentication*, *Sign-in method*, Google must be enabled.
 3. Download `google-services.json` there and put it in `android/app/`.
 4. Add `--dart-define=GOOGLE_SIGN_IN=true` to the run or build command.
@@ -88,9 +88,9 @@ The assistant in the Help tab is Google's Gemini through Firebase AI Logic, on t
 To switch it on (until then it says it isn't available, and points to an agent):
 
 1. Firebase console, project `devv-travels`: *AI Logic*, *Get started*, choose the *Gemini Developer API*, and accept Google's terms. No card is needed.
-2. *App Check*: step 1 turns on its enforcement for AI Logic within minutes, and from then on Google refuses a build it doesn't know. For debug and profile builds, add the assistant's debug token (see *Firebase* above), one for each device. Release builds use Play Integrity, whose setup goes through the Play Console.
+2. *App Check*: step 1 turns on its enforcement for AI Logic within minutes, and from then on Google refuses a build it doesn't know. For debug and profile builds, add the assistant's debug token (see *Firebase* above), one for each device. Release builds use Play Integrity: see *Releasing*.
 
-The model is the constant `_model` in `lib/app/bootstrap/firebase_assistant_model.dart`; Google retires models about once a year.
+The API says which model to ask (`assistant/context`, `model`), so when Google retires one, about once a year, the backend changes it and the app needs no new version.
 
 ### The web landing page
 
@@ -137,6 +137,31 @@ The app and site icons come from `assets/branding/logo_source.png`. After changi
 3. Cut the logo to its circle for the opening screens: `android/app/src/main/res/drawable-xxhdpi/launch_logo.png` (384 px) and `LaunchImage` in `ios/Runner/Assets.xcassets/` (128, 256 and 384 px).
 
 The opening screen shows before Flutter runs, so its colours are written in the Android and iOS files. `test/platform/opening_screen_test.dart` fails when they differ from the app's theme.
+
+### Releasing
+
+The app is given out as one APK, outside Google Play and the App Store. **Publish nothing until the owner names the place and says go.**
+
+Once, before the first release:
+
+1. Make the release key, and answer its questions. Then copy the file and its password somewhere safe outside this computer: a phone accepts an update only when it is signed with the same key, so losing it means every customer has to uninstall the app first.
+
+   ```sh
+   keytool -genkeypair -v -keystore D:/keys/360-degrees.jks -alias release -keyalg RSA -keysize 4096 -validity 10000
+   ```
+
+2. Create `android/key.properties` (gitignored, never committed) with four lines: `storeFile` (the path above, with `/`), `storePassword`, `keyAlias` (`release`) and `keyPassword` (the same password).
+3. Register the key in Firebase, project `devv-travels`, *Project settings*, the Android app, *Add fingerprint*: its SHA-256 for App Check, and its SHA-1 for Google sign-in. `cd android && ./gradlew signingReport` prints both.
+4. Set up App Check without Google Play: enable the *Play Integrity API* in the Google Cloud console of the same project, then in Firebase, *App Check*, register the app with *Play Integrity*. In its advanced settings, do not require the app to be recognised by or licensed through Google Play (`PLAY_RECOGNIZED`, `LICENSED`), or it refuses every copy. It allows 10,000 checks a day for free.
+
+For each version:
+
+1. Raise both numbers of `version` in `pubspec.yaml`, e.g. `1.1.0+2`: the first is what customers see, the second must go up for a phone to accept the update.
+2. `bash tool/build_release.sh` builds `release/<version>/360-degrees-<version>.apk` against the live API. Give customers only this one: a plain `flutter build apk --release` without `android/key.properties` is signed with the debug key, and could never be updated. Keep the whole folder: without its symbols a crash report can't be read. The script prints the command that sends them to Crashlytics.
+3. Install it on a phone over the version before, and try it.
+4. Publish the APK. Then put its page in `appDownload` (`lib/features/landing/data/app_download_provider.dart`), and its version and page in `web/app-version.json`. In the same change, take "coming soon" out of the landing page's texts: `landingListingsFooterLink`, `landingInstallBody` and `landingAboutBody` in `lib/l10n/app_en.arb`, and `web/index.html`. Once that is merged to `main` the landing page leads to it, and apps already installed offer it the next time they start.
+
+The page must start with `https://`. Android asks customers once to allow installing apps from their browser.
 
 ### The API contract
 

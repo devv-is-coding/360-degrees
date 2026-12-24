@@ -52,37 +52,6 @@
   "@landingGetTheApp": {
     "description": "Top bar button on the web landing page: scrolls to the section about installing the app."
   },
-  "landingStoreComingSoon": "Coming soon on",
-  "@landingStoreComingSoon": {
-    "description": "Small line above a store name on a store button, while the app is not in that store yet."
-  },
-  "landingGooglePlay": "Google Play",
-  "@landingGooglePlay": {
-    "description": "The Android app store's name. Do not translate."
-  },
-  "landingAppStore": "App Store",
-  "@landingAppStore": {
-    "description": "The iPhone app store's name, as it reads after 'Coming soon on'."
-  },
-  "landingStoreNotOutYet": "{store}: coming soon. The app isn't out yet.",
-  "@landingStoreNotOutYet": {
-    "description": "Shown when a visitor taps a store button whose app is not out yet. {store} is Google Play or App Store.",
-    "placeholders": {
-      "store": {
-        "type": "String"
-      }
-    }
-  },
-  "landingStoreComingSoonLabel": "{store}: coming soon",
-  "@landingStoreComingSoonLabel": {
-    "description": "Screen reader label of a store button while the app is not in that store yet.",
-    "placeholders": {
-      "store": {
-        "type": "String",
-        "example": "Google Play"
-      }
-    }
-  },
   "landingBenefitBrowseTitle": "Browse every trip",
   "@landingBenefitBrowseTitle": {
     "description": "Title of the app benefit: browsing the catalogue."
@@ -194,7 +163,7 @@
   "@landingInstallTitle": {
     "description": "First line of the install heading, before landingInstallAccent."
   },
-  "landingInstallBody": "The {agencyName} app is coming soon to Android and iPhone. Turn your “one day” into a departure date.",
+  "landingInstallBody": "The {agencyName} app is coming soon to Android. Turn your “one day” into a departure date.",
   "@landingInstallBody": {
     "description": "Paragraph of the install section.",
     "placeholders": {
@@ -247,10 +216,6 @@
         "example": "360 Degrees"
       }
     }
-  },
-  "landingStoreGetItOn": "Get it on",
-  "@landingStoreGetItOn": {
-    "description": "Small line above a store name on a store button, once the app is in that store."
   },
   "landingHeroEyebrow": "Since {year} · Made for the journey",
   "@landingHeroEyebrow": {
@@ -1773,9 +1738,9 @@
   "@exploreIntro": {
     "description": "Under the heading on Explore"
   },
-  "exploreSearch": "Search tours by place",
+  "exploreSearch": "Search by name or place",
   "@exploreSearch": {
-    "description": "Inside the search field on Explore; the API finds tours by the places they stop at"
+    "description": "Hint in the search field on Explore: a listing's name, or a place a tour stops at"
   },
   "exploreSearchClear": "Clear search",
   "@exploreSearchClear": {
@@ -2264,5 +2229,169 @@
   "chatStalled": "New messages can't be loaded right now.",
   "@chatStalled": {
     "description": "Above the messages when listening for new ones failed"
+  },
+  "bookingHelpMessenger": "Message us",
+  "@bookingHelpMessenger": {
+    "description": "Button that opens the agency's Messenger chat"
+  },
+  "exploreNothingFound": "Nothing found for “{words}”",
+  "@exploreNothingFound": {
+    "description": "Shown on Explore when a search finds no listing",
+    "placeholders": {
+      "words": {
+        "type": "String",
+        "example": "Siquijor"
+      }
+    }
+  },
+  "exploreDestinations": "Where we go",
+  "@exploreDestinations": {
+    "description": "Heading over the row of places the tours stop at"
+  },
+  "exploreTripCount": "{count, plural, one{1 trip} other{{count} trips}}",
+  "@exploreTripCount": {
+    "description": "How many tours stop at a place, under its name",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "exploreTripsTo": "Trips to {place}",
+  "@exploreTripsTo": {
+    "description": "Heading over the tours that stop at a place",
+    "placeholders": {
+      "place": {
+        "type": "String",
+        "example": "Apo Island"
+      }
+    }
+  },
+  "bookDay": "Pick a day",
+  "@bookDay": {
+    "description": "Button that opens the calendar for a package booked for one day"
+  },
+  "bookDayRequired": "Pick a day first",
+  "@bookDayRequired": {
+    "description": "Shown when a package is sent without its day"
+  },
+  "bookingSeeTrip": "See the trip",
+  "@bookingSeeTrip": {
+    "description": "Button on a booking that opens the page of what was booked"
+  },
+  "reviewWhichRequired": "Choose which one to review.",
+  "@reviewWhichRequired": {
+    "description": "Shown when a booking for several listings is reviewed without choosing one"
+  },
+  "checkInScan": "Scan to check in",
+  "@checkInScan": {
+    "description": "Button on a booking that opens the camera to scan a tour stop's QR code"
+  },
+  "checkInShow": "Show my code",
+  "@checkInShow": {
+    "description": "Button on a booking that shows its QR code for a hotel's front desk"
+  },
+  "checkInTitle": "Check in",
+  "@checkInTitle": {
+    "description": "Title bar of the check-in screens"
+  },
+  "checkInScanHint": "Point the camera at the code on your guide's phone.",
+  "@checkInScanHint": {
+    "description": "Under the camera while it looks for a code"
+  },
+  "checkInSending": "Checking you in…",
+  "@checkInSending": {
+    "description": "While the scanned code is sent"
+  },
+  "checkInDone": "You're checked in",
+  "@checkInDone": {
+    "description": "Title once checking in worked"
+  },
+  "checkInDoneAt": "{stop}, {time}",
+  "@checkInDoneAt": {
+    "description": "Where and when the customer checked in on a tour",
+    "placeholders": {
+      "stop": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInDoneStay": "Enjoy your stay.",
+  "@checkInDoneStay": {
+    "description": "Once a hotel has checked the customer in"
+  },
+  "checkInFailed": "You're not checked in",
+  "@checkInFailed": {
+    "description": "Title when checking in did not work; the reason is under it"
+  },
+  "checkInScanAgain": "Scan again",
+  "@checkInScanAgain": {
+    "description": "Button that opens the camera for another code"
+  },
+  "checkInBack": "Back to the booking",
+  "@checkInBack": {
+    "description": "Button that leaves check-in"
+  },
+  "checkInCodeLabel": "Your check-in code",
+  "@checkInCodeLabel": {
+    "description": "Read by a screen reader for the QR code"
+  },
+  "checkInShowHint": "Show this code at the front desk when you arrive.",
+  "@checkInShowHint": {
+    "description": "Under the QR code of a booking"
+  },
+  "checkInCameraDenied": "The app needs the camera to scan the code. If your phone doesn't ask, allow the camera for this app in your phone's settings, then try again.",
+  "@checkInCameraDenied": {
+    "description": "When the customer has not allowed the camera"
+  },
+  "checkInCameraFailed": "The camera didn't start. Close other apps that use it, then try again.",
+  "@checkInCameraFailed": {
+    "description": "When the camera cannot start"
+  },
+  "landingAppComingSoon": "Coming soon on",
+  "@landingAppComingSoon": {
+    "description": "Small line above 'Android' on the landing page's app button, while the app is not out yet."
+  },
+  "landingAppDownload": "Download for",
+  "@landingAppDownload": {
+    "description": "Small line above 'Android' on the landing page's app button, once the app can be downloaded."
+  },
+  "landingAndroid": "Android",
+  "@landingAndroid": {
+    "description": "The phone system the app is for. Do not translate."
+  },
+  "landingAppNotOutYet": "Coming soon. The app isn't out yet.",
+  "@landingAppNotOutYet": {
+    "description": "Shown when a visitor taps the app button before the app is out."
+  },
+  "landingAppComingSoonLabel": "Android app: coming soon",
+  "@landingAppComingSoonLabel": {
+    "description": "Screen reader label of the app button while the app is not out yet."
+  },
+  "updateReady": "Version {version} of the app is out.",
+  "@updateReady": {
+    "description": "Notice over the tabs when a newer version can be downloaded",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "1.2.0"
+      }
+    }
+  },
+  "updateLater": "Later",
+  "@updateLater": {
+    "description": "Button that hides the new version notice until the next start"
+  },
+  "updateDownload": "Download",
+  "@updateDownload": {
+    "description": "Button that opens the page of the new version"
+  },
+  "updateFailed": "The download page didn't open. Try again.",
+  "@updateFailed": {
+    "description": "When the page of the new version cannot be opened"
   }
 }

@@ -169,36 +169,6 @@ abstract class AppLocalizations {
   /// **'Get the app'**
   String get landingGetTheApp;
 
-  /// Small line above a store name on a store button, while the app is not in that store yet.
-  ///
-  /// In en, this message translates to:
-  /// **'Coming soon on'**
-  String get landingStoreComingSoon;
-
-  /// The Android app store's name. Do not translate.
-  ///
-  /// In en, this message translates to:
-  /// **'Google Play'**
-  String get landingGooglePlay;
-
-  /// The iPhone app store's name, as it reads after 'Coming soon on'.
-  ///
-  /// In en, this message translates to:
-  /// **'App Store'**
-  String get landingAppStore;
-
-  /// Shown when a visitor taps a store button whose app is not out yet. {store} is Google Play or App Store.
-  ///
-  /// In en, this message translates to:
-  /// **'{store}: coming soon. The app isn\'t out yet.'**
-  String landingStoreNotOutYet(String store);
-
-  /// Screen reader label of a store button while the app is not in that store yet.
-  ///
-  /// In en, this message translates to:
-  /// **'{store}: coming soon'**
-  String landingStoreComingSoonLabel(String store);
-
   /// Title of the app benefit: browsing the catalogue.
   ///
   /// In en, this message translates to:
@@ -346,7 +316,7 @@ abstract class AppLocalizations {
   /// Paragraph of the install section.
   ///
   /// In en, this message translates to:
-  /// **'The {agencyName} app is coming soon to Android and iPhone. Turn your “one day” into a departure date.'**
+  /// **'The {agencyName} app is coming soon to Android. Turn your “one day” into a departure date.'**
   String landingInstallBody(String agencyName);
 
   /// Footer copyright line.
@@ -372,12 +342,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{agencyName} logo'**
   String landingLogoLabel(String agencyName);
-
-  /// Small line above a store name on a store button, once the app is in that store.
-  ///
-  /// In en, this message translates to:
-  /// **'Get it on'**
-  String get landingStoreGetItOn;
 
   /// Small line above the landing page headline. {year} is the year the agency opened.
   ///
@@ -2119,10 +2083,10 @@ abstract class AppLocalizations {
   /// **'Find a tour, a hotel stay or help with your visa, and book it here.'**
   String get exploreIntro;
 
-  /// Inside the search field on Explore; the API finds tours by the places they stop at
+  /// Hint in the search field on Explore: a listing's name, or a place a tour stops at
   ///
   /// In en, this message translates to:
-  /// **'Search tours by place'**
+  /// **'Search by name or place'**
   String get exploreSearch;
 
   /// Tooltip of the button that empties the search field on Explore
@@ -2754,6 +2718,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New messages can\'t be loaded right now.'**
   String get chatStalled;
+
+  /// Button that opens the agency's Messenger chat
+  ///
+  /// In en, this message translates to:
+  /// **'Message us'**
+  String get bookingHelpMessenger;
+
+  /// Shown on Explore when a search finds no listing
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found for “{words}”'**
+  String exploreNothingFound(String words);
+
+  /// Heading over the row of places the tours stop at
+  ///
+  /// In en, this message translates to:
+  /// **'Where we go'**
+  String get exploreDestinations;
+
+  /// How many tours stop at a place, under its name
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 trip} other{{count} trips}}'**
+  String exploreTripCount(int count);
+
+  /// Heading over the tours that stop at a place
+  ///
+  /// In en, this message translates to:
+  /// **'Trips to {place}'**
+  String exploreTripsTo(String place);
+
+  /// Button that opens the calendar for a package booked for one day
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a day'**
+  String get bookDay;
+
+  /// Shown when a package is sent without its day
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a day first'**
+  String get bookDayRequired;
+
+  /// Button on a booking that opens the page of what was booked
+  ///
+  /// In en, this message translates to:
+  /// **'See the trip'**
+  String get bookingSeeTrip;
+
+  /// Shown when a booking for several listings is reviewed without choosing one
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which one to review.'**
+  String get reviewWhichRequired;
+
+  /// Button on a booking that opens the camera to scan a tour stop's QR code
+  ///
+  /// In en, this message translates to:
+  /// **'Scan to check in'**
+  String get checkInScan;
+
+  /// Button on a booking that shows its QR code for a hotel's front desk
+  ///
+  /// In en, this message translates to:
+  /// **'Show my code'**
+  String get checkInShow;
+
+  /// Title bar of the check-in screens
+  ///
+  /// In en, this message translates to:
+  /// **'Check in'**
+  String get checkInTitle;
+
+  /// Under the camera while it looks for a code
+  ///
+  /// In en, this message translates to:
+  /// **'Point the camera at the code on your guide\'s phone.'**
+  String get checkInScanHint;
+
+  /// While the scanned code is sent
+  ///
+  /// In en, this message translates to:
+  /// **'Checking you in…'**
+  String get checkInSending;
+
+  /// Title once checking in worked
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re checked in'**
+  String get checkInDone;
+
+  /// Where and when the customer checked in on a tour
+  ///
+  /// In en, this message translates to:
+  /// **'{stop}, {time}'**
+  String checkInDoneAt(String stop, String time);
+
+  /// Once a hotel has checked the customer in
+  ///
+  /// In en, this message translates to:
+  /// **'Enjoy your stay.'**
+  String get checkInDoneStay;
+
+  /// Title when checking in did not work; the reason is under it
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re not checked in'**
+  String get checkInFailed;
+
+  /// Button that opens the camera for another code
+  ///
+  /// In en, this message translates to:
+  /// **'Scan again'**
+  String get checkInScanAgain;
+
+  /// Button that leaves check-in
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the booking'**
+  String get checkInBack;
+
+  /// Read by a screen reader for the QR code
+  ///
+  /// In en, this message translates to:
+  /// **'Your check-in code'**
+  String get checkInCodeLabel;
+
+  /// Under the QR code of a booking
+  ///
+  /// In en, this message translates to:
+  /// **'Show this code at the front desk when you arrive.'**
+  String get checkInShowHint;
+
+  /// When the customer has not allowed the camera
+  ///
+  /// In en, this message translates to:
+  /// **'The app needs the camera to scan the code. If your phone doesn\'t ask, allow the camera for this app in your phone\'s settings, then try again.'**
+  String get checkInCameraDenied;
+
+  /// When the camera cannot start
+  ///
+  /// In en, this message translates to:
+  /// **'The camera didn\'t start. Close other apps that use it, then try again.'**
+  String get checkInCameraFailed;
+
+  /// Small line above 'Android' on the landing page's app button, while the app is not out yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon on'**
+  String get landingAppComingSoon;
+
+  /// Small line above 'Android' on the landing page's app button, once the app can be downloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Download for'**
+  String get landingAppDownload;
+
+  /// The phone system the app is for. Do not translate.
+  ///
+  /// In en, this message translates to:
+  /// **'Android'**
+  String get landingAndroid;
+
+  /// Shown when a visitor taps the app button before the app is out.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon. The app isn\'t out yet.'**
+  String get landingAppNotOutYet;
+
+  /// Screen reader label of the app button while the app is not out yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Android app: coming soon'**
+  String get landingAppComingSoonLabel;
+
+  /// Notice over the tabs when a newer version can be downloaded
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} of the app is out.'**
+  String updateReady(String version);
+
+  /// Button that hides the new version notice until the next start
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get updateLater;
+
+  /// Button that opens the page of the new version
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get updateDownload;
+
+  /// When the page of the new version cannot be opened
+  ///
+  /// In en, this message translates to:
+  /// **'The download page didn\'t open. Try again.'**
+  String get updateFailed;
 }
 
 class _AppLocalizationsDelegate

@@ -3,6 +3,7 @@ import 'package:dgte_degrees/core/app_config/feature.dart';
 import 'package:dgte_degrees/features/bookings/data/booking.dart';
 import 'package:dgte_degrees/features/bookings/data/booking_payment.dart';
 import 'package:dgte_degrees/features/bookings/data/booking_status.dart';
+import 'package:dgte_degrees/features/bookings/presentation/booked_listings.dart';
 import 'package:dgte_degrees/features/bookings/presentation/booking_banner.dart';
 import 'package:dgte_degrees/features/bookings/presentation/booking_help.dart';
 import 'package:dgte_degrees/features/bookings/presentation/booking_lines.dart';
@@ -10,6 +11,7 @@ import 'package:dgte_degrees/features/bookings/presentation/booking_payments.dar
 import 'package:dgte_degrees/features/bookings/presentation/booking_refunds.dart';
 import 'package:dgte_degrees/features/bookings/presentation/booking_standing.dart';
 import 'package:dgte_degrees/features/bookings/presentation/cancel_booking_dialog.dart';
+import 'package:dgte_degrees/features/bookings/presentation/check_in_buttons.dart';
 import 'package:dgte_degrees/features/bookings/presentation/pay_panel.dart';
 import 'package:dgte_degrees/features/bookings/presentation/pay_state.dart';
 import 'package:dgte_degrees/features/bookings/presentation/review_button.dart';
@@ -100,10 +102,15 @@ class BookingDetails extends ConsumerWidget {
                     ),
                   ),
                 ],
+                if (CheckInButtons.isNeeded(ref, booking)) ...[
+                  const SizedBox(height: 16),
+                  CheckInButtons(booking: booking),
+                ],
                 ListingSection(
                   title: l10n.bookingWhat,
                   child: BookingLines(booking: booking),
                 ),
+                BookedListings(booking: booking),
                 BookingPayments(payments: payments, onRetry: onReloadPayments),
                 if (booking.refunds.isNotEmpty)
                   BookingRefunds(refunds: booking.refunds),

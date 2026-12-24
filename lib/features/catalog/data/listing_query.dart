@@ -6,8 +6,9 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'listing_query.freezed.dart';
 
 /// What to ask `GET listings` for (docs/API.md, *Catalog*). Prices are in minor units
-/// (centavos). [locality], [departsFrom] and [departsTo] narrow tours only: a stay or a visa
-/// has no stops and no departure.
+/// (centavos). [search] is part of a listing's name or of a place a tour stops at. [locality],
+/// [departsFrom] and [departsTo] narrow tours only: a stay or a visa has no stops and no
+/// departure.
 @freezed
 abstract class ListingQuery with _$ListingQuery {
   const factory ListingQuery({
@@ -15,12 +16,16 @@ abstract class ListingQuery with _$ListingQuery {
     @Default(ListingSort.newest) ListingSort sort,
     int? minPrice,
     int? maxPrice,
+    String? search,
     String? locality,
     CalendarDate? departsFrom,
     CalendarDate? departsTo,
   }) = _ListingQuery;
 
   const ListingQuery._();
+
+  /// The most characters of [search] the API takes.
+  static const int maxSearch = 100;
 
   /// Whether [type] can have stops and departures: tours, or no type chosen.
   bool get coversTours => type == null || type == ListingType.tour;
@@ -52,8 +57,9 @@ abstract class ListingQuery with _$ListingQuery {
     locality: place,
   );
 
-  /// This query with its type and order, and no filter.
-  ListingQuery withoutFilters() => ListingQuery(type: type, sort: sort);
+  /// This query with its type, order and words, and no filter.
+  ListingQuery withoutFilters() =>
+      ListingQuery(type: type, sort: sort, search: search);
 
   /// The query parameters the API takes, only those that are set.
   Map<String, Object?> toParameters() => {
@@ -61,6 +67,7 @@ abstract class ListingQuery with _$ListingQuery {
     'sort': sort.apiName,
     'min_price': ?minPrice,
     'max_price': ?maxPrice,
+    'search': ?search,
     'locality': ?locality,
     'from': ?departsFrom?.toJson(),
     'to': ?departsTo?.toJson(),

@@ -4,6 +4,7 @@ import 'package:dgte_degrees/features/bookings/presentation/booking_text.dart';
 import 'package:dgte_degrees/features/bookings/presentation/star_picker.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:dgte_degrees/shared/forms/app_text_field.dart';
+import 'package:dgte_degrees/shared/forms/form_check.dart';
 import 'package:dgte_degrees/shared/forms/form_failure.dart';
 import 'package:dgte_degrees/shared/forms/form_page.dart';
 import 'package:dgte_degrees/shared/forms/form_submission.dart';
@@ -31,9 +32,15 @@ class _ReviewFormState extends ConsumerState<ReviewForm>
   final _title = TextEditingController();
   final _content = TextEditingController();
   int? _rating;
+  late String? _listing = _choices.length == 1 ? _choices.keys.single : null;
+
+  /// Whether the customer has tried to send it.
+  bool _tried = false;
+
+  Map<String, String> get _choices => widget.booking.reviewChoices;
 
   @override
-  Set<String> get fieldNames => const {'rating', 'title', 'content'};
+  Set<String> get fieldNames => const {'rating', 'title', 'content', 'listing'};
 
   @override
   void dispose() {
@@ -44,12 +51,14 @@ class _ReviewFormState extends ConsumerState<ReviewForm>
 
   Future<void> _send() async {
     String? listing;
+    setState(() => _tried = true);
     await submit(
       () async => listing = await ref
           .read(bookingsRepositoryProvider)
           .review(
             widget.booking.reference,
             rating: _rating!,
+            listing: _listing,
             title: _title.text.trim(),
             content: _content.text.trim(),
           ),
@@ -70,7 +79,10 @@ class _ReviewFormState extends ConsumerState<ReviewForm>
         showNotice: true,
         children: [
           Text(
-            bookingTitle(widget.booking, l10n),
+            // One left on sale is the only one it can be about.
+            _choices.length == 1
+                ? _choices.values.single
+                : bookingTitle(widget.booking, l10n),
             textAlign: TextAlign.center,
             style: text.titleMedium,
           ),
@@ -82,6 +94,32 @@ class _ReviewFormState extends ConsumerState<ReviewForm>
               textAlign: TextAlign.center,
               style: text.headlineSmall,
             ),
+          ),
+          if (_choices.length > 1) ...[
+            const SizedBox(height: 12),
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 8,
+              children: [
+                for (final MapEntry(key: slug, value: name) in _choices.entries)
+                  ChoiceChip(
+                    label: Text(name),
+                    selected: slug == _listing,
+                    onSelected: (_) {
+                      edited('listing');
+                      setState(() => _listing = slug);
+                    },
+                  ),
+              ],
+            ),
+          ],
+          FormCheck(
+            live: _tried,
+            check: () =>
+                serverError('listing') ??
+                (_choices.length > 1 && _listing == null
+                    ? l10n.reviewWhichRequired
+                    : null),
           ),
           const SizedBox(height: 12),
           StarPicker(form: this, onPicked: (stars) => _rating = stars),

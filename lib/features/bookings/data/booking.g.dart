@@ -36,6 +36,7 @@ _Booking _$BookingFromJson(Map<String, dynamic> json) => $checkedCreate(
           unknownValue: FulfilmentStatus.unknown,
         ),
       ),
+      reviewed: $checkedConvert('reviewed', (v) => v as bool? ?? false),
       rejectionReason: $checkedConvert('rejection_reason', (v) => v as String?),
       total: $checkedConvert(
         'total',
@@ -97,6 +98,7 @@ Map<String, dynamic> _$BookingToJson(_Booking instance) => <String, dynamic>{
   'status': _$BookingStatusEnumMap[instance.status]!,
   'payment_status': _$BookingPaymentStatusEnumMap[instance.paymentStatus]!,
   'fulfilment_status': _$FulfilmentStatusEnumMap[instance.fulfilmentStatus]!,
+  'reviewed': instance.reviewed,
   'rejection_reason': instance.rejectionReason,
   'total': instance.total.toJson(),
   'amount_paid': instance.amountPaid.toJson(),

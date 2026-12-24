@@ -3,6 +3,7 @@
   "status": "pending",
   "payment_status": "unpaid",
   "fulfilment_status": "not_started",
+  "reviewed": false,
   "rejection_reason": null,
   "total": { "amount_minor": 99800, "currency": "PHP", "formatted": "₱998.00" },
   "amount_paid": { "amount_minor": 0, "currency": "PHP", "formatted": "₱0.00" },
@@ -14,8 +15,9 @@
   "created_at": "2026-12-12T01:00:00+00:00",
   "lines": [
     {
-      "option_id": 31, "listing_name": "Apo Island Day Trip", "option_name": "Solo", "type": "tour",
-      "quantity": 2, "nights": null, "starts_on": null, "ends_on": null, "adults": null, "kids": null,
+      "option_id": 31, "listing_name": "Apo Island Day Trip", "listing_slug": "apo-island",
+      "image_url": "https://…/apo.jpg", "option_name": "Solo", "type": "tour",
+      "quantity": 2, "nights": null, "starts_on": "2027-03-10", "ends_on": "2027-03-13", "adults": 2, "kids": 0,
       "unit_price": { "amount_minor": 49900, "currency": "PHP", "formatted": "₱499.00" },
       "line_total": { "amount_minor": 99800, "currency": "PHP", "formatted": "₱998.00" }
     }

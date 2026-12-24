@@ -15,6 +15,7 @@ void main() {
       sort: ListingSort.priceHigh,
       minPrice: 100000,
       maxPrice: 119900,
+      search: 'apo',
       locality: 'PH',
       departsFrom: CalendarDate.parse('2027-01-10'),
       departsTo: CalendarDate.parse('2027-02-01'),
@@ -25,6 +26,7 @@ void main() {
       'sort': '-price',
       'min_price': 100000,
       'max_price': 119900,
+      'search': 'apo',
       'locality': 'PH',
       'from': '2027-01-10',
       'to': '2027-02-01',
@@ -69,6 +71,14 @@ void main() {
     );
     expect(tours.withType(ListingType.tour).locality, 'PH');
     expect(tours.withType(null).type, isNull);
+  });
+
+  test('the words looked for stay with any type, and are no filter', () {
+    const query = ListingQuery(search: 'palwa', minPrice: 5);
+
+    expect(query.withType(ListingType.hotel).search, 'palwa');
+    expect(query.filterCount, 1);
+    expect(query.withoutFilters(), const ListingQuery(search: 'palwa'));
   });
 
   test('departure sorting goes when the type has no departures', () {

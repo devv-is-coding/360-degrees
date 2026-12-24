@@ -2,8 +2,8 @@ import 'package:dgte_degrees/app/router/app_route.dart';
 import 'package:dgte_degrees/core/auth/session_state.dart';
 import 'package:dgte_degrees/features/bookings/data/booking.dart';
 import 'package:dgte_degrees/features/bookings/presentation/booking_provider.dart';
+import 'package:dgte_degrees/features/bookings/presentation/bookings_controller.dart';
 import 'package:dgte_degrees/features/bookings/presentation/review_form.dart';
-import 'package:dgte_degrees/features/bookings/presentation/reviewed_bookings.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_provider.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:dgte_degrees/shared/widgets/async_value_view.dart';
@@ -43,8 +43,13 @@ class _ReviewState extends ConsumerState<_Review> {
 
   void _sent(String listing) {
     final l10n = AppLocalizations.of(context);
-    ref.read(reviewedBookingsProvider.notifier).add(widget.reference);
-    ref.invalidate(listingProvider(listing));
+    final bookings = bookingsControllerProvider(widget.session);
+    if (_booking case final booking? when ref.read(bookings.exists)) {
+      ref.read(bookings.notifier).replace(booking.copyWith(reviewed: true));
+    }
+    ref
+      ..invalidate(bookingProvider(widget.session, widget.reference))
+      ..invalidate(listingProvider(listing));
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(l10n.reviewSent)));
     context.go(AppRoute.bookingPath(widget.reference));

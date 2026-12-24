@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:dgte_degrees/app/theme/app_component_themes.dart';
 import 'package:dgte_degrees/features/bookings/data/booking_line_request.dart';
 import 'package:dgte_degrees/features/bookings/presentation/booking_draft.dart';
+import 'package:dgte_degrees/features/bookings/presentation/day_button.dart';
 import 'package:dgte_degrees/features/bookings/presentation/question_field.dart';
 import 'package:dgte_degrees/features/catalog/data/listing.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_option.dart';
@@ -130,9 +131,20 @@ class OptionPicker extends StatelessWidget {
                   ),
                 ],
               ],
+              if (BookingDraft.needsDay(listing, option)) ...[
+                const SizedBox(height: 16),
+                DayButton(
+                  day: draft.day(id),
+                  onPicked: (day) => _change(draft.withDay(id, day)),
+                ),
+              ],
               FormCheck(
                 live: live,
                 check: () {
+                  if (BookingDraft.needsDay(listing, option) &&
+                      draft.day(id) == null) {
+                    return l10n.bookDayRequired;
+                  }
                   final errors = {
                     for (final field in fields)
                       ?form.serverError(nameOf(field)),

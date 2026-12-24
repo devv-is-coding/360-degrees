@@ -16,4 +16,12 @@ void main() {
     expect(facts, contains('"opening_hours":"8 to 5"'));
     expect('You are the assistant'.allMatches(facts), hasLength(1));
   });
+
+  test('the model to ask is no fact', () {
+    final facts = AssistantFacts.fromJson(
+      fixture('assistant_context.json')! as Map<String, Object?>,
+    );
+    expect(facts.model, 'gemini-3.5-flash-lite');
+    expect(facts.instructions, isNot(contains('gemini')));
+  });
 }

@@ -17,10 +17,18 @@ void main() {
   late FakeApi api;
   late ProviderContainer container;
 
+  Map<String, Object?> line([Map<String, Object?> changes = const {}]) => {
+    ...(booking()['lines']! as List<Object?>).single! as Map<String, Object?>,
+    'starts_on': '2026-12-01',
+    'ends_on': '2026-12-03',
+    ...changes,
+  };
+
   final past = {
     'status': 'approved',
     'fulfilment_status': 'completed',
     ...money(99800, paid: 99800),
+    'lines': [line()],
   };
 
   void answer(Map<String, Object?> changes) => api
@@ -84,6 +92,10 @@ void main() {
   testWidgets('a past booking leads to the form, which sends stars and words', (
     tester,
   ) async {
+    api.on('GET', _path, [
+      bookingReply(past),
+      bookingReply({...past, 'reviewed': true}),
+    ]);
     await open(tester, '/bookings');
     await tester.tap(find.textContaining('Past'));
     await tester.pumpAndSettle();
@@ -115,6 +127,44 @@ void main() {
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     expect(leave, findsNothing);
+  });
+
+  testWidgets('one reviewed on another phone is not asked about', (
+    tester,
+  ) async {
+    answer({...past, 'reviewed': true});
+    await open(tester, '/$_path');
+    expect(find.text('Apo Island Day Trip'), findsWidgets);
+    expect(leave, findsNothing);
+  });
+
+  testWidgets('a booking of several listings asks which one', (tester) async {
+    answer({
+      ...past,
+      'lines': [
+        line(),
+        line({
+          'listing_name': 'Hotel Palwa',
+          'listing_slug': 'hotel-palwa',
+          'type': 'hotel',
+        }),
+      ],
+    });
+    await open(tester, '/$_path/review');
+    await tester.tap(find.byTooltip('5 stars'));
+    await tester.tap(post);
+    await tester.pumpAndSettle();
+    expect(find.text('Choose which one to review.'), findsOneWidget);
+    expect(sent(), isEmpty);
+
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Hotel Palwa'));
+    await tester.pumpAndSettle();
+    expect(find.text('Choose which one to review.'), findsNothing);
+    await tester.tap(post);
+    await tester.pumpAndSettle();
+    expect(sent(), [
+      {'rating': 5, 'listing': 'hotel-palwa'},
+    ]);
   });
 
   testWidgets('stars come first, words may stay empty', (tester) async {
@@ -184,13 +234,11 @@ void main() {
   });
 
   testWidgets('a stay still to come is not asked about', (tester) async {
-    final line =
-        (booking()['lines']! as List<Object?>).single! as Map<String, Object?>;
     answer({
       ...past,
       'fulfilment_status': 'not_started',
       'lines': [
-        {...line, 'starts_on': '2027-01-05', 'ends_on': '2027-01-07'},
+        line({'starts_on': '2027-01-05', 'ends_on': '2027-01-07'}),
       ],
     });
     await open(tester, '/$_path');

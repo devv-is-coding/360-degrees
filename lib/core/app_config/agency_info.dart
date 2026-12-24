@@ -5,6 +5,7 @@ part 'agency_info.freezed.dart';
 part 'agency_info.g.dart';
 
 /// `app-config`'s `agency`. Show [notice] when [readOnly]: nothing can be changed then.
+/// [openedYear] is null when not set.
 @freezed
 abstract class AgencyInfo with _$AgencyInfo {
   const factory AgencyInfo({
@@ -13,6 +14,7 @@ abstract class AgencyInfo with _$AgencyInfo {
     required AgencyStatus status,
     required bool readOnly,
     required String? notice,
+    int? openedYear,
   }) = _AgencyInfo;
 
   factory AgencyInfo.fromJson(Map<String, Object?> json) =>

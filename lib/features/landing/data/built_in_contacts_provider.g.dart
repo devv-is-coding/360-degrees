@@ -8,24 +8,21 @@ part of 'built_in_contacts_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The agency's Messenger link, office address and opening hours, until app-config sends them
-/// (`frontend_needs.md`). Not set yet: fill them in from the agency's real details, never
-/// placeholders.
+/// Contact details built into the page, for what the agency has not set in app-config, which
+/// wins. None now: only the agency's real details may go here, never placeholders.
 
 @ProviderFor(builtInContacts)
 final builtInContactsProvider = BuiltInContactsProvider._();
 
-/// The agency's Messenger link, office address and opening hours, until app-config sends them
-/// (`frontend_needs.md`). Not set yet: fill them in from the agency's real details, never
-/// placeholders.
+/// Contact details built into the page, for what the agency has not set in app-config, which
+/// wins. None now: only the agency's real details may go here, never placeholders.
 
 final class BuiltInContactsProvider
     extends
         $FunctionalProvider<LandingContacts, LandingContacts, LandingContacts>
     with $Provider<LandingContacts> {
-  /// The agency's Messenger link, office address and opening hours, until app-config sends them
-  /// (`frontend_needs.md`). Not set yet: fill them in from the agency's real details, never
-  /// placeholders.
+  /// Contact details built into the page, for what the agency has not set in app-config, which
+  /// wins. None now: only the agency's real details may go here, never placeholders.
   BuiltInContactsProvider._()
     : super(
         from: null,

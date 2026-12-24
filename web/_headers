@@ -7,6 +7,10 @@
   Cross-Origin-Embedder-Policy: credentialless
   X-Content-Type-Options: nosniff
 
+# The app asks here for its latest version, so an old answer must not stay around.
+/app-version.json
+  Cache-Control: no-cache
+
 # Fonts and the built-in logo hardly ever change: keep them for a week. The program's own files
 # keep Cloudflare's default (check for a new version on every visit), so a deploy shows at once.
 /assets/assets/*
