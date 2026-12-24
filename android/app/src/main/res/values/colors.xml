@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#FDF288</color>
+    <!-- The paper of the app's light theme (AppPalette), until Flutter draws. -->
+    <color name="launch_background">#F8F6F1</color>
+</resources>

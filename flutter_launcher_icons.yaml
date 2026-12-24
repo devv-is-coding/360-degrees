@@ -1,9 +1,12 @@
-# Web icons and favicon from the 360 Degrees logo: `dart run flutter_launcher_icons`.
-# Android and iOS launcher icons are not generated here yet (a separate decision).
+# The app and web icons from the 360 Degrees logo: `dart run flutter_launcher_icons`.
 flutter_launcher_icons:
-  android: false
-  ios: false
   image_path: "assets/branding/logo_source.png"
+  android: true
+  # Android cuts the icon to the phone's own shape. The default inset of 16% leaves the whole
+  # circle of the logo inside that shape, with its sun yellow around it.
+  adaptive_icon_foreground: "assets/branding/logo_source.png"
+  adaptive_icon_background: "#FDF288"
+  ios: true
   web:
     generate: true
     image_path: "assets/branding/logo_source.png"
