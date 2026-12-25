@@ -13,13 +13,14 @@ on:
       - 'lib/**'
       - 'test/**'
       - 'integration_test/**'
-      - 'assets/**'
+      - 'agencies/**'
+      - 'tool/agency.dart'
+      - 'tool/agency/**'
       - 'l10n.yaml'
       - 'pubspec.yaml'
       - 'pubspec.lock'
       - 'analysis_options.yaml'
       - 'build.yaml'
-      - 'flutter_launcher_icons.yaml'
       - 'android/**'
       - 'ios/**'
       - 'web/**'
@@ -31,13 +32,14 @@ on:
       - 'lib/**'
       - 'test/**'
       - 'integration_test/**'
-      - 'assets/**'
+      - 'agencies/**'
+      - 'tool/agency.dart'
+      - 'tool/agency/**'
       - 'l10n.yaml'
       - 'pubspec.yaml'
       - 'pubspec.lock'
       - 'analysis_options.yaml'
       - 'build.yaml'
-      - 'flutter_launcher_icons.yaml'
       - 'android/**'
       - 'ios/**'
       - 'web/**'
@@ -57,8 +59,6 @@ env:
   # Keep in step with the Flutter version used locally (flutter --version).
   FLUTTER_VERSION: '3.50.3'
   FLUTTER_CHANNEL: stable
-  # The agency the web landing page reads (app-config and listings), over HTTPS.
-  LANDING_AGENCY_DOMAIN: 360degrees.devv-travels.world
 
 jobs:
   checks:
@@ -129,9 +129,15 @@ jobs:
             build/app/outputs/bundle/release/*.aab
           retention-days: 7
 
+  # One landing page for each agency whose page is online. To add one: its folder's name here and
+  # in deploy-landing below (agencies/README.md).
   build-web:
     name: Build web
     needs: checks
+    strategy:
+      fail-fast: false
+      matrix:
+        agency: [dumaguete]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -151,34 +157,47 @@ jobs:
       # browsers without WasmGC.
       # Only the build that gets deployed has the app key (repository secret CUSTOMER_API_KEY,
       # README.md). Passed through env, never inlined, so its value can't run as shell code.
+      # The others name the agency's address, so they show the page without listings instead of
+      # the screen of a build without its settings.
       - name: Build the landing page
         env:
+          AGENCY: ${{ matrix.agency }}
           CUSTOMER_API_KEY: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.CUSTOMER_API_KEY || '' }}
         run: |
           if [ "$GITHUB_REF" = refs/heads/main ] && [ -z "$CUSTOMER_API_KEY" ]; then
             echo "::warning title=No app key::Add the CUSTOMER_API_KEY repository secret: the live API refuses requests without it, so this build shows no listings."
           fi
+          dart run tool/agency.dart use "$AGENCY"
           flutter build web --release --wasm \
             -t lib/main_landing.dart \
-            --dart-define=AGENCY_DOMAIN="$LANDING_AGENCY_DOMAIN" \
+            --dart-define=AGENCY_DOMAIN="$(dart run tool/agency.dart show api_domain)" \
             --dart-define=CUSTOMER_API_KEY="$CUSTOMER_API_KEY"
+          # Where deploy-landing publishes it.
+          dart run tool/agency.dart show landing.pages_project > build/pages-project
 
       - name: Upload web build
         uses: actions/upload-artifact@v4
         with:
-          name: web-release
-          path: build/web
+          name: web-release-${{ matrix.agency }}
+          path: |
+            build/web
+            build/pages-project
           retention-days: 7
 
-  # Publishes the landing page to Cloudflare Pages (free plan) on every push to main.
+  # Publishes each agency's landing page to its Cloudflare Pages project (free plan) on every push
+  # to main.
   # Needs the repository secrets CLOUDFLARE_API_TOKEN (permission: Cloudflare Pages, Edit)
-  # and CLOUDFLARE_ACCOUNT_ID, and the Pages project 360-degrees-travel (README.md, Landing page).
+  # and CLOUDFLARE_ACCOUNT_ID, and the agency's Pages project (README.md, The web landing page).
   # Also needs CUSTOMER_API_KEY: a page built without it shows no listings, and must not replace
   # the live one. Without all three secrets it skips with a warning instead of failing.
   deploy-landing:
     name: Deploy landing page
     needs: build-web
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        agency: [dumaguete]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -204,8 +223,13 @@ jobs:
         if: steps.secrets.outputs.ready == 'true'
         uses: actions/download-artifact@v8
         with:
-          name: web-release
-          path: build/web
+          name: web-release-${{ matrix.agency }}
+          path: build
+
+      - name: Read which Pages project is this agency's
+        if: steps.secrets.outputs.ready == 'true'
+        id: pages
+        run: echo "project=$(tr -cd 'a-z0-9-' < build/pages-project)" >> "$GITHUB_OUTPUT"
 
       - name: Deploy to Cloudflare Pages
         if: steps.secrets.outputs.ready == 'true'
@@ -213,7 +237,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy build/web --project-name=360-degrees-travel --branch=main
+          command: pages deploy build/web --project-name=${{ steps.pages.outputs.project }} --branch=main
 
   build-ios:
     name: Build iOS (no code signing)
