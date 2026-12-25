@@ -1,4 +1,4 @@
-import 'package:dgte_degrees/app/theme/app_component_themes.dart';
+import 'package:dgte_degrees/app/theme/agency_look.dart';
 import 'package:dgte_degrees/core/time/calendar_date.dart';
 import 'package:dgte_degrees/core/time/today_provider.dart';
 import 'package:dgte_degrees/features/catalog/data/catalog_repository.dart';

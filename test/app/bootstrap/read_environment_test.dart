@@ -15,12 +15,12 @@ void main() {
     expect(read.problem, isNull);
   });
 
-  test('a build without AGENCY_DOMAIN gives a problem, not a throw', () {
+  test('a build without its settings gives a problem, not a throw', () {
     // Tests run without --dart-defines: the same as opening a debug build from its icon.
     final read = readEnvironment(AppEnvironment.fromDefines);
 
     expect(read.environment, isNull);
-    expect(read.problem, contains('AGENCY_DOMAIN is not set'));
+    expect(read.problem, contains('CUSTOMER_API_KEY is not set'));
   });
 
   test('a malformed setting gives a problem, not a throw', () {

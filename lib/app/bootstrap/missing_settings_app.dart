@@ -1,5 +1,6 @@
 import 'package:dgte_degrees/app/theme/app_theme.dart';
 import 'package:dgte_degrees/core/app_config/built_in_branding.dart';
+import 'package:dgte_degrees/l10n/agency_localizations.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -17,7 +18,7 @@ class MissingSettingsApp extends StatelessWidget {
     return MaterialApp(
       theme: buildAppTheme(builtInBranding, Brightness.light),
       darkTheme: buildAppTheme(builtInBranding, Brightness.dark),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: agencyLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: _MissingSettingsScreen(detail: detail),
     );

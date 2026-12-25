@@ -14,10 +14,10 @@ void main() {
 
   testWidgets('shows the detail when given one', (tester) async {
     await tester.pumpWidget(
-      const MissingSettingsApp(detail: 'AGENCY_DOMAIN is not set'),
+      const MissingSettingsApp(detail: 'CUSTOMER_API_KEY is not set'),
     );
 
-    expect(find.text('AGENCY_DOMAIN is not set'), findsOneWidget);
+    expect(find.text('CUSTOMER_API_KEY is not set'), findsOneWidget);
   });
 
   testWidgets('long text at a large text size scrolls instead of overflowing', (

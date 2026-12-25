@@ -10,9 +10,6 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => '360 Degrees';
-
-  @override
   String get tabExplore => 'Explore';
 
   @override
@@ -46,7 +43,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get missingSettingsBody =>
-      'It doesn\'t know which agency to connect to. Start it with flutter run and the --dart-define values in README.md.';
+      'It was made without the key its agency\'s service asks for. Start it with flutter run and the --dart-define values in README.md.';
 
   @override
   String get landingGetTheApp => 'Get the app';
@@ -177,7 +174,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String landingHeroBody(String agencyName) {
-    return 'Beautiful places, brilliant people, and one easy way to book them. $agencyName, your travel agency in Dumaguete City, is bringing its tours, hotel stays and visa services to an app.';
+    return 'Beautiful places, brilliant people, and one easy way to book them. $agencyName is bringing its tours, hotel stays and visa services to an app.';
   }
 
   @override
@@ -1822,4 +1819,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateFailed => 'The download page didn\'t open. Try again.';
+
+  @override
+  String get landingWonderMark => '';
 }

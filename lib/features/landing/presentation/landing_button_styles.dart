@@ -1,3 +1,4 @@
+import 'package:dgte_degrees/app/theme/agency_look.dart';
 import 'package:dgte_degrees/app/theme/app_palette.dart';
 import 'package:dgte_degrees/app/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,7 +8,7 @@ bool _lit(Set<WidgetState> states) =>
     states.contains(WidgetState.hovered) ||
     states.contains(WidgetState.focused);
 
-/// The page's dark pill: navy, turning the agency's colour under the mouse. [elevation] is its
+/// The page's dark button: navy, turning the agency's colour under the mouse. [elevation] is its
 /// shadow at rest; it deepens on hover.
 ButtonStyle landingPillStyle(
   BuildContext context, {
@@ -22,6 +23,7 @@ ButtonStyle landingPillStyle(
     minimumSize: minimumSize,
     padding: padding,
     textStyle: textStyle,
+    shape: appButtonShape,
     shadowColor: palette.ink.withValues(alpha: 0.35),
   ).copyWith(
     backgroundColor: WidgetStateProperty.resolveWith(
@@ -40,12 +42,13 @@ ButtonStyle landingPillStyle(
   );
 }
 
-/// The page's outlined pill: navy on paper, filling with navy under the mouse.
+/// The page's outlined button: navy on paper, filling with navy under the mouse.
 ButtonStyle landingOutlineStyle(BuildContext context) {
   final palette = AppPalette.of(context);
   return OutlinedButton.styleFrom(
     minimumSize: const Size(48, 52),
     side: BorderSide(color: palette.ink),
+    shape: appButtonShape,
   ).copyWith(
     side: WidgetStatePropertyAll(BorderSide(color: palette.ink)),
     backgroundColor: WidgetStateProperty.resolveWith(

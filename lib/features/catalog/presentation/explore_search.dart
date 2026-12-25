@@ -1,3 +1,4 @@
+import 'package:dgte_degrees/app/theme/agency_look.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_query.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:flutter/services.dart';
@@ -56,7 +57,9 @@ class _ExploreSearchState extends State<ExploreSearch> {
     final filters = widget.query.filterCount;
     return Material(
       color: scheme.surfaceContainerLow,
-      shape: StadiumBorder(side: BorderSide(color: scheme.outlineVariant)),
+      shape: appButtonShape.copyWith(
+        side: BorderSide(color: scheme.outlineVariant),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(4),
         child: Row(

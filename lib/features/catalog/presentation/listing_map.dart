@@ -1,4 +1,6 @@
+import 'package:dgte_degrees/app/theme/agency_look.dart';
 import 'package:dgte_degrees/app/theme/app_palette.dart';
+import 'package:dgte_degrees/core/agency/current_agency.dart';
 import 'package:dgte_degrees/core/links/link_launcher_provider.dart';
 import 'package:dgte_degrees/features/catalog/data/map_stop.dart';
 import 'package:dgte_degrees/features/catalog/presentation/map_hold_notification.dart';
@@ -30,7 +32,7 @@ class _ListingMapState extends ConsumerState<ListingMap> {
   );
 
   /// Tells OpenStreetMap which app is asking, as its tile rules require.
-  static const String _appId = 'world.devvtravels.dumaguete';
+  static final String _appId = currentAgency.appId;
 
   static const double _height = 260;
 
@@ -80,7 +82,7 @@ class _ListingMapState extends ConsumerState<ListingMap> {
     final l10n = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
     final map = ClipRRect(
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(appCardRadius),
       child: SizedBox(
         height: _height,
         child: Listener(
@@ -137,7 +139,9 @@ class _ListingMapState extends ConsumerState<ListingMap> {
                             child: DecoratedBox(
                               decoration: BoxDecoration(
                                 color: scheme.primary,
-                                borderRadius: BorderRadius.circular(14),
+                                borderRadius: BorderRadius.circular(
+                                  appFieldRadius,
+                                ),
                                 border: Border.all(
                                   color: scheme.onPrimary,
                                   width: 2,

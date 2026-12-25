@@ -1,3 +1,4 @@
+import 'package:dgte_degrees/core/agency/current_agency.dart';
 import 'package:dgte_degrees/features/app_update/data/app_release.dart';
 import 'package:dio/dio.dart';
 
@@ -8,9 +9,9 @@ class AppReleaseSource {
 
   final Dio _dio;
 
-  /// The landing page (README.md, *The web landing page*).
+  /// The agency's landing page (README.md, *The web landing page*).
   static final Uri address = Uri.parse(
-    'https://360-degrees.devv-travels.world/app-version.json',
+    '${currentAgency.landingAddress}/app-version.json',
   );
 
   /// Null when there is none, or no answer: nothing to bother the customer with.

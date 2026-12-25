@@ -1,5 +1,5 @@
 name: dgte_degrees
-description: "Customer app of 360 Degrees Travel & Tours, Dumaguete."
+description: "The customer app and landing page of a travel agency, one build for each agency."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -97,29 +97,31 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
-  # The landing page fonts' licences (SIL OFL 1.1), shown with the app's other licences.
+  # The agency's own logo and fonts. `dart run tool/agency.dart use <agency>` puts the agency's
+  # folder in these paths: agencies/README.md.
   assets:
-    - assets/fonts/DMSans-OFL.txt
-    - assets/fonts/Fraunces-OFL.txt
-    # The agency logo shown when app-config has none, or cannot load.
-    - assets/branding/logo.jpg
-    # The logo at the size the landing page shows it large.
-    - assets/branding/logo_large.jpg
+    # The logo shown when the console has none, or cannot be reached; then at the size the
+    # landing page shows it large.
+    - agencies/dumaguete/logo.jpg
+    - agencies/dumaguete/logo_large.jpg
+    # The fonts' licences, shown with the app's other licences.
+    - agencies/dumaguete/fonts/text-license.txt
+    - agencies/dumaguete/fonts/accent-license.txt
 
-  # The web landing page's type: DM Sans for text and headings, Fraunces for the accent words.
-  # Static weights cut to Latin (about 30 KB each), to keep the first load small.
+  # Text and headings, then the accent words. Static weights cut to Latin (about 30 KB each), to
+  # keep the landing page's first load small.
   fonts:
-    - family: DM Sans
+    - family: AgencyText
       fonts:
-        - asset: assets/fonts/DMSans-Regular.ttf
+        - asset: agencies/dumaguete/fonts/text-400.ttf
           weight: 400
-        - asset: assets/fonts/DMSans-Medium.ttf
+        - asset: agencies/dumaguete/fonts/text-500.ttf
           weight: 500
-        - asset: assets/fonts/DMSans-SemiBold.ttf
+        - asset: agencies/dumaguete/fonts/text-600.ttf
           weight: 600
-        - asset: assets/fonts/DMSans-Bold.ttf
+        - asset: agencies/dumaguete/fonts/text-700.ttf
           weight: 700
-    - family: Fraunces
+    - family: AgencyAccent
       fonts:
-        - asset: assets/fonts/Fraunces-SemiBold.ttf
+        - asset: agencies/dumaguete/fonts/accent-600.ttf
           weight: 600

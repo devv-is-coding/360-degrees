@@ -1,3 +1,4 @@
+import 'package:dgte_degrees/core/agency/current_agency.dart';
 import 'package:dgte_degrees/core/app_config/app_config.dart';
 import 'package:dgte_degrees/core/app_config/app_config_provider.dart';
 import 'package:dgte_degrees/core/links/link_launcher_provider.dart';
@@ -28,6 +29,7 @@ import 'package:dgte_degrees/features/landing/presentation/logo_orbit.dart';
 import 'package:dgte_degrees/features/landing/presentation/scroll_reveal.dart';
 import 'package:dgte_degrees/features/landing/presentation/trip_card.dart';
 import 'package:dgte_degrees/features/landing/presentation/trips_section.dart';
+import 'package:dgte_degrees/l10n/agency_texts_en.dart';
 import 'package:dgte_degrees/shared/widgets/agency_logo.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
@@ -172,7 +174,7 @@ void main() {
 
     expect(find.text('Dumaguete Tours'), findsWidgets);
     expect(
-      find.textContaining('Dumaguete Tours, your travel agency'),
+      find.text(AgencyTextsEn().landingHeroBody('Dumaguete Tours')),
       findsOneWidget,
     );
     expect(_heading('See the world'), findsOneWidget);
@@ -187,7 +189,7 @@ void main() {
           throw const ApiUnexpected(status: 500, message: 'Server Error'),
     );
 
-    expect(find.text('360 Degrees Travel & Tours'), findsWidgets);
+    expect(find.text(currentAgency.name), findsWidgets);
     expect(_heading('See the world'), findsOneWidget);
     expect(find.text('Browse every trip'), findsOneWidget);
     expect(find.text('Book in minutes'), findsOneWidget);
@@ -201,7 +203,7 @@ void main() {
     expect(find.byType(ListingPhoto), findsNothing);
     expect(listingsRead, isFalse);
     final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
-    expect(app.theme!.colorScheme.primary, const Color(0xFFA43263));
+    expect(app.theme!.colorScheme.primary, currentAgency.primaryColor);
   });
 
   testWidgets(
@@ -781,10 +783,17 @@ void main() {
     expect((button.dy - logo.dy).abs(), lessThan(8));
   });
 
-  testWidgets('the hero says where the agency is', (tester) async {
-    await pumpLanding(tester);
+  testWidgets('the hero speaks in the agency\'s own words', (tester) async {
+    await pumpLanding(
+      tester,
+      config: () async =>
+          throw const ApiUnexpected(status: 500, message: 'Server Error'),
+    );
 
-    expect(find.textContaining('Dumaguete City'), findsWidgets);
+    expect(
+      find.text(AgencyTextsEn().landingHeroBody(currentAgency.name)),
+      findsOneWidget,
+    );
   });
 
   testWidgets('the badge opens the download once there is one', (tester) async {
@@ -816,8 +825,8 @@ void main() {
     Finder images(String asset) =>
         find.byWidgetPredicate((w) => w is Image && isAsset(w.image, asset));
     // Small in the header; large in the hero and the about section.
-    expect(images(AgencyLogo.builtInAsset), findsOneWidget);
-    expect(images(AgencyLogo.builtInLargeAsset), findsNWidgets(2));
+    expect(images(currentAgency.logo), findsOneWidget);
+    expect(images(currentAgency.largeLogo), findsNWidgets(2));
   });
 
   testWidgets('contacts show as links', (tester) async {
@@ -899,7 +908,7 @@ void main() {
     );
 
     expect(find.text('SINCE 2009 · MADE FOR THE JOURNEY'), findsOneWidget);
-    expect(find.textContaining('2004'), findsNothing);
+    expect(find.textContaining('${currentAgency.openedYear}'), findsNothing);
   });
 
   testWidgets('without a year set, the page keeps the one on the logo', (
@@ -915,7 +924,10 @@ void main() {
       }),
     );
 
-    expect(find.text('SINCE 2004 · MADE FOR THE JOURNEY'), findsOneWidget);
+    expect(
+      find.text('SINCE ${currentAgency.openedYear} · MADE FOR THE JOURNEY'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('book with us uses the app-config phone and email', (

@@ -29,8 +29,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   registerFontLicenses();
-  // Read the --dart-defines first. A build without AGENCY_DOMAIN (such as a debug build opened
-  // from the launcher icon instead of `flutter run`), or a release build with http or
+  // Read the --dart-defines first. A build made without them, or a release build with http or
   // DEV_CONNECT_HOST, shows a screen that says so instead of the app (README.md, Getting started).
   final read = readEnvironment(AppEnvironment.fromDefines);
   final environment = read.environment;

@@ -91,12 +91,6 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('en')];
 
-  /// The app's short name, shown in the task switcher until the agency's own display name is loaded.
-  ///
-  /// In en, this message translates to:
-  /// **'360 Degrees'**
-  String get appTitle;
-
   /// Bottom navigation tab: browse tours, hotel stays and visa services.
   ///
   /// In en, this message translates to:
@@ -160,7 +154,7 @@ abstract class AppLocalizations {
   /// Explains the missing-settings screen to the developer and how to start the app properly. 'flutter run' and '--dart-define' are commands: do not translate them.
   ///
   /// In en, this message translates to:
-  /// **'It doesn\'t know which agency to connect to. Start it with flutter run and the --dart-define values in README.md.'**
+  /// **'It was made without the key its agency\'s service asks for. Start it with flutter run and the --dart-define values in README.md.'**
   String get missingSettingsBody;
 
   /// Top bar button on the web landing page: scrolls to the section about installing the app.
@@ -361,10 +355,10 @@ abstract class AppLocalizations {
   /// **'your way.'**
   String get landingHeroAccent;
 
-  /// Paragraph under the landing page headline. It advertises the mobile app.
+  /// Paragraph under the landing page headline. It advertises the mobile app. An agency can name its town here (agencies/README.md).
   ///
   /// In en, this message translates to:
-  /// **'Beautiful places, brilliant people, and one easy way to book them. {agencyName}, your travel agency in Dumaguete City, is bringing its tours, hotel stays and visa services to an app.'**
+  /// **'Beautiful places, brilliant people, and one easy way to book them. {agencyName} is bringing its tours, hotel stays and visa services to an app.'**
   String landingHeroBody(String agencyName);
 
   /// Hero button that scrolls to the newest trips.
@@ -2916,6 +2910,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The download page didn\'t open. Try again.'**
   String get updateFailed;
+
+  /// Big decorative words above landingWonder in the hero, e.g. "360°". Empty shows neither: an agency gives its own (agencies/README.md).
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get landingWonderMark;
 }
 
 class _AppLocalizationsDelegate

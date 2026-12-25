@@ -2,6 +2,7 @@ import 'package:dgte_degrees/core/app_config/app_config_provider.dart';
 import 'package:dgte_degrees/core/app_config/built_in_branding.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_page.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_theme.dart';
+import 'package:dgte_degrees/l10n/agency_localizations.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -22,7 +23,7 @@ class LandingApp extends ConsumerWidget {
       title: branding.displayName,
       debugShowCheckedModeBanner: false,
       theme: buildLandingTheme(branding),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: agencyLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: const LandingPage(),
     );

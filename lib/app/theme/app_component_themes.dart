@@ -1,19 +1,13 @@
+import 'package:dgte_degrees/app/theme/agency_look.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The corner radius of cards, sheets and photos.
-const double appCardRadius = 20;
-
-/// The corner radius of text fields.
-const double appFieldRadius = 14;
-
-/// Gives [base] the shape of the app's components: bold headings, pill buttons, filled fields with their
-/// label always visible, flat surfaces told apart by colour and hairlines instead of shadows
+/// Gives [base] the shape of the app's components: bold headings, filled fields with their label
+/// always visible, the agency's corners, flat surfaces told apart by colour and hairlines instead of shadows
 /// (cheap to draw on an old phone). Every control is at least 48 px high.
 ThemeData withAppComponents(ThemeData base) {
   final scheme = base.colorScheme;
   final text = _appText(base.textTheme);
-  const pill = StadiumBorder();
   const buttonSize = Size(64, 48);
   const buttonPadding = EdgeInsets.symmetric(horizontal: 24, vertical: 12);
 
@@ -65,7 +59,7 @@ ThemeData withAppComponents(ThemeData base) {
       style: FilledButton.styleFrom(
         minimumSize: buttonSize,
         padding: buttonPadding,
-        shape: pill,
+        shape: appButtonShape,
         textStyle: text.labelLarge,
       ),
     ),
@@ -73,7 +67,7 @@ ThemeData withAppComponents(ThemeData base) {
       style: OutlinedButton.styleFrom(
         minimumSize: buttonSize,
         padding: buttonPadding,
-        shape: pill,
+        shape: appButtonShape,
         foregroundColor: scheme.onSurface,
         side: BorderSide(color: scheme.outline),
         textStyle: text.labelLarge,
@@ -83,7 +77,7 @@ ThemeData withAppComponents(ThemeData base) {
       style: TextButton.styleFrom(
         minimumSize: const Size(48, 48),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-        shape: pill,
+        shape: appButtonShape,
         textStyle: text.labelLarge,
       ),
     ),
@@ -116,7 +110,7 @@ ThemeData withAppComponents(ThemeData base) {
               : scheme.outlineVariant,
         ),
       ),
-      shape: pill,
+      shape: appButtonShape,
       showCheckmark: false,
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
     ),
@@ -135,13 +129,17 @@ ThemeData withAppComponents(ThemeData base) {
       modalBackgroundColor: scheme.surfaceContainerLow,
       dragHandleColor: scheme.outline,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(appSheetRadius),
+        ),
       ),
     ),
     dialogTheme: DialogThemeData(
       backgroundColor: scheme.surfaceContainerLow,
       titleTextStyle: text.titleLarge,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(appSheetRadius),
+      ),
     ),
     datePickerTheme: DatePickerThemeData(
       backgroundColor: scheme.surfaceContainerLow,
@@ -196,8 +194,8 @@ SystemUiOverlayStyle _systemBars(ColorScheme scheme) {
   );
 }
 
-/// Bold headings, compact enough for a phone. Material spaces small text for Roboto; DM Sans
-/// is wide enough without it.
+/// Bold headings, compact enough for a phone. Material spaces small text for Roboto,
+/// which the app doesn't use.
 TextTheme _appText(TextTheme text) {
   TextStyle? bold(TextStyle? style, double size) => style?.copyWith(
     fontSize: size,

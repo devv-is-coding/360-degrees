@@ -1,4 +1,8 @@
 <!DOCTYPE html>
+<!--
+  Made by `dart run tool/agency.dart use <agency>` from tool/agency/web/index.html and the
+  agency's settings: change those, not web/index.html (agencies/README.md).
+-->
 <html lang="en">
 <head>
   <!--
@@ -44,12 +48,12 @@
   <link rel="preload" href="assets/FontManifest.json" as="fetch" crossorigin>
   <link rel="preload" href="assets/AssetManifest.bin.json" as="fetch" crossorigin>
   <link rel="preload" href="assets/fonts/MaterialIcons-Regular.otf" as="fetch" crossorigin>
-  <link rel="preload" href="assets/assets/fonts/DMSans-Regular.ttf" as="fetch" crossorigin>
-  <link rel="preload" href="assets/assets/fonts/DMSans-Medium.ttf" as="fetch" crossorigin>
-  <link rel="preload" href="assets/assets/fonts/DMSans-SemiBold.ttf" as="fetch" crossorigin>
-  <link rel="preload" href="assets/assets/fonts/DMSans-Bold.ttf" as="fetch" crossorigin>
-  <link rel="preload" href="assets/assets/fonts/Fraunces-SemiBold.ttf" as="fetch" crossorigin>
-  <link rel="preload" href="assets/assets/branding/logo_large.jpg" as="fetch" crossorigin>
+  <link rel="preload" href="assets/agencies/dumaguete/fonts/text-400.ttf" as="fetch" crossorigin>
+  <link rel="preload" href="assets/agencies/dumaguete/fonts/text-500.ttf" as="fetch" crossorigin>
+  <link rel="preload" href="assets/agencies/dumaguete/fonts/text-600.ttf" as="fetch" crossorigin>
+  <link rel="preload" href="assets/agencies/dumaguete/fonts/text-700.ttf" as="fetch" crossorigin>
+  <link rel="preload" href="assets/agencies/dumaguete/fonts/accent-600.ttf" as="fetch" crossorigin>
+  <link rel="preload" href="assets/agencies/dumaguete/logo_large.jpg" as="fetch" crossorigin>
   <script>
     {{flutter_build_config}}
     // The program itself, for the browsers that run the WebAssembly build (Chrome, Edge and the
@@ -84,7 +88,7 @@
   <link rel="manifest" href="manifest.json">
 
   <!--
-    The splash shows at once, in the logo's colours, while Flutter loads; it is removed on
+    The splash shows at once, in the agency's main colour, while Flutter loads; it is removed on
     Flutter's first frame (the flutter-first-frame event). CSS only, so it costs nothing.
   -->
   <style>
@@ -108,11 +112,11 @@
 </head>
 <body>
   <div id="splash" aria-busy="true">
-    <img src="assets/assets/branding/logo.jpg" alt="">
+    <img src="assets/agencies/dumaguete/logo.jpg" alt="">
     <span>360 Degrees Travel &amp; Tours</span>
     <noscript>
-      <p>Browse tours, hotel stays and visa services from 360 Degrees Travel &amp; Tours, book in minutes and keep every trip in one app.</p>
-      <p>The app is coming soon to Android. Turn on JavaScript to see this page.</p>
+      <p>Browse tours, hotel stays and visa services from 360 Degrees Travel &amp; Tours, book in minutes and keep every trip in one app. Coming soon to Android.</p>
+      <p>Turn on JavaScript to see this page.</p>
     </noscript>
   </div>
   <script>

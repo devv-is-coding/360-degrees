@@ -1,3 +1,4 @@
+import 'package:dgte_degrees/app/theme/agency_look.dart';
 import 'package:dgte_degrees/app/theme/app_palette.dart';
 import 'package:dgte_degrees/app/theme/app_typography.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_query.dart';
@@ -35,7 +36,9 @@ class ExploreHero extends StatelessWidget {
   /// Keeps the words off the end, where the photo is clear.
   static const _clear = EdgeInsetsDirectional.only(end: 72);
 
-  static const _corners = BorderRadius.vertical(bottom: Radius.circular(28));
+  static const _corners = BorderRadius.vertical(
+    bottom: Radius.circular(appSheetRadius),
+  );
 
   @override
   Widget build(BuildContext context) {

@@ -63,7 +63,7 @@ class _Opening extends StatelessWidget {
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const AgencyLogo(branding: builtInBranding, size: 128),
+        AgencyLogo(branding: builtInBranding, size: 128),
         const SizedBox(height: 32),
         CircularProgressIndicator(
           semanticsLabel: AppLocalizations.of(context).loading,

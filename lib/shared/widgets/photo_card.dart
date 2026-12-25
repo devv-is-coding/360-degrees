@@ -1,4 +1,4 @@
-import 'package:dgte_degrees/app/theme/app_component_themes.dart';
+import 'package:dgte_degrees/app/theme/agency_look.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A card with a [photo] down its start side, a [badge] on the photo, and the [child] next to

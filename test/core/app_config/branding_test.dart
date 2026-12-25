@@ -1,3 +1,4 @@
+import 'package:dgte_degrees/core/agency/current_agency.dart';
 import 'package:dgte_degrees/core/app_config/app_config.dart';
 import 'package:dgte_degrees/core/app_config/branding.dart';
 import 'package:dgte_degrees/core/app_config/branding_converter.dart';
@@ -14,11 +15,11 @@ Branding parse(Map<String, Object?> changes) =>
     });
 
 void main() {
-  test('built-in branding uses the 360 Degrees logo colours', () {
-    expect(builtInBranding.displayName, '360 Degrees Travel & Tours');
+  test('built-in branding is the one in the agency\'s folder', () {
+    expect(builtInBranding.displayName, currentAgency.name);
     expect(builtInBranding.logoUrl, isNull);
-    expect(builtInBranding.primaryColor, const Color(0xFFA43263));
-    expect(builtInBranding.accentColor, const Color(0xFF453E68));
+    expect(builtInBranding.primaryColor, currentAgency.primaryColor);
+    expect(builtInBranding.accentColor, currentAgency.accentColor);
   });
 
   test('a broken colour falls back to the built-in one, the rest stays', () {

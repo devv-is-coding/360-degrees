@@ -21,6 +21,23 @@ void main() {
   final sample = AgencySettings.parse('sample', _sample);
   final files = agencyFiles(sample, icons: 'abc', pictures: 'def', read: _read);
 
+  test('nothing of the agency in use now is left in any file', () {
+    for (final MapEntry(key: path, value: text) in files.entries) {
+      expect(
+        text,
+        isNot(
+          matches(
+            RegExp(
+              'dumaguete|360 ?deg|360°|A43263|Fraunces',
+              caseSensitive: false,
+            ),
+          ),
+        ),
+        reason: path,
+      );
+    }
+  });
+
   test('the app gets the agency\'s name, address and ids', () {
     final agency = files['lib/core/agency/current_agency.dart']!;
 

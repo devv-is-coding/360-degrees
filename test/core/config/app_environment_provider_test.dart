@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/test_container.dart';
 
 void main() {
-  test('reads the dart-defines, so a run without AGENCY_DOMAIN fails', () {
+  test('reads the dart-defines, so a run without its settings fails', () {
     final container = testContainer();
 
     expect(

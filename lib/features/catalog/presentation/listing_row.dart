@@ -1,4 +1,4 @@
-import 'package:dgte_degrees/app/theme/app_component_themes.dart';
+import 'package:dgte_degrees/app/theme/agency_look.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_summary.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_photo.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_type_label.dart';

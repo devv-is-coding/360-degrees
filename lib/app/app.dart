@@ -1,9 +1,11 @@
 import 'package:dgte_degrees/app/router/app_router.dart';
 import 'package:dgte_degrees/app/theme/app_theme.dart';
+import 'package:dgte_degrees/core/agency/current_agency.dart';
 import 'package:dgte_degrees/core/app_config/app_config_provider.dart';
 import 'package:dgte_degrees/core/app_config/app_config_stale_signal.dart';
 import 'package:dgte_degrees/core/app_config/built_in_branding.dart';
 import 'package:dgte_degrees/core/appearance/theme_mode_controller.dart';
+import 'package:dgte_degrees/l10n/agency_localizations.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -44,11 +46,11 @@ class _AppState extends ConsumerState<App> {
     final theme = branding ?? builtInBranding;
     return MaterialApp.router(
       onGenerateTitle: (context) =>
-          branding?.displayName ?? AppLocalizations.of(context).appTitle,
+          branding?.displayName ?? currentAgency.shortName,
       theme: buildAppTheme(theme, Brightness.light),
       darkTheme: buildAppTheme(theme, Brightness.dark),
       themeMode: ref.watch(themeModeControllerProvider),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: agencyLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: ref.watch(appRouterProvider),
       // Screens without an app bar need readable status bar icons too.

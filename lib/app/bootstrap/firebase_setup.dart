@@ -1,7 +1,7 @@
 import 'dart:async';
 
+import 'package:dgte_degrees/app/bootstrap/agency_firebase_options.dart';
 import 'package:dgte_degrees/app/bootstrap/crash_handlers.dart';
-import 'package:dgte_degrees/firebase_options.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
@@ -19,9 +19,7 @@ import 'package:flutter/foundation.dart';
 /// app starts anyway.
 Future<void> setUpFirebase() async {
   try {
-    await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
-    );
+    await Firebase.initializeApp(options: agencyFirebaseOptions);
     if (kIsWeb) return;
 
     final crashlytics = FirebaseCrashlytics.instance;

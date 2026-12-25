@@ -10,8 +10,8 @@ import 'package:material_ui/material_ui.dart';
 ThemeData buildAppTheme(Branding branding, Brightness brightness) =>
     withAppComponents(buildBaseTheme(branding, brightness));
 
-/// The look the app and the web landing page share: warm paper and navy ink ([AppPalette]),
-/// DM Sans, and the agency's colours for accents.
+/// The look the app and the web landing page share: the paper and ink of the agency's
+/// [AppPalette], its fonts, and its two colours for accents.
 ///
 /// The agency may pick any colour. Its primary is used for text and icons too, so when it
 /// does not read on the paper it is moved, lighter or darker, until it does. The accent only

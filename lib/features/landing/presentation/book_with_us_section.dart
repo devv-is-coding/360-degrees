@@ -1,3 +1,4 @@
+import 'package:dgte_degrees/app/theme/agency_look.dart';
 import 'package:dgte_degrees/app/theme/app_palette.dart';
 import 'package:dgte_degrees/app/theme/app_typography.dart';
 import 'package:dgte_degrees/core/links/link_launcher_provider.dart';
@@ -40,7 +41,7 @@ class BookWithUsSection extends ConsumerWidget {
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(landingCardRadius),
             border: Border.all(color: palette.line),
           ),
           child: Padding(

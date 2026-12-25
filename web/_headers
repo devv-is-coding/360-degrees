@@ -11,9 +11,10 @@
 /app-version.json
   Cache-Control: no-cache
 
-# Fonts and the built-in logo hardly ever change: keep them for a week. The program's own files
+# Fonts and the built-in logo hardly ever change, but keep their names when they do: they show at
+# once for a week, and after a day the browser looks for new ones meanwhile. The program's own files
 # keep Cloudflare's default (check for a new version on every visit), so a deploy shows at once.
-/assets/assets/*
-  Cache-Control: public, max-age=604800
+/assets/agencies/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=518400
 /assets/fonts/*
   Cache-Control: public, max-age=86400

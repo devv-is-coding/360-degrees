@@ -10,7 +10,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// The hero's picture: the agency's logo on a white disc, gold rings echoing out from it, a card
 /// naming the next real departure (when there is one), a small "make more memories" card and
-/// the words "360° of wonder". Square, as wide as it is given.
+/// the agency's own words, such as "360° of wonder", when it has some. Square, as wide as it is given.
 class LogoOrbit extends StatelessWidget {
   const LogoOrbit({
     required this.branding,
@@ -92,7 +92,7 @@ class LogoOrbit extends StatelessWidget {
                   ),
                 ),
               ),
-              if (!small)
+              if (!small && l10n.landingWonderMark.isNotEmpty)
                 Positioned(
                   right: 0,
                   bottom: d * 0.2,
@@ -101,6 +101,7 @@ class LogoOrbit extends StatelessWidget {
                       angle: -0.2,
                       child: _Wonder(
                         color: palette.gold,
+                        mark: l10n.landingWonderMark,
                         words: l10n.landingWonder,
                       ),
                     ),
@@ -199,11 +200,12 @@ class _FloatingCard extends StatelessWidget {
   }
 }
 
-/// "360°" over "OF WONDER", a decoration.
+/// [mark] over [words] in capitals, as "360°" over "OF WONDER": a decoration.
 class _Wonder extends StatelessWidget {
-  const _Wonder({required this.color, required this.words});
+  const _Wonder({required this.color, required this.mark, required this.words});
 
   final Color color;
+  final String mark;
   final String words;
 
   @override
@@ -213,7 +215,7 @@ class _Wonder extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          '360°',
+          mark,
           style: accentStyle(text.headlineLarge)?.copyWith(color: color),
         ),
         Text(

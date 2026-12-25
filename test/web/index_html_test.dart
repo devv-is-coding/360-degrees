@@ -9,7 +9,7 @@ void main() {
   final pubspec = File('pubspec.yaml').readAsStringSync();
 
   test('every font and logo it preloads is a bundled asset', () {
-    final preloaded = RegExp('rel="preload" href="assets/(assets/[^"]+)"')
+    final preloaded = RegExp('rel="preload" href="assets/(agencies/[^"]+)"')
         .allMatches(html)
         .map((m) => m.group(1)!)
         .toList();
@@ -22,7 +22,7 @@ void main() {
   });
 
   test('every font of the page is preloaded', () {
-    final fonts = RegExp(r'asset: (assets/fonts/\S+)')
+    final fonts = RegExp(r'asset: (agencies/\S+)')
         .allMatches(pubspec)
         .map((m) => m.group(1)!)
         .toList();

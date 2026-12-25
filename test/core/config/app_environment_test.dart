@@ -149,8 +149,8 @@ void main() {
   });
 
   group('AppEnvironment.fromDefines', () {
-    // `flutter test` runs without --dart-define, so AGENCY_DOMAIN is unset here.
-    test('missing domain throws StateError', () {
+    // `flutter test` runs without --dart-define, so neither is set here.
+    test('neither a key nor a domain throws StateError', () {
       expect(AppEnvironment.fromDefines, throwsStateError);
     });
   });

@@ -1,8 +1,8 @@
+import 'package:dgte_degrees/app/bootstrap/agency_firebase_options.dart';
 import 'package:dgte_degrees/app/bootstrap/firebase_setup.dart';
 import 'package:dgte_degrees/features/help/data/assistant_failure.dart';
 import 'package:dgte_degrees/features/help/data/assistant_model.dart';
 import 'package:dgte_degrees/features/help/data/assistant_turn.dart';
-import 'package:dgte_degrees/firebase_options.dart';
 import 'package:firebase_ai/firebase_ai.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
@@ -55,7 +55,7 @@ class FirebaseAssistantModel implements AssistantModel {
     try {
       final app = await Firebase.initializeApp(
         name: _appName,
-        options: DefaultFirebaseOptions.currentPlatform,
+        options: agencyFirebaseOptions,
       );
       await activateAppCheck(app);
       return app;

@@ -1,4 +1,4 @@
-package world.devvtravels.dumaguete
+package world.devvtravels.app
 
 import io.flutter.embedding.android.FlutterActivity
 
