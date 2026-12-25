@@ -49,7 +49,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
         .nonNulls
         .firstOrNull;
     // Among what was asked for, the best rated would only repeat the list.
-    final loved = query == const ListingQuery()
+    final loved = query == ExploreQuery.start
         ? LovedListings.pick(listings)
         : const <ListingSummary>[];
     // Only tours stop at places, and words are looked for in place names already.

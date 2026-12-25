@@ -35,6 +35,10 @@ void main() {
       ]);
     await pumpApp(tester, api, size: const Size(400, 3000));
     await tester.pumpAndSettle();
+    // It opens on the tours alone.
+    expect(find.text(listing('hotel')['name']! as String), findsNothing);
+    await tester.tap(find.text('All'));
+    await tester.pumpAndSettle();
     expect(find.text(listing('hotel')['name']! as String), findsOneWidget);
 
     await tester.tap(find.text('Tours'));

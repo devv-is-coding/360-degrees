@@ -44,7 +44,7 @@ final class ExploreQueryProvider
   }
 }
 
-String _$exploreQueryHash() => r'1ee522be28c13eef067fa07b8147706dad04942d';
+String _$exploreQueryHash() => r'60c077d119d1747260d9052b344fc6fa01cfeb00';
 
 /// What the customer is looking for in the Explore tab.
 
