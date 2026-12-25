@@ -10,11 +10,12 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../../support/fixtures.dart';
 
-ListingSummary _listing(String slug, {String? image}) =>
+ListingSummary _listing(String slug, {String? image, String type = 'tour'}) =>
     ListingSummary.fromJson({
       ...fixture('catalog/listing.json')! as Map<String, Object?>,
       'slug': slug,
       'image_url': image,
+      'type': type,
     });
 
 ListingMedia _photo(String url, {bool featured = false, String? about}) =>
@@ -99,6 +100,21 @@ void main() {
     ], (slug) async => _only([_photo('https://img/shared.jpg')]))).photos;
 
     expect(_urls(photos), ['https://img/shared.jpg']);
+  });
+
+  test('a visa gives its reviews, never a picture', () async {
+    final visa = _listing('v', image: 'https://img/v.jpg', type: 'visa');
+    final showcase = await collectLandingShowcase(
+      [visa],
+      (slug) async => ListingShowcase(
+        photos: [_photo('https://img/stamp.jpg', featured: true)],
+        reviews: [_review('Ana', 5, content: 'Quick and easy.')],
+      ),
+    );
+
+    expect(showcase.photos, isEmpty);
+    expect(showcase.review?.listing.slug, 'v');
+    expect(LandingPhoto.fromListings([visa]), isEmpty);
   });
 
   test('before details load, listings give their main pictures', () {

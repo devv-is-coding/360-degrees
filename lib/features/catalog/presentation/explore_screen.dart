@@ -43,7 +43,11 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
     final feed = ref.watch(listingsControllerProvider(query));
     final show = ref.read(exploreQueryProvider.notifier).show;
     final listings = feed.value?.items ?? const <ListingSummary>[];
-    _photo ??= listings.map((listing) => listing.imageUrl).nonNulls.firstOrNull;
+    _photo ??= listings
+        .where((listing) => listing.type.hasPhotos)
+        .map((listing) => listing.imageUrl)
+        .nonNulls
+        .firstOrNull;
     // Among what was asked for, the best rated would only repeat the list.
     final loved = query == const ListingQuery()
         ? LovedListings.pick(listings)

@@ -1,7 +1,6 @@
 import 'package:dgte_degrees/app/theme/app_typography.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_summary.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_photo.dart';
-import 'package:dgte_degrees/features/catalog/presentation/listing_placeholder.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_rating_label.dart';
 import 'package:dgte_degrees/features/catalog/presentation/photo_tile.dart';
 import 'package:dgte_degrees/features/wishlist/presentation/save_button.dart';
@@ -54,9 +53,7 @@ class LovedListings extends StatelessWidget {
                   PhotoTile(
                     photo: ListingPhoto(
                       url: listings[index].imageUrl,
-                      placeholder: ListingPlaceholder(
-                        type: listings[index].type,
-                      ),
+                      type: listings[index].type,
                     ),
                     title: listings[index].name,
                     detail: ListingRatingLabel(

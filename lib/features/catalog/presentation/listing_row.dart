@@ -1,7 +1,6 @@
 import 'package:dgte_degrees/app/theme/app_component_themes.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_summary.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_photo.dart';
-import 'package:dgte_degrees/features/catalog/presentation/listing_placeholder.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_type_label.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:dgte_degrees/shared/widgets/large_heading.dart';
@@ -23,10 +22,7 @@ class ListingRow extends StatelessWidget {
           borderRadius: BorderRadius.circular(appFieldRadius),
           child: SizedBox.square(
             dimension: 84,
-            child: ListingPhoto(
-              url: listing.imageUrl,
-              placeholder: ListingPlaceholder(type: listing.type),
-            ),
+            child: ListingPhoto(url: listing.imageUrl, type: listing.type),
           ),
         ),
         const SizedBox(width: 16),

@@ -205,7 +205,7 @@ void main() {
   });
 
   testWidgets(
-    'a card for each kind the agency sells, on a real listing photo',
+    'a card for each kind the agency sells, on a real photo but for visas',
     (tester) async {
       final tour = _listing('a');
       final hotel = _listing('b', changes: {'type': 'hotel'});
@@ -226,17 +226,21 @@ void main() {
 
       Finder card(String title) =>
           find.ancestor(of: find.text(title), matching: find.byType(TripCard));
-      for (final (title, slug) in [
-        ('Tours', 'a'),
-        ('Hotel stays', 'b'),
-        ('Visa services', 'c'),
-      ]) {
+      for (final (title, slug) in [('Tours', 'a'), ('Hotel stays', 'b')]) {
         expect(card(title), findsOneWidget);
         final image = tester.widget<ListingPhoto>(
           find.descendant(of: card(title), matching: find.byType(ListingPhoto)),
         );
         expect('${image.url}', 'https://img.example.com/$slug.jpg');
       }
+      expect(card('Visa services'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: card('Visa services'),
+          matching: find.byType(ListingPhoto),
+        ),
+        findsNothing,
+      );
       // The cards name the kinds; no listing price stands for a whole kind.
       expect(find.text('from ₱1,299.00'), findsNothing);
     },

@@ -11,7 +11,6 @@ import 'package:dgte_degrees/features/bookings/presentation/check_in_buttons.dar
 import 'package:dgte_degrees/features/bookings/presentation/review_button.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_type.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_photo.dart';
-import 'package:dgte_degrees/features/catalog/presentation/listing_placeholder.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:dgte_degrees/shared/widgets/detail_line.dart';
 import 'package:dgte_degrees/shared/widgets/photo_badge.dart';
@@ -40,6 +39,11 @@ class BookingCard extends ConsumerWidget {
     final stay = lines
         .where((line) => bookingLineDates(line, locale) != null)
         .firstOrNull;
+    final pictured =
+        lines
+            .where((line) => line.type.hasPhotos && line.imageUrl != null)
+            .firstOrNull ??
+        lines.firstOrNull;
     final guests = lines.length == 1
         ? bookingLineGuests(lines.single, l10n)
         : null;
@@ -56,10 +60,8 @@ class BookingCard extends ConsumerWidget {
     return PhotoCard(
       onTap: onTap,
       photo: ListingPhoto(
-        url: lines.map((line) => line.imageUrl).nonNulls.firstOrNull,
-        placeholder: ListingPlaceholder(
-          type: lines.firstOrNull?.type ?? _noType,
-        ),
+        url: pictured?.imageUrl,
+        type: pictured?.type ?? _noType,
       ),
       badge: isUpcoming && daysLeft != null
           ? PhotoBadge(

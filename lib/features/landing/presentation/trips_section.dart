@@ -13,7 +13,8 @@ import 'package:material_ui/material_ui.dart';
 
 /// "There's a whole world out there": a card for each kind the agency sells (tours, hotel
 /// stays, visa services), on the featured photo of that kind's listing in [listings], from
-/// [photos]. The pictures only ever come from the API; a kind without one is a coloured box.
+/// [photos]. The pictures only ever come from the API; a kind without one, as visas always
+/// are, is a coloured box.
 class TripsSection extends StatelessWidget {
   const TripsSection({
     required this.listings,
@@ -162,6 +163,7 @@ class TripsSection extends StatelessWidget {
   }
 
   Uri? _photoOf(ListingType type) {
+    if (!type.hasPhotos) return null;
     final listing = listings.where((l) => l.type == type).firstOrNull;
     if (listing == null) return null;
     for (final photo in photos) {
