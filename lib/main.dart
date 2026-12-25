@@ -4,6 +4,7 @@ import 'package:dgte_degrees/app/bootstrap/firebase_auth_session.dart';
 import 'package:dgte_degrees/app/bootstrap/firebase_setup.dart';
 import 'package:dgte_degrees/app/bootstrap/firestore_chat_room.dart';
 import 'package:dgte_degrees/app/bootstrap/font_licenses.dart';
+import 'package:dgte_degrees/app/bootstrap/forget_other_agency.dart';
 import 'package:dgte_degrees/app/bootstrap/missing_settings_app.dart';
 import 'package:dgte_degrees/app/bootstrap/read_environment.dart';
 import 'package:dgte_degrees/app/provider_retry.dart';
@@ -11,8 +12,12 @@ import 'package:dgte_degrees/core/appearance/prefs_theme_mode_store.dart';
 import 'package:dgte_degrees/core/appearance/saved_theme_mode_provider.dart';
 import 'package:dgte_degrees/core/appearance/theme_mode_store_provider.dart';
 import 'package:dgte_degrees/core/auth/firebase_session_provider.dart';
+import 'package:dgte_degrees/core/auth/secure_token_store.dart';
+import 'package:dgte_degrees/core/auth/token_store_provider.dart';
 import 'package:dgte_degrees/core/config/app_environment.dart';
 import 'package:dgte_degrees/core/config/app_environment_provider.dart';
+import 'package:dgte_degrees/features/account/data/secure_transfer_store.dart';
+import 'package:dgte_degrees/features/account/data/transfer_store_provider.dart';
 import 'package:dgte_degrees/features/help/data/assistant_model_provider.dart';
 import 'package:dgte_degrees/features/help/data/chat_room_provider.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -39,8 +44,19 @@ Future<void> main() async {
     return;
   }
 
-  final themeModes = PrefsThemeModeStore(SharedPreferencesAsync());
+  final prefs = SharedPreferencesAsync();
+  final themeModes = PrefsThemeModeStore(prefs);
+  final tokens = SecureTokenStore();
+  final transfers = SecureTransferStore();
+  final firebaseSession = FirebaseAuthSession();
   final (themeMode, _) = await (themeModes.read(), setUpFirebase()).wait;
+  await forgetOtherAgency(
+    agencyDomain: environment.agencyDomain,
+    prefs: prefs,
+    tokens: tokens,
+    transfers: transfers,
+    firebase: firebaseSession,
+  );
   runApp(
     ProviderScope(
       retry: noProviderRetry,
@@ -48,7 +64,9 @@ Future<void> main() async {
         appEnvironmentProvider.overrideWithValue(environment),
         themeModeStoreProvider.overrideWithValue(themeModes),
         savedThemeModeProvider.overrideWithValue(themeMode),
-        firebaseSessionProvider.overrideWithValue(FirebaseAuthSession()),
+        tokenStoreProvider.overrideWithValue(tokens),
+        transferStoreProvider.overrideWithValue(transfers),
+        firebaseSessionProvider.overrideWithValue(firebaseSession),
         chatRoomProvider.overrideWithValue(
           FirestoreChatRoom(
             firestore: chatFirestore,
