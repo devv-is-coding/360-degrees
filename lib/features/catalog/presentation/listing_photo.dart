@@ -16,6 +16,17 @@ class ListingPhoto extends StatelessWidget {
     super.key,
   });
 
+  /// The picture at [url], decoded for a box [width] wide. The same for the same box, so one
+  /// loaded ahead is the one shown.
+  static ImageProvider<Object> image(
+    Uri url, {
+    required double width,
+    required double pixelRatio,
+  }) => ResizeImage(
+    NetworkImage(url.toString()),
+    width: (width * pixelRatio).round(),
+  );
+
   final Uri? url;
   final String? description;
   final Widget? placeholder;
@@ -43,13 +54,16 @@ class ListingPhoto extends StatelessWidget {
       builder: (context, constraints) {
         final width = constraints.maxWidth.isFinite
             ? constraints.maxWidth
-            : 600;
-        return Image.network(
-          url.toString(),
+            : 600.0;
+        return Image(
+          image: image(
+            url,
+            width: width,
+            pixelRatio: MediaQuery.devicePixelRatioOf(context),
+          ),
           fit: BoxFit.cover,
           width: double.infinity,
           height: double.infinity,
-          cacheWidth: (width * MediaQuery.devicePixelRatioOf(context)).round(),
           semanticLabel: description,
           excludeFromSemantics: description == null,
           // Until the picture is ready, also before any of it has arrived.

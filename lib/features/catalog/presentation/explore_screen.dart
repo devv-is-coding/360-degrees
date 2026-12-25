@@ -2,6 +2,7 @@ import 'package:dgte_degrees/app/router/app_route.dart';
 import 'package:dgte_degrees/core/app_config/app_config_provider.dart';
 import 'package:dgte_degrees/features/catalog/data/destination.dart';
 import 'package:dgte_degrees/features/catalog/data/destinations_provider.dart';
+import 'package:dgte_degrees/features/catalog/data/featured_photos.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_query.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_summary.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_type.dart';
@@ -33,8 +34,9 @@ class ExploreScreen extends ConsumerStatefulWidget {
 }
 
 class _ExploreScreenState extends ConsumerState<ExploreScreen> {
-  /// The first photo that arrived. It stays while the list under it changes.
-  Uri? _photo;
+  /// The featured photos of the first trips that arrived. They stay while the list under them
+  /// changes.
+  List<Uri> _photos = const [];
 
   @override
   Widget build(BuildContext context) {
@@ -43,11 +45,9 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
     final feed = ref.watch(listingsControllerProvider(query));
     final show = ref.read(exploreQueryProvider.notifier).show;
     final listings = feed.value?.items ?? const <ListingSummary>[];
-    _photo ??= listings
-        .where((listing) => listing.type.hasPhotos)
-        .map((listing) => listing.imageUrl)
-        .nonNulls
-        .firstOrNull;
+    if (_photos.isEmpty) {
+      _photos = featuredPhotos(listings);
+    }
     // Among what was asked for, the best rated would only repeat the list.
     final loved = query == ExploreQuery.start
         ? LovedListings.pick(listings)
@@ -92,7 +92,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
           headers: [
             SliverToBoxAdapter(
               child: ExploreHero(
-                photo: _photo,
+                photos: _photos,
                 query: query,
                 statusBar: statusBar,
                 onSearch: (words) => show(query.copyWith(search: words)),

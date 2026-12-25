@@ -3,7 +3,7 @@ import 'package:dgte_degrees/app/theme/app_palette.dart';
 import 'package:dgte_degrees/app/theme/app_typography.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_query.dart';
 import 'package:dgte_degrees/features/catalog/presentation/explore_search.dart';
-import 'package:dgte_degrees/features/catalog/presentation/listing_photo.dart';
+import 'package:dgte_degrees/features/catalog/presentation/photo_slides.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:dgte_degrees/shared/widgets/brand_bar.dart';
 import 'package:dgte_degrees/shared/widgets/content_width.dart';
@@ -12,12 +12,12 @@ import 'package:dgte_degrees/shared/widgets/status_bar_shade.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The top of Explore: the agency, what it offers and the search field, over a [photo] of one
-/// of its own trips, or a plain colour without one. The photo runs on behind the status bar,
+/// The top of Explore: the agency, what it offers and the search field, over [photos] of its own
+/// trips, one after another, or a plain colour without any. They run on behind the status bar,
 /// [statusBar] high; the words stay below it.
 class ExploreHero extends StatelessWidget {
   const ExploreHero({
-    required this.photo,
+    required this.photos,
     required this.query,
     required this.statusBar,
     required this.onSearch,
@@ -25,7 +25,7 @@ class ExploreHero extends StatelessWidget {
     super.key,
   });
 
-  final Uri? photo;
+  final List<Uri> photos;
   final ListingQuery query;
   final double statusBar;
 
@@ -63,8 +63,8 @@ class ExploreHero extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  ListingPhoto(
-                    url: photo,
+                  PhotoSlides(
+                    photos: photos,
                     placeholder: DecoratedBox(
                       decoration: BoxDecoration(
                         gradient: LinearGradient(

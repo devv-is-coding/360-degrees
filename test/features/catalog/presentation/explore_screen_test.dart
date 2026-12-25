@@ -427,18 +427,23 @@ void main() {
     expect(row, findsNothing);
   });
 
-  testWidgets('the photo at the top is never a visa\'s', (tester) async {
+  testWidgets('the top shows the featured photos, never a visa\'s', (
+    tester,
+  ) async {
     api.on('GET', 'listings', [
       listingsPage([
         _item('v', {'type': 'visa', 'image_url': 'https://img.example/v.jpg'}),
         _item('h', {'type': 'hotel', 'image_url': 'https://img.example/h.jpg'}),
+        _item('n'),
+        _item('t', {'image_url': 'https://img.example/t.jpg'}),
+        _item('again', {'image_url': 'https://img.example/t.jpg'}),
       ]),
     ]);
     await pumpApp(tester, api);
     await tester.pumpAndSettle();
 
     final hero = tester.widget<ExploreHero>(find.byType(ExploreHero));
-    expect('${hero.photo}', 'https://img.example/h.jpg');
+    expect(hero.photos.map((photo) => photo.path), ['/h.jpg', '/t.jpg']);
   });
 
   testWidgets('the photo runs behind the status bar, the words do not', (
