@@ -10,12 +10,12 @@ import 'package:dgte_degrees/features/catalog/presentation/listing_photo.dart';
 import 'package:dgte_degrees/features/catalog/presentation/photo_slides.dart';
 import 'package:dgte_degrees/features/landing/data/app_download_provider.dart';
 import 'package:dgte_degrees/features/landing/data/built_in_contacts_provider.dart';
-import 'package:dgte_degrees/features/landing/data/hero_photos_provider.dart';
 import 'package:dgte_degrees/features/landing/data/landing_contacts.dart';
 import 'package:dgte_degrees/features/landing/data/landing_photo.dart';
 import 'package:dgte_degrees/features/landing/data/landing_review.dart';
 import 'package:dgte_degrees/features/landing/data/landing_showcase.dart';
 import 'package:dgte_degrees/features/landing/data/landing_showcase_provider.dart';
+import 'package:dgte_degrees/features/landing/data/newest_tours_provider.dart';
 import 'package:dgte_degrees/features/landing/data/next_departure_provider.dart';
 import 'package:dgte_degrees/features/landing/presentation/about_section.dart';
 import 'package:dgte_degrees/features/landing/presentation/book_with_us_section.dart';
@@ -99,7 +99,7 @@ void main() {
     Future<List<ListingSummary>> Function()? listings,
     Future<LandingShowcase> Function(List<ListingSummary> listings)? showcase,
     ListingSummary? departure,
-    Future<List<Uri>> Function()? heroPhotos,
+    Future<List<ListingSummary>> Function()? tours,
     Uri? download,
     LandingContacts builtInContacts = const LandingContacts(),
     Size size = const Size(1440, 7000),
@@ -137,8 +137,8 @@ void main() {
             );
           }),
           nextDepartureProvider.overrideWith((ref) async => departure),
-          heroPhotosProvider.overrideWith(
-            (ref) => (heroPhotos ?? () async => <Uri>[])(),
+          newestToursProvider.overrideWith(
+            (ref) => (tours ?? () async => <ListingSummary>[])(),
           ),
           appDownloadProvider.overrideWithValue(download),
           builtInContactsProvider.overrideWithValue(builtInContacts),
@@ -840,6 +840,13 @@ void main() {
       for (final name in ['a', 'b'])
         Uri.parse('https://img.example.com/$name.jpg'),
     ];
+    final tours = [
+      for (final photo in photos)
+        _listing(
+          'tour-${photo.pathSegments.last}',
+          changes: {'type': 'tour', 'image_url': '$photo'},
+        ),
+    ];
     final slides = find.descendant(
       of: find.byType(LogoOrbit),
       matching: find.byType(PhotoSlides),
@@ -852,7 +859,7 @@ void main() {
     testWidgets('opens on the logo, then shows the trips in its circle', (
       tester,
     ) async {
-      await pumpLanding(tester, heroPhotos: () async => photos);
+      await pumpLanding(tester, tours: () async => tours);
 
       expect(logo, findsOneWidget);
       final shown = tester.widget<PhotoSlides>(slides);
@@ -871,12 +878,21 @@ void main() {
       expect(tester.getCenter(slides), tester.getCenter(logo));
     });
 
-    testWidgets('is only the logo when the photos fail to load', (
-      tester,
-    ) async {
+    testWidgets('shows the photos of the trips below when the tours fail to '
+        'load', (tester) async {
       await pumpLanding(
         tester,
-        heroPhotos: () async => throw const ApiNetworkFailure('offline'),
+        listings: () async => [tours.first],
+        tours: () async => throw const ApiNetworkFailure('offline'),
+      );
+
+      expect(tester.widget<PhotoSlides>(slides).photos, [photos.first]);
+    });
+
+    testWidgets('is only the logo when no photo loads', (tester) async {
+      await pumpLanding(
+        tester,
+        tours: () async => throw const ApiNetworkFailure('offline'),
       );
 
       expect(logo, findsOneWidget);
@@ -893,9 +909,9 @@ void main() {
         config: () async => _config({
           'features': ['bookings'],
         }),
-        heroPhotos: () async {
+        tours: () async {
           asked = true;
-          return photos;
+          return tours;
         },
       );
 

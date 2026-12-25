@@ -9,9 +9,11 @@ import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:dgte_degrees/shared/widgets/agency_logo.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The hero's picture: the agency's logo on a white disc, then [photos] of its trips one after
-/// another in the logo's place, gold rings echoing out from it, a card naming the next real departure (when there is one), a small "make more memories" card and
-/// the agency's own words, such as "360° of wonder", when it has some. Square, as wide as it is given.
+/// The hero's picture: the agency's logo on a white disc until the first of [photos] is ready,
+/// then those photos of its trips one after another in its place, gold rings echoing out from it,
+/// a card naming the next real departure (when there is one), a small "make more memories" card
+/// and the agency's own words, such as "360° of wonder", when it has some. Square, as wide as it
+/// is given.
 class LogoOrbit extends StatelessWidget {
   const LogoOrbit({
     required this.branding,
@@ -126,7 +128,7 @@ class LogoOrbit extends StatelessWidget {
   }
 }
 
-/// [photos] one after another in a circle, after what is under it has had its time.
+/// [photos] one after another in a circle, over what is under it once the first is ready.
 class _TripPhotos extends StatelessWidget {
   const _TripPhotos({required this.photos});
 
