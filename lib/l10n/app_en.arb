@@ -333,14 +333,6 @@
   "@landingInstallAccent": {
     "description": "Second line of the install heading, in the accent typeface."
   },
-  "landingPhoneScreenTitle": "Where will you go next?",
-  "@landingPhoneScreenTitle": {
-    "description": "Text on the drawing of the app on a phone."
-  },
-  "landingPhoneScreenButton": "Start exploring",
-  "@landingPhoneScreenButton": {
-    "description": "Button text on the drawing of the app on a phone (not a real button)."
-  },
   "landingFooterTagline": "Go further. Feel more. Since {year}.",
   "@landingFooterTagline": {
     "description": "Footer tagline. {year} is the year the agency opened.",

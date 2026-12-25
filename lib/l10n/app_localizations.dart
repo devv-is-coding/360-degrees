@@ -475,18 +475,6 @@ abstract class AppLocalizations {
   /// **'waiting.'**
   String get landingInstallAccent;
 
-  /// Text on the drawing of the app on a phone.
-  ///
-  /// In en, this message translates to:
-  /// **'Where will you go next?'**
-  String get landingPhoneScreenTitle;
-
-  /// Button text on the drawing of the app on a phone (not a real button).
-  ///
-  /// In en, this message translates to:
-  /// **'Start exploring'**
-  String get landingPhoneScreenButton;
-
   /// Footer tagline. {year} is the year the agency opened.
   ///
   /// In en, this message translates to:

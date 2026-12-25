@@ -249,12 +249,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get landingInstallAccent => 'waiting.';
 
   @override
-  String get landingPhoneScreenTitle => 'Where will you go next?';
-
-  @override
-  String get landingPhoneScreenButton => 'Start exploring';
-
-  @override
   String landingFooterTagline(String year) {
     return 'Go further. Feel more. Since $year.';
   }

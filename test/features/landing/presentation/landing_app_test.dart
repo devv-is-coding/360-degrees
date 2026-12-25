@@ -6,6 +6,7 @@ import 'package:dgte_degrees/core/network/api_failure.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_review.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_summary.dart';
 import 'package:dgte_degrees/features/catalog/data/newest_of_each_type_provider.dart';
+import 'package:dgte_degrees/features/catalog/presentation/explore_hero.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_photo.dart';
 import 'package:dgte_degrees/features/catalog/presentation/photo_slides.dart';
 import 'package:dgte_degrees/features/landing/data/app_download_provider.dart';
@@ -28,6 +29,7 @@ import 'package:dgte_degrees/features/landing/presentation/landing_header.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_hero.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_layout.dart';
 import 'package:dgte_degrees/features/landing/presentation/logo_orbit.dart';
+import 'package:dgte_degrees/features/landing/presentation/phone_mockup.dart';
 import 'package:dgte_degrees/features/landing/presentation/scroll_reveal.dart';
 import 'package:dgte_degrees/features/landing/presentation/trip_card.dart';
 import 'package:dgte_degrees/features/landing/presentation/trips_section.dart';
@@ -830,9 +832,9 @@ void main() {
     };
     Finder images(String asset) =>
         find.byWidgetPredicate((w) => w is Image && isAsset(w.image, asset));
-    // Small in the header; large in the hero and the about section.
+    // Small in the header; large in the hero, the about section and on the phone.
     expect(images(currentAgency.logo), findsOneWidget);
-    expect(images(currentAgency.largeLogo), findsNWidgets(2));
+    expect(images(currentAgency.largeLogo), findsNWidgets(3));
   });
 
   group('the hero picture', () {
@@ -917,6 +919,66 @@ void main() {
 
       expect(asked, isFalse);
       expect(slides, findsNothing);
+    });
+  });
+
+  group('the phone', () {
+    final tour = _listing(
+      'caves',
+      name: 'Mabinay Caves Adventure',
+      changes: {
+        'type': 'tour',
+        'image_url': 'https://img.example.com/caves.jpg',
+      },
+    );
+    Finder onPhone(Finder finder) =>
+        find.descendant(of: find.byType(PhoneMockup), matching: finder);
+
+    testWidgets('shows the app\'s own Explore with the agency\'s tours', (
+      tester,
+    ) async {
+      await pumpLanding(
+        tester,
+        tours: () async => [tour, _listing('b'), _listing('c')],
+      );
+
+      expect(onPhone(find.byType(ExploreHero)), findsOneWidget);
+      expect(onPhone(find.text('Dumaguete Tours')), findsOneWidget);
+      expect(onPhone(find.text('Mabinay Caves Adventure')), findsOneWidget);
+      expect(onPhone(find.byType(NavigationBar)), findsOneWidget);
+      expect(onPhone(find.text('Bookings')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('has no tab the plan leaves out', (tester) async {
+      await pumpLanding(
+        tester,
+        config: () async => _config({
+          'features': ['catalog'],
+        }),
+        tours: () async => [tour],
+      );
+
+      expect(onPhone(find.text('Explore')), findsOneWidget);
+      expect(onPhone(find.text('Bookings')), findsNothing);
+    });
+
+    testWidgets('shows the logo, as the app opens, without tours', (
+      tester,
+    ) async {
+      await pumpLanding(tester);
+
+      expect(onPhone(find.byType(AgencyLogo)), findsOneWidget);
+      expect(onPhone(find.byType(ExploreHero)), findsNothing);
+    });
+
+    testWidgets('is only to look at', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await pumpLanding(tester, tours: () async => [tour]);
+
+      expect(find.bySemanticsLabel('Mabinay Caves Adventure'), findsNothing);
+      expect(onPhone(find.byType(TextField)).hitTestable(), findsNothing);
+      semantics.dispose();
     });
   });
 

@@ -1,5 +1,7 @@
 import 'package:dgte_degrees/app/theme/app_palette.dart';
+import 'package:dgte_degrees/features/catalog/data/listing_summary.dart';
 import 'package:dgte_degrees/features/landing/presentation/app_badge.dart';
+import 'package:dgte_degrees/features/landing/presentation/app_preview.dart';
 import 'package:dgte_degrees/features/landing/presentation/echo_rings.dart';
 import 'package:dgte_degrees/features/landing/presentation/eyebrow.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_layout.dart';
@@ -11,12 +13,16 @@ import 'package:dgte_degrees/shared/widgets/split_heading.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// "The world is waiting": the closing call to install, on the brand colour, with the
-/// download button and, on wide screens, a drawing of the app on a phone showing a real [photo].
+/// download button and, on wide screens, the app itself on a phone, showing real [tours].
 class InstallSection extends StatelessWidget {
-  const InstallSection({required this.agencyName, this.photo, super.key});
+  const InstallSection({
+    required this.agencyName,
+    required this.tours,
+    super.key,
+  });
 
   final String agencyName;
-  final Uri? photo;
+  final List<ListingSummary> tours;
 
   @override
   Widget build(BuildContext context) {
@@ -99,10 +105,8 @@ class InstallSection extends StatelessWidget {
                               ScrollReveal(
                                 delay: const Duration(milliseconds: 120),
                                 child: PhoneMockup(
-                                  agencyName: agencyName,
-                                  title: l10n.landingPhoneScreenTitle,
-                                  button: l10n.landingPhoneScreenButton,
-                                  photo: photo,
+                                  screenSize: AppPreview.size,
+                                  screen: AppPreview(tours: tours),
                                 ),
                               ),
                             ],

@@ -186,9 +186,7 @@ class _LandingPageState extends ConsumerState<LandingPage> {
                     key: _installKey,
                     child: InstallSection(
                       agencyName: branding.displayName,
-                      photo: showcase.photos.isEmpty
-                          ? null
-                          : showcase.photos.first.url,
+                      tours: tours,
                     ),
                   ),
                   LandingFooter(
