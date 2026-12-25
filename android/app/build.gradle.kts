@@ -44,6 +44,14 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // tool/build_release.sh builds the app for phones only. Some packages would still bring
+        // their x86_64 parts, and a device that takes those finds no app beside them and crashes.
+        if (providers.gradleProperty("phonesOnly").isPresent) {
+            ndk {
+                abiFilters.clear()
+                abiFilters += listOf("armeabi-v7a", "arm64-v8a")
+            }
+        }
     }
 
     signingConfigs {
