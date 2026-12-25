@@ -106,7 +106,7 @@ The API says which model to ask (`assistant/context`, `model`), so when Google r
 
 ### The web landing page
 
-The web build is the landing page, a second entry point (`lib/main_landing.dart`) that reuses the app's API layer and branding ([ADR 0006](docs/adr/0006-landing-page-in-flutter-web.md)). It reads the agency's app config, its newest tour, hotel and visa listing, and their photos and reviews (one request per listing, `GET listings/{slug}`). Each of the three trip cards shows its listing's featured photo, or a plain coloured box without one. A visa has no picture, so its card is always the coloured box. When the API can't be reached the page still shows, in the colours of the agency's folder. It needs no Firebase and no sign-in.
+The web build is the landing page, a second entry point (`lib/main_landing.dart`) that reuses the app's API layer and branding ([ADR 0006](docs/adr/0006-landing-page-in-flutter-web.md)). It reads the agency's app config, its newest tour, hotel and visa listing, and their photos and reviews (one request per listing, `GET listings/{slug}`). The round picture at the top opens on the logo, then shows the newest tours' featured photos in turn, one every 4 seconds, as at the top of the app's Explore; for visitors who ask for less motion it stays on the logo. Each of the three trip cards shows its listing's featured photo, or a plain coloured box without one. A visa has no picture, so its card is always the coloured box. When the API can't be reached the page still shows, in the colours of the agency's folder. It needs no Firebase and no sign-in.
 
 Run it in Chrome against the local Docker stack (the API allows any origin), or against live:
 

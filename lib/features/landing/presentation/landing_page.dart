@@ -5,6 +5,7 @@ import 'package:dgte_degrees/core/app_config/feature.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_summary.dart';
 import 'package:dgte_degrees/features/catalog/data/newest_of_each_type_provider.dart';
 import 'package:dgte_degrees/features/landing/data/built_in_contacts_provider.dart';
+import 'package:dgte_degrees/features/landing/data/hero_photos_provider.dart';
 import 'package:dgte_degrees/features/landing/data/landing_showcase.dart';
 import 'package:dgte_degrees/features/landing/data/landing_showcase_provider.dart';
 import 'package:dgte_degrees/features/landing/data/next_departure_provider.dart';
@@ -134,6 +135,9 @@ class _LandingPageState extends ConsumerState<LandingPage> {
                   branding: branding,
                   foundedYear: foundedYear,
                   reviews: summarizeReviews(listings),
+                  photos: showListings
+                      ? ref.watch(heroPhotosProvider).value ?? const []
+                      : const [],
                   nextDeparture: showListings
                       ? ref.watch(nextDepartureProvider).value
                       : null,
