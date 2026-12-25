@@ -1,0 +1,122 @@
+# 360 Degrees Travel & Tours, Dumaguete: the first agency.
+#
+# Everything in this file belongs to this agency only. After a change, run
+#   dart run tool/agency.dart use dumaguete
+# which checks it and writes it into the app and the landing page (agencies/README.md).
+#
+# The name, the logo and the two main colours can also be set in the web console. What is set
+# there wins as soon as the app has loaded it; the values here show until then.
+
+# The full name, and the short one under the app's icon.
+name: 360 Degrees Travel & Tours
+short_name: 360 Degrees
+# "Since 2004" on the landing page, when the console has no opening year.
+opened_year: 2004
+# The agency's address on the platform, without https:// or a path.
+api_domain: tenant-360degrees.devv-travels.world
+
+app:
+  # Never change this once customers have the app: a phone would take it for another app.
+  id: world.devvtravels.dumaguete
+  # The start of the APK's file name.
+  file_name: 360-degrees
+  # The file in android/ with this app's signing key (gitignored; README.md, Releasing).
+  signing: key.properties
+  # The newest version customers can download, and the page to get it from. Leave the page
+  # empty until the app is published: the landing page says "coming soon" until then.
+  published_version: 1.0.0
+  download_page:
+
+# This app's ids in the shared Firebase project (public, not secret).
+firebase:
+  android_app_id: 1:947417984316:android:f9c6dd290b8ee3dd0b4239
+  ios_app_id: 1:947417984316:ios:479ad949d311cc910b4239
+  ios_client_id: 947417984316-u5qe8eikdkb6trg35hlir2vlfhnoggso.apps.googleusercontent.com
+
+landing:
+  address: https://360-degrees.devv-travels.world
+  # The Cloudflare Pages project it is published to.
+  pages_project: 360-degrees-travel
+  # What search engines and the browser tab show.
+  page_title: "360 Degrees Travel & Tours: tours, hotel stays and visas in one app"
+  page_description: Browse tours, hotel stays and visa services from 360 Degrees Travel & Tours, book in minutes and keep every trip in one app. Coming soon to Android.
+  # What a link to the page shows in chats and social posts.
+  share_title: "360 Degrees Travel & Tours: your next trip, booked from your phone"
+  share_description: Tours, hotel stays and visa services in one app. Coming soon to Android.
+
+# The corners' roundness, in pixels.
+corners:
+  cards: 20
+  fields: 14
+  sheets: 28
+  landing_cards: 14
+  # Buttons, chips and the search bar: a number, or "pill" for fully round ends.
+  buttons: pill
+
+# The names of the fonts in fonts/, as their licence calls them. The files are always named
+# text-400, text-500, text-600, text-700 (text, by weight) and accent-600 (the second line of
+# the landing page's big headings).
+fonts:
+  text: DM Sans
+  accent: Fraunces
+
+colors:
+  # Buttons, links and prices; then highlights.
+  primary: "#A43263"
+  accent: "#453E68"
+  # Behind the logo in the app's icon.
+  icon_background: "#FDF288"
+
+  light:
+    # The page, and the surfaces around it: behind it, cards and fields, quiet fills.
+    paper: "#F8F6F1"
+    lowest: "#FFFFFF"
+    card: "#FDFCFA"
+    high: "#F0ECE3"
+    highest: "#E8E3D7"
+    # Headings and text, then quieter text.
+    ink: "#1B3343"
+    muted: "#56646A"
+    # The edges of fields and buttons, and hairlines.
+    outline: "#7C878B"
+    line: "#E4DED2"
+    # Small lines above headings, and thin decorative rings.
+    gold: "#8A5F2B"
+    ring: "#DDBF86"
+    # Icon chips and the quote's background, warm chips, icons, pale words on the main colour.
+    mist: "#EEF0EC"
+    mustard: "#E2A548"
+    teal: "#2F7A6E"
+    wheat: "#F7DB9A"
+    # The colour boxes of tours, hotels and visas, from top left to bottom right.
+    sun: ["#E3A04B", "#CB644C"]
+    sea: ["#2F7A85", "#1C4F63"]
+    grove: ["#627D5E", "#2B4944"]
+
+  dark:
+    paper: "#0F1B24"
+    lowest: "#0A141B"
+    card: "#16252F"
+    high: "#213440"
+    highest: "#2A3E4B"
+    ink: "#F3EFE6"
+    muted: "#ABB7BC"
+    outline: "#76868F"
+    line: "#2B3B46"
+    gold: "#E0B77A"
+    ring: "#6E5B3B"
+    mist: "#1A2A34"
+    mustard: "#E2A548"
+    teal: "#6FB7AA"
+    wheat: "#F7DB9A"
+    sun: ["#E3A04B", "#CB644C"]
+    sea: ["#2F7A85", "#1C4F63"]
+    grove: ["#627D5E", "#2B4944"]
+
+# This agency's own words. Any text of lib/l10n/app_en.arb can be replaced here under its name
+# there (the landing page's start with "landing"); the rest keep the shared words. Keep names
+# in braces, such as {agencyName}, as they are.
+texts:
+  landingHeroBody: Beautiful places, brilliant people, and one easy way to book them. {agencyName}, your travel agency in Dumaguete City, is bringing its tours, hotel stays and visa services to an app.
+  # The big words beside the hero's logo, above "of wonder". Without this line neither shows.
+  landingWonderMark: 360°

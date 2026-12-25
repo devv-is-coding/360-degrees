@@ -130,7 +130,7 @@ void main() {
     }
   });
 
-  test('text is in DM Sans, accents in Fraunces', () {
+  test('text is in the text font, accents in the accent font', () {
     final text = buildAppTheme(builtInBranding, Brightness.light).textTheme;
 
     expect(text.bodyMedium?.fontFamily, appTextFont);

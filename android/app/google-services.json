@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "947417984316-bms7crfnf4et4fe6fiei5kqfqmdkb0p9.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "world.devvtravels.dumaguete",
+            "certificate_hash": "0ede742fed096a28dbac14243d8f52097cbead08"
+          }
+        },
+        {
           "client_id": "947417984316-gkojick9h3548v7akhn33vbks68t10c3.apps.googleusercontent.com",
           "client_type": 3
         }
@@ -29,6 +37,13 @@
             {
               "client_id": "947417984316-gkojick9h3548v7akhn33vbks68t10c3.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "947417984316-u5qe8eikdkb6trg35hlir2vlfhnoggso.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "world.devvtravels.dumaguete"
+              }
             }
           ]
         }

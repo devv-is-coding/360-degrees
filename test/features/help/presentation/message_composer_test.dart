@@ -1,6 +1,7 @@
 import 'package:dgte_degrees/app/theme/app_theme.dart';
 import 'package:dgte_degrees/core/app_config/built_in_branding.dart';
 import 'package:dgte_degrees/features/help/presentation/message_composer.dart';
+import 'package:dgte_degrees/l10n/agency_localizations.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,7 +17,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           theme: theme,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: agencyLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: MessageComposer(

@@ -1,6 +1,7 @@
 import 'package:dgte_degrees/app/router/app_router.dart';
 import 'package:dgte_degrees/core/auth/firebase_session_failure.dart';
 import 'package:dgte_degrees/features/account/data/transfer_store.dart';
+import 'package:dgte_degrees/features/account/presentation/google_logo.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -195,6 +196,34 @@ void main() {
     testWidgets('Google shows only in a build that has it', (tester) async {
       await open(tester, '/sign-in');
       expect(find.text('Continue with Google'), findsNothing);
+      container.read(appRouterProvider).go('/sign-in/new');
+      await tester.pumpAndSettle();
+      expect(find.text('Continue with Google'), findsNothing);
+      expect(find.text('or'), findsNothing);
+    });
+
+    testWidgets('a new account by Google after another was refused stays in '
+        'Firebase', (tester) async {
+      api.on('POST', 'auth/firebase', [
+        refusalReply(
+          409,
+          'account_belongs_to_another_agency',
+          'Your account is with another agency.',
+        ),
+        signedInReply(),
+      ]);
+      await open(tester, '/sign-in', google: true);
+      await tester.tap(find.text('Continue with Google'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Create an account'));
+      await tester.tap(find.text('Create an account'));
+      await tester.pumpAndSettle();
+      expect(firebase.calls.last, 'signOut');
+
+      await tester.tap(find.text('Continue with Google'));
+      await tester.pumpAndSettle();
+      expect(location(), '/account');
+      expect(firebase.calls.last, isNot('signOut'));
     });
 
     testWidgets('signs in with Google', (tester) async {
@@ -305,10 +334,93 @@ void main() {
       expect(location(), '/account');
     });
 
+    testWidgets('makes the account with Google, with nothing to fill in', (
+      tester,
+    ) async {
+      api.on('POST', 'auth/firebase', [signedInReply()]);
+      await open(tester, '/sign-in/new?from=%2Fbookings', google: true);
+      final button = find.widgetWithText(
+        OutlinedButton,
+        'Continue with Google',
+      );
+      expect(
+        find.descendant(of: button, matching: find.byType(GoogleLogo)),
+        findsOneWidget,
+      );
+
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+
+      expect(tokens.token, '12|Jm3k');
+      expect(location(), '/bookings');
+    });
+
+    testWidgets('closing Google\'s sheet leaves the form as it was', (
+      tester,
+    ) async {
+      firebase.idTokens = [null];
+      await open(tester, '/sign-in/new', google: true);
+      await tester.enterText(field('First name'), 'Maria');
+      await tester.tap(find.text('Continue with Google'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Maria'), findsOneWidget);
+      expect(find.byIcon(Icons.error_outline), findsNothing);
+      expect(tokens.token, isNull);
+    });
+
+    testWidgets('Google failing says so by its button', (tester) async {
+      firebase.failure = const FirebaseSessionFailure(
+        FirebaseSessionProblem.unavailable,
+        'secret detail',
+      );
+      await open(tester, '/sign-in/new', google: true);
+      await tester.tap(find.text('Continue with Google'));
+      await tester.pumpAndSettle();
+
+      final why = find.text("That didn't work. Please try again shortly.");
+      expect(why, findsOneWidget);
+      expect(
+        tester.getTopLeft(why).dy,
+        lessThan(tester.getTopLeft(field('First name')).dy),
+      );
+    });
+
+    testWidgets('a Google account of another agency can ask to move', (
+      tester,
+    ) async {
+      api.on('POST', 'auth/firebase', [
+        refusalReply(
+          409,
+          'account_belongs_to_another_agency',
+          'Your account is with another agency.',
+        ),
+      ]);
+      await open(tester, '/sign-in/new', google: true);
+      await tester.tap(find.text('Continue with Google'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Your account is with another agency.'), findsOneWidget);
+      expect(find.text('Ask to move here'), findsOneWidget);
+      expect(firebase.calls, isNot(contains('signOut')));
+
+      container.read(appRouterProvider).go('/sign-in');
+      await tester.pumpAndSettle();
+      expect(firebase.calls.last, 'signOut');
+    });
+
     testWidgets('a read-only agency takes no new accounts, and says why', (
       tester,
     ) async {
-      await open(tester, '/sign-in/new', readOnly: true);
+      await open(tester, '/sign-in/new', readOnly: true, google: true);
+      expect(
+        tester
+            .widget<OutlinedButton>(
+              find.widgetWithText(OutlinedButton, 'Continue with Google'),
+            )
+            .onPressed,
+        isNull,
+      );
 
       expect(find.text('The agency is paused.'), findsOneWidget);
       expect(

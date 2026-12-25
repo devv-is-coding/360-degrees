@@ -21,7 +21,7 @@ failed=0
 err() { echo "::error::$*"; failed=1; }
 
 # Files that must never be committed.
-private_files='(^|/)(\.env(\.[^/]*)?|\.envrc|\.netrc|\.npmrc|\.pypirc|key\.properties|local\.properties|settings\.local\.json|id_(rsa|dsa|ecdsa|ed25519)|(PLAN|TODO|PROGRESS|API|prompt)\.md|[^/]*(service[-_]?account|adminsdk)[^/]*\.json|[^/]*\.(jks|keystore|p12|pfx|p8|pem|key|cer|mobileprovision|provisionprofile))$'
+private_files='(^|/)(\.env(\.[^/]*)?|\.envrc|\.netrc|\.npmrc|\.pypirc|key(-[^/]*)?\.properties|local\.properties|settings\.local\.json|id_(rsa|dsa|ecdsa|ed25519)|(PLAN|TODO|PROGRESS|API|prompt)\.md|[^/]*(service[-_]?account|adminsdk)[^/]*\.json|[^/]*\.(jks|keystore|p12|pfx|p8|pem|key|cer|mobileprovision|provisionprofile))$'
 # A template without values is fine.
 allowed_files='(^|/)\.env\.(example|sample)$'
 # Firebase's public app config: the only place a Google API key may be.

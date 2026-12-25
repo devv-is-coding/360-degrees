@@ -11,15 +11,22 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// The release key, in android/key.properties (gitignored; README.md, Releasing). Without it, as in
-// CI, release builds are signed with the debug key: good for trying, never for customers.
+// The agency this build is for: its app id, name and signing key (agencies/README.md).
+val agency =
+    Properties().apply {
+        rootProject.file("agency.properties").reader(Charsets.UTF_8).use { load(it) }
+    }
+
+// The release key, in the agency's own file in android/ (gitignored; README.md, Releasing). Without
+// it, as in CI, release builds are signed with the debug key: good for trying, never for customers.
 val releaseKey =
-    rootProject.file("key.properties").takeIf { it.exists() }?.let { file ->
+    rootProject.file(agency.getProperty("signing")).takeIf { it.exists() }?.let { file ->
         Properties().apply { file.inputStream().use { load(it) } }
     }
 
 android {
-    namespace = "world.devvtravels.dumaguete"
+    // Where the code lives, the same for every agency. It is not the app's id.
+    namespace = "world.devvtravels.app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -29,13 +36,22 @@ android {
     }
 
     defaultConfig {
-        applicationId = "world.devvtravels.dumaguete"
+        applicationId = agency.getProperty("appId")
+        manifestPlaceholders["agencyLabel"] = agency.getProperty("label")
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // tool/build_release.sh builds the app for phones only. Some packages would still bring
+        // their x86_64 parts, and a device that takes those finds no app beside them and crashes.
+        if (providers.gradleProperty("phonesOnly").isPresent) {
+            ndk {
+                abiFilters.clear()
+                abiFilters += listOf("armeabi-v7a", "arm64-v8a")
+            }
+        }
     }
 
     signingConfigs {

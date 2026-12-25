@@ -69,7 +69,7 @@ GoRouter appRouter(Ref ref) {
         routes: [
           GoRoute(
             path: _under(AppRoute.signIn, AppRoute.signUpPath),
-            builder: (context, state) => const SignUpScreen(),
+            builder: (context, state) => SignUpScreen(from: _returnPath(state)),
           ),
           GoRoute(
             path: _under(AppRoute.signIn, AppRoute.forgotPasswordPath),

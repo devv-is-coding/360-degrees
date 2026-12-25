@@ -11,14 +11,31 @@ void main() {
   });
 
   test('keeps the last config json', () async {
-    final cache = PrefsAppConfigCache(SharedPreferencesAsync());
+    final cache = PrefsAppConfigCache(SharedPreferencesAsync(), 'a.example');
 
     expect(await cache.read(), isNull);
     await cache.write('{"a":1}');
     expect(await cache.read(), '{"a":1}');
     expect(
-      await PrefsAppConfigCache(SharedPreferencesAsync()).read(),
+      await PrefsAppConfigCache(SharedPreferencesAsync(), 'a.example').read(),
       '{"a":1}',
     );
+  });
+
+  test('a config kept from another agency address is not used', () async {
+    final prefs = SharedPreferencesAsync();
+    await PrefsAppConfigCache(prefs, 'old.example').write('{"a":1}');
+
+    final cache = PrefsAppConfigCache(prefs, 'new.example');
+    expect(await cache.read(), isNull);
+    await cache.write('{"a":2}');
+    expect(await cache.read(), '{"a":2}');
+  });
+
+  test('a config kept before addresses were noted is not used', () async {
+    final prefs = SharedPreferencesAsync();
+    await prefs.setString('app_config_json', '{"a":1}');
+
+    expect(await PrefsAppConfigCache(prefs, 'new.example').read(), isNull);
   });
 }

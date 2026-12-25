@@ -1,13 +1,11 @@
-import 'dart:async';
-
 import 'package:dgte_degrees/app/router/app_redirect.dart';
 import 'package:dgte_degrees/app/router/app_route.dart';
-import 'package:dgte_degrees/core/network/api_failure.dart';
-import 'package:dgte_degrees/features/account/data/auth_service.dart';
-import 'package:dgte_degrees/features/account/data/auth_service_provider.dart';
 import 'package:dgte_degrees/features/account/data/google_sign_in_available_provider.dart';
 import 'package:dgte_degrees/features/account/data/transfer_controller.dart';
 import 'package:dgte_degrees/features/account/data/transfer_proof.dart';
+import 'package:dgte_degrees/features/account/presentation/account_entry.dart';
+import 'package:dgte_degrees/features/account/presentation/google_button.dart';
+import 'package:dgte_degrees/features/account/presentation/or_divider.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:dgte_degrees/shared/forms/app_text_field.dart';
 import 'package:dgte_degrees/shared/forms/form_checks.dart';
@@ -35,45 +33,30 @@ class SignInScreen extends ConsumerStatefulWidget {
 }
 
 class _SignInScreenState extends ConsumerState<SignInScreen>
-    with Submission, FormSubmission {
+    with Submission, FormSubmission, AccountEntry {
   final _email = TextEditingController();
   final _password = TextEditingController();
 
-  /// How the customer just proved an account that is with another agency.
-  TransferProof? _moveProof;
+  @override
+  String? get returnTo => widget.from;
 
   @override
   Set<String> get fieldNames => const {'email', 'password'};
 
-  late final AuthService _auth;
-
-  @override
-  void initState() {
-    super.initState();
-    _auth = ref.read(authServiceProvider);
-  }
-
   @override
   void dispose() {
-    _dropProof();
     _email.dispose();
     _password.dispose();
     super.dispose();
   }
 
-  /// Forgets who was asking to move, and leaves Firebase if that was with Google.
-  void _dropProof() {
-    if (_moveProof is GoogleProof) unawaited(_auth.leaveFirebase());
-    _moveProof = null;
-  }
-
   Future<void> _signIn() async {
     final email = _email.text.trim();
     final password = _password.text;
-    _dropProof();
+    dropProof();
     final signedIn = await submit(
-      () => _orOfferMove(
-        _auth.signIn(email: email, password: password),
+      () => orOfferMove(
+        auth.signIn(email: email, password: password),
         EmailProof(email: email, password: password),
       ),
     );
@@ -81,33 +64,12 @@ class _SignInScreenState extends ConsumerState<SignInScreen>
     if (signedIn) TextInput.finishAutofillContext();
   }
 
-  Future<void> _signInWithGoogle() {
-    _dropProof();
-    return run(
-      () => _orOfferMove(_auth.signInWithGoogle(), const GoogleProof()),
-    );
+  /// To the sign-up form, which starts afresh.
+  void _signUp() {
+    dropProof();
+    clearFailure();
+    open(AppRoute.signUpPath);
   }
-
-  Future<void> _orOfferMove(Future<void> signIn, TransferProof proof) async {
-    try {
-      await signIn;
-    } on ApiRefusal catch (failure) {
-      if (failure.code == AuthService.otherAgencyCode) _moveProof = proof;
-      rethrow;
-    }
-  }
-
-  Future<void> _askToMove(TransferProof proof) async {
-    final asked = await run(
-      () => ref.read(transferControllerProvider.notifier).ask(proof),
-    );
-    if (!asked) return;
-    _moveProof = null;
-    if (mounted) _open(AppRoute.movePath);
-  }
-
-  void _open(String path, {Object? extra}) =>
-      context.go(AppRoute.withReturn(path, widget.from), extra: extra);
 
   /// Back to where the customer was, unless that screen needs them signed in.
   void _close() {
@@ -123,7 +85,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen>
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final transfer = ref.watch(transferControllerProvider);
-    final moveProof = _moveProof;
+    final onAskToMove = this.onAskToMove;
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
@@ -138,7 +100,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen>
           const SizedBox(height: 24),
           if (transfer.value != null || transfer.hasError) ...[
             OutlinedButton.icon(
-              onPressed: () => _open(AppRoute.movePath),
+              onPressed: () => open(AppRoute.movePath),
               icon: const Icon(Icons.swap_horiz),
               label: Text(l10n.moveCard),
             ),
@@ -168,15 +130,15 @@ class _SignInScreenState extends ConsumerState<SignInScreen>
             alignment: AlignmentDirectional.centerEnd,
             child: TextButton(
               onPressed: () =>
-                  _open(AppRoute.forgotPasswordPath, extra: _email.text.trim()),
+                  open(AppRoute.forgotPasswordPath, extra: _email.text.trim()),
               child: Text(l10n.signInForgot),
             ),
           ),
           const SizedBox(height: 12),
           FormFailure(
             failure: failure,
-            actionLabel: moveProof == null ? null : l10n.moveAsk,
-            onAction: moveProof == null ? null : () => _askToMove(moveProof),
+            actionLabel: onAskToMove == null ? null : l10n.moveAsk,
+            onAction: onAskToMove,
           ),
           SubmitButton(
             label: l10n.signInAction,
@@ -184,11 +146,8 @@ class _SignInScreenState extends ConsumerState<SignInScreen>
             onPressed: _signIn,
           ),
           if (ref.watch(googleSignInAvailableProvider)) ...[
-            const SizedBox(height: 12),
-            OutlinedButton(
-              onPressed: busy ? null : _signInWithGoogle,
-              child: Text(l10n.signInGoogle),
-            ),
+            const OrDivider(),
+            GoogleButton(onPressed: busy ? null : enterWithGoogle),
           ],
           const SizedBox(height: 24),
           Wrap(
@@ -196,10 +155,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen>
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Text(l10n.signInNew),
-              TextButton(
-                onPressed: () => _open(AppRoute.signUpPath),
-                child: Text(l10n.signUpLink),
-              ),
+              TextButton(onPressed: _signUp, child: Text(l10n.signUpLink)),
             ],
           ),
         ],

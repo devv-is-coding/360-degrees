@@ -178,7 +178,9 @@ void main() {
     expect(find.text('Clear filters'), findsNothing);
   });
 
-  testWidgets('a type chip asks for that type only', (tester) async {
+  testWidgets('opens on the tours, and the other chips ask for theirs', (
+    tester,
+  ) async {
     api.answer(
       'GET',
       'listings',
@@ -186,14 +188,22 @@ void main() {
     );
     await pumpApp(tester, api);
     await tester.pumpAndSettle();
-    expect(find.text('Trip all'), findsOneWidget);
+    final chip = find.widgetWithText(ChoiceChip, 'Tours');
+    expect(tester.widget<ChoiceChip>(chip).selected, isTrue);
+    expect(api.requestsTo('GET', 'listings'), hasLength(1));
+    expect(find.text('Trip tour'), findsOneWidget);
 
     await tester.tap(find.widgetWithText(ChoiceChip, 'Hotel stays'));
     await tester.pumpAndSettle();
 
     expect(lastQuery()['type'], 'hotel');
     expect(find.text('Trip hotel'), findsOneWidget);
-    expect(find.text('Trip all'), findsNothing);
+    expect(find.text('Trip tour'), findsNothing);
+
+    await tester.tap(find.widgetWithText(ChoiceChip, 'All'));
+    await tester.pumpAndSettle();
+    expect(lastQuery(), isNot(contains('type')));
+    expect(find.text('Trip all'), findsOneWidget);
   });
 
   testWidgets('searching looks by name or place, and clearing ends it', (
@@ -412,9 +422,28 @@ void main() {
       findsNothing,
     );
 
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Tours'));
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Hotel stays'));
     await tester.pumpAndSettle();
     expect(row, findsNothing);
+  });
+
+  testWidgets('the top shows the featured photos, never a visa\'s', (
+    tester,
+  ) async {
+    api.on('GET', 'listings', [
+      listingsPage([
+        _item('v', {'type': 'visa', 'image_url': 'https://img.example/v.jpg'}),
+        _item('h', {'type': 'hotel', 'image_url': 'https://img.example/h.jpg'}),
+        _item('n'),
+        _item('t', {'image_url': 'https://img.example/t.jpg'}),
+        _item('again', {'image_url': 'https://img.example/t.jpg'}),
+      ]),
+    ]);
+    await pumpApp(tester, api);
+    await tester.pumpAndSettle();
+
+    final hero = tester.widget<ExploreHero>(find.byType(ExploreHero));
+    expect(hero.photos.map((photo) => photo.path), ['/h.jpg', '/t.jpg']);
   });
 
   testWidgets('the photo runs behind the status bar, the words do not', (
@@ -517,7 +546,7 @@ void main() {
     await tester.tap(find.text('Clear filters'));
     await tester.pumpAndSettle();
 
-    expect(lastQuery(), {'sort': 'newest'});
+    expect(lastQuery(), {'type': 'tour', 'sort': 'newest'});
     expect(find.text('Trip a'), findsOneWidget);
   });
 

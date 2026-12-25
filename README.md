@@ -1,21 +1,29 @@
-# 360 Degrees Travel & Tours
+# Travel agency app and landing page
 
-The customer app of 360 Degrees Travel & Tours, a travel agency in Dumaguete. Customers browse the agency's tours, hotel stays and visa services, book and pay, follow their bookings, chat with the agency and check in on their trips.
+The customer app and landing page of the agencies on a travel platform, one app for each agency from this one project. The first is 360 Degrees Travel & Tours, in Dumaguete. Customers browse the agency's tours, hotel stays and visa services, book and pay, follow their bookings, chat with the agency and check in on their trips.
 
 The app is released for Android only for now; the iOS version is built in CI. The web build is a landing page for the agency: it promotes the app, with no sign-in and no booking.
 
 It talks only to the agency's own REST API, on the travel-agency platform (the `tenant-platform` repository), and uses the platform's shared Firebase project for sign-in, chat messages and the AI assistant.
 
-> **Status:** built: the web landing page, accounts, the catalog, bookings and payments, reviews, saved trips, alerts, the chat with an agent, the assistant and checking in with QR codes. Not published yet: where to is still to be chosen.
+> **Status:** built: the web landing page, accounts, the catalog, bookings and payments, reviews, saved trips, alerts, the chat with an agent, the assistant and checking in with QR codes. Not published yet.
 
-## Identity
+## Agencies
+
+Everything that belongs to one agency (name, addresses, app id, colours, corners, fonts, logo, own words) is in its folder in `agencies/`. To change a look or add an agency, see [agencies/README.md](agencies/README.md); why it works this way is in [ADR 0007](docs/adr/0007-one-app-per-agency-from-one-codebase.md).
+
+```sh
+dart run tool/agency.dart use dumaguete   # after a change in agencies/dumaguete/
+```
+
+The agency in use now, and the only one so far:
 
 | | |
 | --- | --- |
 | Full name | 360 Degrees Travel & Tours |
 | Name under the icon | 360 Degrees |
 | Android application id, iOS bundle id | `world.devvtravels.dumaguete` |
-| Agency API | `https://360degrees.devv-travels.world/api/v1/` (live), `http://dumaguete.localhost:8000/api/v1/` (local Docker stack) |
+| Agency API | `https://tenant-360degrees.devv-travels.world/api/v1/` (live), `http://dumaguete.localhost:8000/api/v1/` (local Docker stack) |
 
 ## Getting started
 
@@ -31,11 +39,11 @@ The first line turns on the git hooks that stop a commit or push holding sensiti
 
 Development uses the backend's local Docker stack (the `tenant-platform` repository) first, and the live API later: see [ADR 0003](docs/adr/0003-local-docker-backend-first.md).
 
-The app is told which agency to talk to with `--dart-define`s; it refuses to start without `AGENCY_DOMAIN`.
+The app talks to the address in its agency's folder. `--dart-define`s give it the key, or another address; without either it refuses to start.
 
 | Define | Value |
 |---|---|
-| `AGENCY_DOMAIN` | Required. The agency's host, with its port if any, no scheme or path |
+| `AGENCY_DOMAIN` | Only for the local Docker stack: a host to use instead of the agency's own, with its port, no scheme or path |
 | `API_SCHEME` | `https` (default), or `http` for the local Docker stack |
 | `CUSTOMER_API_KEY` | The key the API asks for, sent as `X-App-Key`. The live API refuses requests without it; a local stack with no key set ignores it. Never commit it, and never use the backend's own `APP_KEY` here: that is its master secret |
 | `DEV_CONNECT_HOST` | Debug and profile builds only. The host the connection is opened to, while requests keep the agency domain |
@@ -49,7 +57,7 @@ adb reverse tcp:8000 tcp:8000
 flutter run -d <device-id> --dart-define=AGENCY_DOMAIN=dumaguete.localhost:8000 --dart-define=API_SCHEME=http --dart-define=DEV_CONNECT_HOST=127.0.0.1
 ```
 
-Against the live API, copy `.env.example` to `.env` (gitignored), fill in the agency's domain and the key there, then:
+Against the live API, copy `.env.example` to `.env` (gitignored), fill in the key there, then:
 
 ```sh
 flutter run -d <device-id> --dart-define-from-file=.env
@@ -61,19 +69,23 @@ On Windows, always run Flutter from the same spelling of the folder, `D:\...`, n
 
 ### Firebase
 
-The app uses the platform's Firebase project, `devv-travels`. Its config files (`lib/firebase_options.dart`, `android/app/google-services.json`, `firebase.json`) were written by `flutterfire configure` and hold only public identifiers, so they are committed. Rerun `flutterfire configure` after adding a platform or a Firebase package that needs a Gradle plugin.
+The app uses the platform's Firebase project, `devv-travels`. Its config files (`lib/firebase_options.dart`, `android/app/google-services.json`, `firebase.json`) were written by `flutterfire configure` and hold only public identifiers, so they are committed. Every agency's app is an app of its own in that project: its ids are in the agency's folder. Rerun `flutterfire configure` after adding a platform or a Firebase package that needs a Gradle plugin.
 
 - Crashlytics reports crashes from profile and release builds only; debug builds send nothing.
 - App Check uses Play Integrity and App Attest in release builds. Until Play Integrity is set up (*Releasing*), the assistant answers in debug and profile builds only. Debug and profile builds use the debug provider, which prints a debug token to the device log (`DebugAppCheckProvider`); register it in the Firebase console (App Check, *Manage debug tokens*). The assistant runs in a Firebase app of its own and has a token of its own, printed at the first question. A debug token lets anyone pass as the app: never commit or share it.
 
 #### Google sign-in
 
-"Continue with Google" is hidden until the build is told it can work, because Google only accepts an app whose signing key it knows. To switch it on:
+"Continue with Google" signs in, or makes the account the first time. Google only accepts an app signed with a key it knows, so the button shows only in a build that is told it can work:
+
+- `tool/build_release.sh` turns it on by itself when `android/app/google-services.json` has a client for the agency's app, as 360 Degrees has for its release key.
+- Any other build hides it. To try it with `flutter run`, add the debug key as below, then add `--dart-define=GOOGLE_SIGN_IN=true`.
+
+To add a key, for a new agency or a new computer:
 
 1. Get the SHA-1 of the key the build is signed with: `cd android && ./gradlew signingReport` (`Variant: debug` for `flutter run`, `Variant: release` for the app customers install).
-2. Firebase console, project `devv-travels`: *Project settings*, *General*, *Your apps*, the Android app `world.devvtravels.dumaguete`, *Add fingerprint*. In *Authentication*, *Sign-in method*, Google must be enabled.
+2. Firebase console, project `devv-travels`: *Project settings*, *General*, *Your apps*, the agency's Android app, *Add fingerprint*. In *Authentication*, *Sign-in method*, Google must be enabled.
 3. Download `google-services.json` there and put it in `android/app/`.
-4. Add `--dart-define=GOOGLE_SIGN_IN=true` to the run or build command.
 
 It is on Android only for now.
 
@@ -94,7 +106,7 @@ The API says which model to ask (`assistant/context`, `model`), so when Google r
 
 ### The web landing page
 
-The web build is the landing page, a second entry point (`lib/main_landing.dart`) that reuses the app's API layer and branding ([ADR 0006](docs/adr/0006-landing-page-in-flutter-web.md)). It reads the agency's app config, its newest tour, hotel and visa listing, and their photos and reviews (one request per listing, `GET listings/{slug}`). Each of the three trip cards shows its listing's featured photo, or a plain coloured box without one. When the API can't be reached the page still shows, in the 360 Degrees logo colours. It needs no Firebase and no sign-in.
+The web build is the landing page, a second entry point (`lib/main_landing.dart`) that reuses the app's API layer and branding ([ADR 0006](docs/adr/0006-landing-page-in-flutter-web.md)). It reads the agency's app config, its newest tour, hotel and visa listing, and their photos and reviews (one request per listing, `GET listings/{slug}`). The round picture at the top opens on the logo, then shows the newest tours' featured photos in turn, one every 4 seconds, as at the top of the app's Explore; for visitors who ask for less motion it stays on the logo. Each of the three trip cards shows its listing's featured photo, or a plain coloured box without one. A visa has no picture, so its card is always the coloured box. When the API can't be reached the page still shows, in the colours of the agency's folder. It needs no Firebase and no sign-in.
 
 Run it in Chrome against the local Docker stack (the API allows any origin), or against live:
 
@@ -111,14 +123,14 @@ flutter build web --release --wasm -t lib/main_landing.dart --dart-define-from-f
 
 What keeps it fast (check it again with a release build after changing any of these):
 
-- `web/index.html` fetches the program, fonts and logo at once instead of one after another. `test/web/index_html_test.dart` fails when a font is added or renamed without it.
-- `web/_headers` (read by Cloudflare Pages) turns on cross-origin isolation, so Flutter draws on its own thread, and keeps fonts and the logo for a week: give a changed logo a new file name, or returning visitors see the old one until then.
+- `web/index.html` fetches the program, fonts and logo at once instead of one after another. It is made from `tool/agency/web/index.html`: change that one, then run `dart run tool/agency.dart use dumaguete`. `test/web/index_html_test.dart` fails when a font is added or renamed without it.
+- `web/_headers` (read by Cloudflare Pages) turns on cross-origin isolation, so Flutter draws on its own thread, and keeps fonts and the logo for a day: a returning visitor may see an old logo once more after it changed.
 - The first frame draws only the header and hero; the other sections follow in the next one.
 - The echoing rings share one clock of 30 steps a second and rest out of sight, so an idle page does almost nothing.
 
-CI deploys every push to `main` to Cloudflare Pages (free plan, [ADR 0004](docs/adr/0004-free-forever-services.md)), at `https://360-degrees.devv-travels.world` (and `https://360-degrees-travel.pages.dev`; `360-degrees.pages.dev` belongs to another company). Set up once, in the Cloudflare dashboard and the GitHub repository:
+CI deploys each agency's page on every push to `main` to Cloudflare Pages (free plan, [ADR 0004](docs/adr/0004-free-forever-services.md)); the one of 360 Degrees is at `https://360-degrees.devv-travels.world` (and `https://360-degrees-travel.pages.dev`; `360-degrees.pages.dev` belongs to another company). Set up once, in the Cloudflare dashboard and the GitHub repository:
 
-1. Create a Pages project named `360-degrees-travel` with *Direct Upload* (upload any placeholder file to create it).
+1. For each agency, create a Pages project with the name in its folder (`landing.pages_project`, here `360-degrees-travel`) with *Direct Upload* (upload any placeholder file to create it).
 2. Create an API token with the permission *Account, Cloudflare Pages, Edit*.
 3. Add the repository secrets `CLOUDFLARE_API_TOKEN` (the token) and `CLOUDFLARE_ACCOUNT_ID` (the account id from the dashboard's sidebar).
 
@@ -126,23 +138,21 @@ CI deploys every push to `main` to Cloudflare Pages (free plan, [ADR 0004](docs/
 
 Until all three secrets exist, the deploy job skips with a warning instead of failing.
 
-The address `360-degrees.devv-travels.world` is a custom domain of the Pages project, with a CNAME record at the DNS provider (Spaceship) pointing to `360-degrees-travel.pages.dev`. Never add a record under the backend's name (such as `get.360degrees`) unless `360degrees` has its own A record: the domain's catch-all record then stops covering `360degrees`, and the API goes down.
+The address `360-degrees.devv-travels.world` is a custom domain of the Pages project, with a CNAME record at the DNS provider (Spaceship) pointing to `360-degrees-travel.pages.dev`. Never add a record under the backend's name (such as `get.tenant-360degrees`) unless `tenant-360degrees` has its own A record: the domain's catch-all record then stops covering it, and the API goes down.
 
 ### The icon and the opening screen
 
-The app and site icons come from `assets/branding/logo_source.png`. After changing it or `flutter_launcher_icons.yaml`:
+The app and site icons, and the logo of the opening screen, are made from the agency's `logo_source.png` by `dart run tool/agency.dart use <agency>`.
 
-1. Run `dart run flutter_launcher_icons`.
-2. Undo two faults of that tool: `git restore ios/Runner.xcodeproj/project.pbxproj ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json`, and delete the 50x50, 57x57 and 72x72 icons it adds next to that last file.
-3. Cut the logo to its circle for the opening screens: `android/app/src/main/res/drawable-xxhdpi/launch_logo.png` (384 px) and `LaunchImage` in `ios/Runner/Assets.xcassets/` (128, 256 and 384 px).
-
-The opening screen shows before Flutter runs, so its colours are written in the Android and iOS files. `test/platform/opening_screen_test.dart` fails when they differ from the app's theme.
+The opening screen shows before Flutter runs, so its colours are written in the Android and iOS files, by the same command. `test/platform/opening_screen_test.dart` fails when they differ from the app's theme.
 
 ### Releasing
 
 The app is given out as one APK, outside Google Play and the App Store. **Publish nothing until the owner names the place and says go.**
 
 Once, before the first release:
+
+Each agency has its own key and its own file in `android/`, named in its folder (`app.signing`): here `key.properties`.
 
 1. Make the release key, and answer its questions. Then copy the file and its password somewhere safe outside this computer: a phone accepts an update only when it is signed with the same key, so losing it means every customer has to uninstall the app first.
 
@@ -157,9 +167,9 @@ Once, before the first release:
 For each version:
 
 1. Raise both numbers of `version` in `pubspec.yaml`, e.g. `1.1.0+2`: the first is what customers see, the second must go up for a phone to accept the update.
-2. `bash tool/build_release.sh` builds `release/<version>/360-degrees-<version>.apk` against the live API. Give customers only this one: a plain `flutter build apk --release` without `android/key.properties` is signed with the debug key, and could never be updated. Keep the whole folder: without its symbols a crash report can't be read. The script prints the command that sends them to Crashlytics.
+2. `bash tool/build_release.sh` builds the agency in use, as `release/<agency>/<version>/<name>-<version>.apk`, against its live API. Give customers only this one: a plain `flutter build apk --release` without `android/key.properties` is signed with the debug key, and could never be updated. Keep the whole folder: without its symbols a crash report can't be read. The script prints the command that sends them to Crashlytics.
 3. Install it on a phone over the version before, and try it.
-4. Publish the APK. Then put its page in `appDownload` (`lib/features/landing/data/app_download_provider.dart`), and its version and page in `web/app-version.json`. In the same change, take "coming soon" out of the landing page's texts: `landingListingsFooterLink`, `landingInstallBody` and `landingAboutBody` in `lib/l10n/app_en.arb`, and `web/index.html`. Once that is merged to `main` the landing page leads to it, and apps already installed offer it the next time they start.
+4. Publish the APK. Then put its version and page in the agency's folder (`app.published_version` and `app.download_page`). In the same change, take "coming soon" out of its words there: `landing.page_description` and `landing.share_description`, and its own `landingListingsFooterLink`, `landingInstallBody`, `landingBookBody` and `landingAboutBody` under `texts`. Run `dart run tool/agency.dart use <agency>`. Once that is merged to `main` the landing page leads to it, and apps already installed offer it the next time they start.
 
 The page must start with `https://`. Android asks customers once to allow installing apps from their browser.
 

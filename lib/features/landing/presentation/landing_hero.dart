@@ -12,13 +12,14 @@ import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:dgte_degrees/shared/widgets/split_heading.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The first screen: the pitch for the app with two buttons, and the agency's logo in its
-/// rings beside it. Under the buttons, the agency's real average rating when it has reviews.
+/// The first screen: the pitch for the app with two buttons, and the agency's logo and trip
+/// photos in their rings beside it. Under the buttons, the agency's real average rating when it has reviews.
 class LandingHero extends StatelessWidget {
   const LandingHero({
     required this.branding,
     required this.foundedYear,
     required this.reviews,
+    required this.photos,
     required this.nextDeparture,
     required this.primaryLabel,
     required this.onPrimary,
@@ -32,6 +33,9 @@ class LandingHero extends StatelessWidget {
 
   /// The newest listings' reviews together; null hides the rating.
   final ReviewSummary? reviews;
+
+  /// The trips' photos, shown in turn where the logo opens; empty keeps the logo.
+  final List<Uri> photos;
 
   /// The trip that leaves soonest, for the card beside the logo; null hides it.
   final ListingSummary? nextDeparture;
@@ -54,7 +58,11 @@ class LandingHero extends StatelessWidget {
       secondaryLabel: secondaryLabel,
       onSecondary: onSecondary,
     );
-    final orbit = LogoOrbit(branding: branding, nextDeparture: nextDeparture);
+    final orbit = LogoOrbit(
+      branding: branding,
+      photos: photos,
+      nextDeparture: nextDeparture,
+    );
     return LandingSection(
       color: AppPalette.of(context).paper,
       top: compact ? 24 : 56,

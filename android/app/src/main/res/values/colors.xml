@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tool/agency.dart from the agency's settings (agencies/README.md). -->
 <resources>
     <color name="ic_launcher_background">#FDF288</color>
     <!-- The paper of the app's light theme (AppPalette), until Flutter draws. -->

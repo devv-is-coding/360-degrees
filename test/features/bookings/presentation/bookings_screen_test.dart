@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:dgte_degrees/app/router/app_router.dart';
 import 'package:dgte_degrees/core/auth/session_controller.dart';
+import 'package:dgte_degrees/features/catalog/data/listing_type.dart';
+import 'package:dgte_degrees/features/catalog/presentation/listing_photo.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -45,6 +47,42 @@ void main() {
     ...(booking()['lines']! as List<Object?>).single! as Map<String, Object?>,
     ...changes,
   };
+
+  testWidgets(
+    'a booking shows a picture of its tour or hotel, never of a visa',
+    (tester) async {
+      final visa = line({
+        'type': 'visa',
+        'image_url': 'https://img.example.com/visa.jpg',
+      });
+      api.on('GET', 'bookings', [
+        listingsPage([
+          booking({
+            'reference': 'BK-1',
+            'lines': [
+              visa,
+              line({'image_url': 'https://img.example.com/tour.jpg'}),
+            ],
+          }),
+          booking({
+            'reference': 'BK-2',
+            'lines': [
+              line({'image_url': null}),
+              visa,
+            ],
+          }),
+        ]),
+      ]);
+      await open(tester, size: const Size(400, 1600));
+      await tester.pumpAndSettle();
+
+      final photos = tester.widgetList<ListingPhoto>(find.byType(ListingPhoto));
+      expect(photos.map((photo) => (photo.type, '${photo.url}')), [
+        (ListingType.tour, 'https://img.example.com/tour.jpg'),
+        (ListingType.tour, 'null'),
+      ]);
+    },
+  );
 
   testWidgets('shows it is loading, then the bookings', (tester) async {
     final answer = Completer<void>();

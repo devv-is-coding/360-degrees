@@ -1,0 +1,75 @@
+# A made-up agency for the tests: every value differs from the first agency's.
+name: Sample & Sons "Travel"
+short_name: Sample's
+opened_year: 1999
+api_domain: sample.example.com
+app:
+  id: com.example.sample
+  file_name: sample
+  signing: key-sample.properties
+  published_version: 2.1.0
+  download_page: https://downloads.example.com/sample
+firebase:
+  android_app_id: 1:1:android:aa
+  ios_app_id: 1:1:ios:bb
+  ios_client_id: 1-c.apps.googleusercontent.com
+landing:
+  address: https://sample.example.org
+  pages_project: sample-page
+  page_title: Sample <page>
+  page_description: All of "Sample" & more
+  share_title: Share Sample
+  share_description: Share all of Sample
+corners:
+  cards: 4
+  fields: 3
+  sheets: 6
+  landing_cards: 2
+  buttons: 5
+fonts:
+  text: Sample Text
+  accent: Sample Accent
+colors:
+  primary: "#005500"
+  accent: "#0000AA"
+  icon_background: "#ABCDEF"
+  light:
+    paper: "#FAFAFA"
+    lowest: "#FFFFFF"
+    card: "#FEFEFE"
+    high: "#EEEEEE"
+    highest: "#DDDDDD"
+    ink: "#111111"
+    muted: "#444444"
+    outline: "#777777"
+    line: "#CCCCCC"
+    gold: "#664400"
+    ring: "#BBAA88"
+    mist: "#F0F0F0"
+    mustard: "#CC9900"
+    teal: "#006666"
+    wheat: "#FFEEBB"
+    sun: ["#AA5500", "#884400"]
+    sea: ["#005588", "#003366"]
+    grove: ["#336633", "#224422"]
+  dark:
+    paper: "#101010"
+    lowest: "#000000"
+    card: "#181818"
+    high: "#202020"
+    highest: "#282828"
+    ink: "#F5F5F5"
+    muted: "#BBBBBB"
+    outline: "#888888"
+    line: "#333333"
+    gold: "#DDBB77"
+    ring: "#665533"
+    mist: "#1C1C1C"
+    mustard: "#CC9900"
+    teal: "#66BBBB"
+    wheat: "#FFEEBB"
+    sun: ["#AA5500", "#884400"]
+    sea: ["#005588", "#003366"]
+    grove: ["#336633", "#224422"]
+texts:
+  landingHeroTitle: Go "out" & $ee

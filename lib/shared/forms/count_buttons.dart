@@ -1,4 +1,4 @@
-import 'package:dgte_degrees/app/theme/app_component_themes.dart';
+import 'package:dgte_degrees/app/theme/agency_look.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 

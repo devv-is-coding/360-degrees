@@ -1,9 +1,5 @@
 {
   "@@locale": "en",
-  "appTitle": "360 Degrees",
-  "@appTitle": {
-    "description": "The app's short name, shown in the task switcher until the agency's own display name is loaded."
-  },
   "tabExplore": "Explore",
   "@tabExplore": {
     "description": "Bottom navigation tab: browse tours, hotel stays and visa services."
@@ -44,7 +40,7 @@
   "@missingSettingsTitle": {
     "description": "Title shown when the app was built or started without the settings that say which agency to connect to (a developer mistake, not something customers see)."
   },
-  "missingSettingsBody": "It doesn't know which agency to connect to. Start it with flutter run and the --dart-define values in README.md.",
+  "missingSettingsBody": "It was made without the key its agency's service asks for. Start it with flutter run and the --dart-define values in README.md.",
   "@missingSettingsBody": {
     "description": "Explains the missing-settings screen to the developer and how to start the app properly. 'flutter run' and '--dart-define' are commands: do not translate them."
   },
@@ -235,9 +231,9 @@
   "@landingHeroAccent": {
     "description": "Second line of the landing page headline, set in the accent typeface."
   },
-  "landingHeroBody": "Beautiful places, brilliant people, and one easy way to book them. {agencyName}, your travel agency in Dumaguete City, is bringing its tours, hotel stays and visa services to an app.",
+  "landingHeroBody": "Beautiful places, brilliant people, and one easy way to book them. {agencyName} is bringing its tours, hotel stays and visa services to an app.",
   "@landingHeroBody": {
-    "description": "Paragraph under the landing page headline. It advertises the mobile app.",
+    "description": "Paragraph under the landing page headline. It advertises the mobile app. An agency can name its town here (agencies/README.md).",
     "placeholders": {
       "agencyName": {
         "type": "String",
@@ -873,6 +869,10 @@
   "signInGoogle": "Continue with Google",
   "@signInGoogle": {
     "description": "Button that signs in with Google"
+  },
+  "signInOr": "or",
+  "@signInOr": {
+    "description": "Between two lines, between the email form and Continue with Google"
   },
   "signInNew": "New here?",
   "@signInNew": {
@@ -2393,5 +2393,9 @@
   "updateFailed": "The download page didn't open. Try again.",
   "@updateFailed": {
     "description": "When the page of the new version cannot be opened"
+  },
+  "landingWonderMark": "",
+  "@landingWonderMark": {
+    "description": "Big decorative words above landingWonder in the hero, e.g. \"360°\". Empty shows neither: an agency gives its own (agencies/README.md)."
   }
 }

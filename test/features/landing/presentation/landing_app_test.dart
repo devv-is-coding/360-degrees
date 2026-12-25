@@ -1,3 +1,4 @@
+import 'package:dgte_degrees/core/agency/current_agency.dart';
 import 'package:dgte_degrees/core/app_config/app_config.dart';
 import 'package:dgte_degrees/core/app_config/app_config_provider.dart';
 import 'package:dgte_degrees/core/links/link_launcher_provider.dart';
@@ -6,8 +7,10 @@ import 'package:dgte_degrees/features/catalog/data/listing_review.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_summary.dart';
 import 'package:dgte_degrees/features/catalog/data/newest_of_each_type_provider.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_photo.dart';
+import 'package:dgte_degrees/features/catalog/presentation/photo_slides.dart';
 import 'package:dgte_degrees/features/landing/data/app_download_provider.dart';
 import 'package:dgte_degrees/features/landing/data/built_in_contacts_provider.dart';
+import 'package:dgte_degrees/features/landing/data/hero_photos_provider.dart';
 import 'package:dgte_degrees/features/landing/data/landing_contacts.dart';
 import 'package:dgte_degrees/features/landing/data/landing_photo.dart';
 import 'package:dgte_degrees/features/landing/data/landing_review.dart';
@@ -28,6 +31,7 @@ import 'package:dgte_degrees/features/landing/presentation/logo_orbit.dart';
 import 'package:dgte_degrees/features/landing/presentation/scroll_reveal.dart';
 import 'package:dgte_degrees/features/landing/presentation/trip_card.dart';
 import 'package:dgte_degrees/features/landing/presentation/trips_section.dart';
+import 'package:dgte_degrees/l10n/agency_texts_en.dart';
 import 'package:dgte_degrees/shared/widgets/agency_logo.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
@@ -95,6 +99,7 @@ void main() {
     Future<List<ListingSummary>> Function()? listings,
     Future<LandingShowcase> Function(List<ListingSummary> listings)? showcase,
     ListingSummary? departure,
+    Future<List<Uri>> Function()? heroPhotos,
     Uri? download,
     LandingContacts builtInContacts = const LandingContacts(),
     Size size = const Size(1440, 7000),
@@ -132,6 +137,9 @@ void main() {
             );
           }),
           nextDepartureProvider.overrideWith((ref) async => departure),
+          heroPhotosProvider.overrideWith(
+            (ref) => (heroPhotos ?? () async => <Uri>[])(),
+          ),
           appDownloadProvider.overrideWithValue(download),
           builtInContactsProvider.overrideWithValue(builtInContacts),
           linkLauncherProvider.overrideWithValue((uri) async {
@@ -172,7 +180,7 @@ void main() {
 
     expect(find.text('Dumaguete Tours'), findsWidgets);
     expect(
-      find.textContaining('Dumaguete Tours, your travel agency'),
+      find.text(AgencyTextsEn().landingHeroBody('Dumaguete Tours')),
       findsOneWidget,
     );
     expect(_heading('See the world'), findsOneWidget);
@@ -187,7 +195,7 @@ void main() {
           throw const ApiUnexpected(status: 500, message: 'Server Error'),
     );
 
-    expect(find.text('360 Degrees Travel & Tours'), findsWidgets);
+    expect(find.text(currentAgency.name), findsWidgets);
     expect(_heading('See the world'), findsOneWidget);
     expect(find.text('Browse every trip'), findsOneWidget);
     expect(find.text('Book in minutes'), findsOneWidget);
@@ -201,11 +209,11 @@ void main() {
     expect(find.byType(ListingPhoto), findsNothing);
     expect(listingsRead, isFalse);
     final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
-    expect(app.theme!.colorScheme.primary, const Color(0xFFA43263));
+    expect(app.theme!.colorScheme.primary, currentAgency.primaryColor);
   });
 
   testWidgets(
-    'a card for each kind the agency sells, on a real listing photo',
+    'a card for each kind the agency sells, on a real photo but for visas',
     (tester) async {
       final tour = _listing('a');
       final hotel = _listing('b', changes: {'type': 'hotel'});
@@ -226,17 +234,21 @@ void main() {
 
       Finder card(String title) =>
           find.ancestor(of: find.text(title), matching: find.byType(TripCard));
-      for (final (title, slug) in [
-        ('Tours', 'a'),
-        ('Hotel stays', 'b'),
-        ('Visa services', 'c'),
-      ]) {
+      for (final (title, slug) in [('Tours', 'a'), ('Hotel stays', 'b')]) {
         expect(card(title), findsOneWidget);
         final image = tester.widget<ListingPhoto>(
           find.descendant(of: card(title), matching: find.byType(ListingPhoto)),
         );
         expect('${image.url}', 'https://img.example.com/$slug.jpg');
       }
+      expect(card('Visa services'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: card('Visa services'),
+          matching: find.byType(ListingPhoto),
+        ),
+        findsNothing,
+      );
       // The cards name the kinds; no listing price stands for a whole kind.
       expect(find.text('from ₱1,299.00'), findsNothing);
     },
@@ -777,10 +789,17 @@ void main() {
     expect((button.dy - logo.dy).abs(), lessThan(8));
   });
 
-  testWidgets('the hero says where the agency is', (tester) async {
-    await pumpLanding(tester);
+  testWidgets('the hero speaks in the agency\'s own words', (tester) async {
+    await pumpLanding(
+      tester,
+      config: () async =>
+          throw const ApiUnexpected(status: 500, message: 'Server Error'),
+    );
 
-    expect(find.textContaining('Dumaguete City'), findsWidgets);
+    expect(
+      find.text(AgencyTextsEn().landingHeroBody(currentAgency.name)),
+      findsOneWidget,
+    );
   });
 
   testWidgets('the badge opens the download once there is one', (tester) async {
@@ -812,8 +831,77 @@ void main() {
     Finder images(String asset) =>
         find.byWidgetPredicate((w) => w is Image && isAsset(w.image, asset));
     // Small in the header; large in the hero and the about section.
-    expect(images(AgencyLogo.builtInAsset), findsOneWidget);
-    expect(images(AgencyLogo.builtInLargeAsset), findsNWidgets(2));
+    expect(images(currentAgency.logo), findsOneWidget);
+    expect(images(currentAgency.largeLogo), findsNWidgets(2));
+  });
+
+  group('the hero picture', () {
+    final photos = [
+      for (final name in ['a', 'b'])
+        Uri.parse('https://img.example.com/$name.jpg'),
+    ];
+    final slides = find.descendant(
+      of: find.byType(LogoOrbit),
+      matching: find.byType(PhotoSlides),
+    );
+    final logo = find.descendant(
+      of: find.byType(LogoOrbit),
+      matching: find.byType(AgencyLogo),
+    );
+
+    testWidgets('opens on the logo, then shows the trips in its circle', (
+      tester,
+    ) async {
+      await pumpLanding(tester, heroPhotos: () async => photos);
+
+      expect(logo, findsOneWidget);
+      final shown = tester.widget<PhotoSlides>(slides);
+      expect(shown.photos, photos);
+      expect(shown.placeholderFirst, isTrue);
+      expect(
+        find.ancestor(of: slides, matching: find.byType(ClipOval)),
+        findsOneWidget,
+      );
+      // Tall enough for the circle also once a wide picture is cut to it.
+      expect(
+        tester.getSize(slides).width,
+        closeTo(tester.getSize(logo).width * 1.5, 0.01),
+      );
+      expect(tester.getSize(slides).height, tester.getSize(logo).height);
+      expect(tester.getCenter(slides), tester.getCenter(logo));
+    });
+
+    testWidgets('is only the logo when the photos fail to load', (
+      tester,
+    ) async {
+      await pumpLanding(
+        tester,
+        heroPhotos: () async => throw const ApiNetworkFailure('offline'),
+      );
+
+      expect(logo, findsOneWidget);
+      expect(slides, findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('asks for no photos when the plan has no catalogue', (
+      tester,
+    ) async {
+      var asked = false;
+      await pumpLanding(
+        tester,
+        config: () async => _config({
+          'features': ['bookings'],
+        }),
+        heroPhotos: () async {
+          asked = true;
+          return photos;
+        },
+      );
+
+      expect(asked, isFalse);
+      expect(slides, findsNothing);
+    });
   });
 
   testWidgets('contacts show as links', (tester) async {
@@ -895,7 +983,7 @@ void main() {
     );
 
     expect(find.text('SINCE 2009 · MADE FOR THE JOURNEY'), findsOneWidget);
-    expect(find.textContaining('2004'), findsNothing);
+    expect(find.textContaining('${currentAgency.openedYear}'), findsNothing);
   });
 
   testWidgets('without a year set, the page keeps the one on the logo', (
@@ -911,7 +999,10 @@ void main() {
       }),
     );
 
-    expect(find.text('SINCE 2004 · MADE FOR THE JOURNEY'), findsOneWidget);
+    expect(
+      find.text('SINCE ${currentAgency.openedYear} · MADE FOR THE JOURNEY'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('book with us uses the app-config phone and email', (

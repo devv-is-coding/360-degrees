@@ -2,7 +2,6 @@ import 'package:dgte_degrees/app/theme/app_typography.dart';
 import 'package:dgte_degrees/features/catalog/data/destination.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_type.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_photo.dart';
-import 'package:dgte_degrees/features/catalog/presentation/listing_placeholder.dart';
 import 'package:dgte_degrees/features/catalog/presentation/photo_tile.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:dgte_degrees/shared/widgets/large_heading.dart';
@@ -52,9 +51,7 @@ class Destinations extends StatelessWidget {
                 child: PhotoTile(
                   photo: ListingPhoto(
                     url: place.imageUrl,
-                    placeholder: const ListingPlaceholder(
-                      type: ListingType.tour,
-                    ),
+                    type: ListingType.tour,
                   ),
                   title: place.name,
                   detail: Text(

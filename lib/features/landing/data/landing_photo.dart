@@ -10,10 +10,11 @@ class LandingPhoto {
     required this.listing,
   });
 
-  /// The listings' main pictures (`image_url`), shown until their full photo sets load.
+  /// The listings' main pictures (`image_url`), shown until their full photo sets load. Kinds
+  /// without pictures, such as visas, add none.
   static List<LandingPhoto> fromListings(List<ListingSummary> listings) => [
     for (final listing in listings)
-      if (listing.imageUrl case final url?)
+      if (listing.imageUrl case final url? when listing.type.hasPhotos)
         LandingPhoto(url: url, description: null, listing: listing),
   ];
 

@@ -76,13 +76,13 @@ Applies to every commit and every push (the user's rule, 2026-12-19). The reposi
 
 Run these checks only when the work changes Flutter code, and run only the ones that change needs (the user's rule, 2026-12-13). Never run them for a task that doesn't touch Flutter code.
 
-**Flutter code** is: `lib/`, `test/`, `integration_test/`, `pubspec.yaml` and `pubspec.lock`, `analysis_options.yaml`, `build.yaml` (code generation settings), `flutter_launcher_icons.yaml` (app icon settings), assets and translations, and the platform folders `android/`, `ios/` and `web/`. The Flutter checks script and workflow (`.github/scripts/flutter-checks.sh`, `.github/workflows/flutter-ci.yml`) count too, since a change to them must be shown to work.
+**Flutter code** is: `lib/`, `test/`, `integration_test/`, `pubspec.yaml` and `pubspec.lock`, `analysis_options.yaml`, `build.yaml` (code generation settings), the agencies' folders and the tool that applies them (`agencies/`, `tool/agency.dart`, `tool/agency/`), translations, and the platform folders `android/`, `ios/` and `web/`. The Flutter checks script and workflow (`.github/scripts/flutter-checks.sh`, `.github/workflows/flutter-ci.yml`) count too, since a change to them must be shown to work.
 
 **Not Flutter code**: documentation and rule files (`*.md`, `.ai/`, `CLAUDE.md`), `.gitignore`, `.gitattributes`, `.claude/`, `.githooks/`, and the conventions CI (`check-conventions.sh`, `check-secrets.sh`, `conventions.yml`). For these, run none of the Flutter checks. Verify the change in the way that fits it instead, e.g. run `check-conventions.sh` after editing it.
 
 The checks, and when each one is needed:
 
-0. Generated code is current: `flutter gen-l10n` changes no localization file in `lib/l10n/` (`app_localizations*.dart`), and `dart run build_runner build --delete-conflicting-outputs` changes no `*.g.dart` or `*.freezed.dart` file. Needed when an `.arb` file, `l10n.yaml`, a file with generated parts, a generator package or its settings changed. `flutter-checks.sh` checks it by regenerating and comparing.
+0. Generated code is current: `dart run tool/agency.dart check` finds the project as the agency's folder says (`agencies/README.md`), `flutter gen-l10n` changes no localization file in `lib/l10n/` (`app_localizations*.dart`), and `dart run build_runner build --delete-conflicting-outputs` changes no `*.g.dart` or `*.freezed.dart` file. Needed when an `.arb` file, `l10n.yaml`, a file with generated parts, a generator package or its settings, or something in `agencies/` or `tool/agency*` changed. `flutter-checks.sh` checks it by regenerating and comparing.
 1. `dart format --set-exit-if-changed .`: the code is formatted. Needed when a Dart file changed.
 2. `flutter analyze --fatal-infos --fatal-warnings`: no errors, warnings or infos. Needed whenever Flutter code changed.
 3. Tests: run only the tests the change needs.
@@ -101,7 +101,8 @@ Report the result of each check that ran. Say which checks were not needed and w
 - When a dependency changes, commit `pubspec.yaml` and `pubspec.lock` together in one `build(deps)` commit. This is an app, so `pubspec.lock` is always committed.
 - Never commit build output or local tool state: `build/`, `.dart_tool/`, `.flutter-plugins-dependencies`, IDE folders. `.gitignore` already covers these; don't force-add them.
 - Never commit the local planning files `PLAN.md`, `TODO.md` and `PROGRESS.md`. They are gitignored; never force-add them or remove them from `.gitignore`.
-- Never commit signing or secret files: `android/key.properties`, keystores (`*.jks`, `*.keystore`), iOS certificates and provisioning profiles, `.env` files, API keys. Warn the user if one is staged.
+- The files `tool/agency.dart` makes from an agency's folder are committed too, in the same commit as the folder's change, and never edited by hand. The project is always committed with the first agency (`dumaguete`) in use.
+- Never commit signing or secret files: `android/key.properties` and `android/key-<agency>.properties`, keystores (`*.jks`, `*.keystore`), iOS certificates and provisioning profiles, `.env` files, API keys. Warn the user if one is staged.
 - Generated code (`*.g.dart`, `*.freezed.dart`, and the localizations `lib/l10n/app_localizations*.dart`) is committed (`docs/adr/0001-riverpod-dio-freezed-committed-codegen.md`). Regenerate it with `dart run build_runner build --delete-conflicting-outputs` and `flutter gen-l10n`, and commit it in the same commit as the source it comes from (the `.arb` files for localizations). It must match the generators' output exactly: never edit it by hand. CI checks this (check 0 in *Checks for Flutter code changes*).
 
 ## Pull request titles

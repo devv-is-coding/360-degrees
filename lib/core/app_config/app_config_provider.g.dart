@@ -48,7 +48,7 @@ final class AppConfigCacheProvider
   }
 }
 
-String _$appConfigCacheHash() => r'6be86812bdd78eb1dd02960c57212c1f816a8947';
+String _$appConfigCacheHash() => r'41a8b5c225a3421670c3977a8a5b477e00e318c8';
 
 @ProviderFor(appConfigRepository)
 final appConfigRepositoryProvider = AppConfigRepositoryProvider._();

@@ -3,22 +3,27 @@ import 'package:dgte_degrees/app/theme/app_typography.dart';
 import 'package:dgte_degrees/core/app_config/branding.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_summary.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_dates.dart';
+import 'package:dgte_degrees/features/catalog/presentation/photo_slides.dart';
 import 'package:dgte_degrees/features/landing/presentation/echo_rings.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:dgte_degrees/shared/widgets/agency_logo.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The hero's picture: the agency's logo on a white disc, gold rings echoing out from it, a card
-/// naming the next real departure (when there is one), a small "make more memories" card and
-/// the words "360° of wonder". Square, as wide as it is given.
+/// The hero's picture: the agency's logo on a white disc, then [photos] of its trips one after
+/// another in the logo's place, gold rings echoing out from it, a card naming the next real departure (when there is one), a small "make more memories" card and
+/// the agency's own words, such as "360° of wonder", when it has some. Square, as wide as it is given.
 class LogoOrbit extends StatelessWidget {
   const LogoOrbit({
     required this.branding,
+    required this.photos,
     required this.nextDeparture,
     super.key,
   });
 
   final Branding branding;
+
+  /// Empty keeps the logo.
+  final List<Uri> photos;
   final ListingSummary? nextDeparture;
 
   @override
@@ -59,7 +64,13 @@ class LogoOrbit extends StatelessWidget {
                 ),
                 child: Padding(
                   padding: EdgeInsets.all(d * 0.022),
-                  child: AgencyLogo(branding: branding, size: d * 0.6),
+                  child: Stack(
+                    children: [
+                      AgencyLogo(branding: branding, size: d * 0.6),
+                      if (photos.isNotEmpty)
+                        Positioned.fill(child: _TripPhotos(photos: photos)),
+                    ],
+                  ),
                 ),
               ),
               if (next != null && departs != null)
@@ -92,7 +103,7 @@ class LogoOrbit extends StatelessWidget {
                   ),
                 ),
               ),
-              if (!small)
+              if (!small && l10n.landingWonderMark.isNotEmpty)
                 Positioned(
                   right: 0,
                   bottom: d * 0.2,
@@ -101,6 +112,7 @@ class LogoOrbit extends StatelessWidget {
                       angle: -0.2,
                       child: _Wonder(
                         color: palette.gold,
+                        mark: l10n.landingWonderMark,
                         words: l10n.landingWonder,
                       ),
                     ),
@@ -110,6 +122,40 @@ class LogoOrbit extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+/// [photos] one after another in a circle, after what is under it has had its time.
+class _TripPhotos extends StatelessWidget {
+  const _TripPhotos({required this.photos});
+
+  /// How much wider than the circle a photo is drawn, its sides cut off. Trip photos are wider
+  /// than high, and one decoded at the circle's width would be too low to fill it sharply.
+  static const double _spread = 1.5;
+
+  final List<Uri> photos;
+
+  @override
+  Widget build(BuildContext context) {
+    // On its own layer: a photo fading in then draws nothing else of the hero again.
+    return RepaintBoundary(
+      child: ClipOval(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final width = constraints.maxWidth * _spread;
+            return OverflowBox(
+              minWidth: width,
+              maxWidth: width,
+              child: PhotoSlides(
+                photos: photos,
+                placeholder: const SizedBox.shrink(),
+                placeholderFirst: true,
+              ),
+            );
+          },
+        ),
+      ),
     );
   }
 }
@@ -199,11 +245,12 @@ class _FloatingCard extends StatelessWidget {
   }
 }
 
-/// "360°" over "OF WONDER", a decoration.
+/// [mark] over [words] in capitals, as "360°" over "OF WONDER": a decoration.
 class _Wonder extends StatelessWidget {
-  const _Wonder({required this.color, required this.words});
+  const _Wonder({required this.color, required this.mark, required this.words});
 
   final Color color;
+  final String mark;
   final String words;
 
   @override
@@ -213,7 +260,7 @@ class _Wonder extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          '360°',
+          mark,
           style: accentStyle(text.headlineLarge)?.copyWith(color: color),
         ),
         Text(

@@ -4,7 +4,7 @@ import 'package:dgte_degrees/core/app_config/built_in_branding.dart';
 import 'package:dgte_degrees/features/catalog/data/map_stop.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_map.dart';
 import 'package:dgte_degrees/features/catalog/presentation/map_tiles_provider.dart';
-import 'package:dgte_degrees/l10n/app_localizations.dart';
+import 'package:dgte_degrees/l10n/agency_localizations.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -190,7 +190,7 @@ void main() {
           }),
         ],
         child: MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: agencyLocalizationsDelegates,
           theme: buildAppTheme(builtInBranding, Brightness.light),
           home: ListView(
             children: const [

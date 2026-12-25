@@ -155,6 +155,8 @@ void main() {
   ) async {
     await open(tester, _details('visa'));
 
+    // A visa has no picture, even when the API sends one.
+    expect(find.byType(Image), findsNothing);
     expect(find.text('Ready in 5–10 days'), findsOneWidget);
     expect(find.text('Valid for 90 days'), findsOneWidget);
     expect(find.text('Proof of funds'), findsOneWidget);

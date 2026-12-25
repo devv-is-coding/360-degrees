@@ -1,11 +1,11 @@
-# 360 Degrees Travel & Tours app
+# Travel agency app
 
-The customer app of one **Agency** on the travel-agency platform: customers browse its **Listings**, book and pay, follow their **Bookings**, chat with its staff and check in on their trips.
+The customer app of the travel-agency platform, one for each **Agency**: customers browse the agency's **Listings**, book and pay, follow their **Bookings**, chat with its staff and check in on their trips.
 
 ## The agency
 
 **Agency**:
-A travel business running on the platform, with its own domain, customers and catalog. This app belongs to one agency: 360 Degrees Travel & Tours, in Dumaguete.
+A travel business running on the platform, with its own domain, customers and catalog. Each has its own app and **Landing page**; the first is 360 Degrees Travel & Tours, in Dumaguete.
 _Avoid_: Tenant, branch, company
 
 **Plan feature**:
@@ -23,6 +23,10 @@ _Avoid_: Settings, tenant config
 **Branding**:
 The **Agency**'s display name, logo and two colours, which the app takes on at runtime.
 _Avoid_: Theme, white label
+
+**Agency folder**:
+What the app and the **Landing page** know of an **Agency** before they reach the platform: its names, addresses, look and own words.
+_Avoid_: Tenant config, flavor, theme file
 
 ## People and accounts
 

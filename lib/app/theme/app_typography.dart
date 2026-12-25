@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
-/// The bundled text font (assets/fonts, SIL OFL 1.1): text and headings.
-const String appTextFont = 'DM Sans';
+/// The agency's font for text and headings (pubspec.yaml, agencies/README.md).
+const String appTextFont = 'AgencyText';
 
-/// The bundled accent font (assets/fonts, SIL OFL 1.1): the second line of a big heading.
-const String appAccentFont = 'Fraunces';
+/// The agency's accent font: the second line of a big heading.
+const String appAccentFont = 'AgencyAccent';
 
 /// Text and lines drawn over a photograph or a deep colour. Always white, whatever the
 /// agency's colours: the picture sits under a dark shade, so only white reads on all of them.

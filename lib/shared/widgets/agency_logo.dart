@@ -1,3 +1,4 @@
+import 'package:dgte_degrees/core/agency/current_agency.dart';
 import 'package:dgte_degrees/core/app_config/branding.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,12 +13,6 @@ class AgencyLogo extends StatelessWidget {
     super.key,
   });
 
-  /// The bundled logo for small sizes (256 px).
-  static const String builtInAsset = 'assets/branding/logo.jpg';
-
-  /// The bundled logo for large sizes (520 px).
-  static const String builtInLargeAsset = 'assets/branding/logo_large.jpg';
-
   final Branding branding;
   final double size;
   final bool round;
@@ -26,7 +21,7 @@ class AgencyLogo extends StatelessWidget {
   Widget build(BuildContext context) {
     final pixels = (size * MediaQuery.devicePixelRatioOf(context)).round();
     final builtIn = Image.asset(
-      size > 128 ? builtInLargeAsset : builtInAsset,
+      size > 128 ? currentAgency.largeLogo : currentAgency.logo,
       width: size,
       height: size,
       fit: BoxFit.cover,

@@ -2,7 +2,6 @@ import 'package:dgte_degrees/app/theme/app_typography.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_summary.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_dates.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_photo.dart';
-import 'package:dgte_degrees/features/catalog/presentation/listing_placeholder.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_rating_label.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_type_label.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
@@ -45,10 +44,7 @@ class ListingCard extends StatelessWidget {
     return PhotoCard(
       onTap: onTap,
       action: action,
-      photo: ListingPhoto(
-        url: listing.imageUrl,
-        placeholder: ListingPlaceholder(type: listing.type),
-      ),
+      photo: ListingPhoto(url: listing.imageUrl, type: listing.type),
       badge: listing.rating.count == 0 || listing.rating.average == null
           ? null
           : PhotoBadge(

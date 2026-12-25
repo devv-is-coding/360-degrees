@@ -1,12 +1,14 @@
+import 'package:dgte_degrees/core/agency/current_agency.dart';
 import 'package:flutter/foundation.dart';
 
 /// Where the app finds its agency's API, read once at startup from `--dart-define`s.
 ///
-/// - `AGENCY_DOMAIN` (required): the agency's host, with a port when it has one, e.g.
-///   `360degrees.devv-travels.world` or `dumaguete.localhost:8000`. No scheme, no path.
+/// - `AGENCY_DOMAIN`: a host other than the agency's own ([Agency.apiDomain]), with a port when it
+///   has one, e.g. `dumaguete.localhost:8000` for the local Docker stack. No scheme, no path.
 /// - `API_SCHEME` (default `https`): `http` only for the local Docker stack.
-/// - `CUSTOMER_API_KEY` (optional until the backend has one set): the key that tells the API the
-///   request comes from this app. Passed in when building, never committed.
+/// - `CUSTOMER_API_KEY`: the key that tells the API the request comes from this app. The agency's
+///   own host refuses requests without it; a local stack may do without. Passed in when
+///   building, never committed.
 /// - `DEV_CONNECT_HOST` (optional, debug and profile builds only, http only): the host to open the connection to while the
 ///   URL, and so the `Host` header, keeps the agency domain, e.g. `127.0.0.1` with
 ///   `adb reverse tcp:8000 tcp:8000`.
@@ -90,20 +92,20 @@ class AppEnvironment {
 
   /// Reads the `--dart-define`s described on [AppEnvironment].
   ///
-  /// Throws [StateError] when `AGENCY_DOMAIN` is not set.
+  /// Throws [StateError] when neither `CUSTOMER_API_KEY` nor `AGENCY_DOMAIN` is set: such a build
+  /// was started without its settings, and the API would refuse all it asks.
   factory AppEnvironment.fromDefines() {
     const domain = String.fromEnvironment('AGENCY_DOMAIN');
     const scheme = String.fromEnvironment('API_SCHEME', defaultValue: 'https');
     const appKey = String.fromEnvironment('CUSTOMER_API_KEY');
     const devConnectHost = String.fromEnvironment('DEV_CONNECT_HOST');
-    if (domain.isEmpty) {
+    if (domain.isEmpty && appKey.isEmpty) {
       throw StateError(
-        'AGENCY_DOMAIN is not set: run with '
-        '--dart-define=AGENCY_DOMAIN=<agency host> (see README.md).',
+        'CUSTOMER_API_KEY is not set: run with --dart-define-from-file=.env (see README.md).',
       );
     }
     return AppEnvironment.fromValues(
-      agencyDomain: domain,
+      agencyDomain: domain.isEmpty ? currentAgency.apiDomain : domain,
       scheme: scheme,
       appKey: appKey.isEmpty ? null : appKey,
       devConnectHost: devConnectHost.isEmpty ? null : devConnectHost,

@@ -32,6 +32,11 @@ generated_before=$(generated_hashes)
 echo "== dependencies: flutter pub get"
 flutter pub get
 
+# The files made from the agency's folder (agencies/README.md) are committed too, and must be what
+# the folder says.
+echo "== check 0/3: the project matches its agency's folder"
+dart run tool/agency.dart check
+
 # Generated code is committed (docs/adr/0001-riverpod-dio-freezed-committed-codegen.md), so it must
 # be exactly what flutter gen-l10n and build_runner make from the current sources. Every
 # generated file is deleted first, then regenerated: an edited file changes, and a leftover file

@@ -13,20 +13,37 @@ void main() {
   final written = {
     for (final MapEntry(:key, :value) in messages.entries)
       if (!key.startsWith('@') && value is String) ...value.runes,
-    ...'₱ñÑ·–—…’×'.runes,
+    ...'₱ñÑ·–—…’×°'.runes,
   }..removeWhere((rune) => rune < 0x20);
 
-  for (final weight in ['Regular', 'Medium', 'SemiBold', 'Bold']) {
-    test('DM Sans $weight has every character the app writes', () {
-      final inFont = _characters(
-        File('assets/fonts/DMSans-$weight.ttf').readAsBytesSync(),
-      );
+  // Every agency's, not only those of the one in use: nobody else would notice.
+  for (final folder in Directory(
+    'agencies',
+  ).listSync().whereType<Directory>()) {
+    final agency = folder.uri.pathSegments.lastWhere((part) => part.isNotEmpty);
+    // Its own words are among its other settings.
+    final all = {
+      ...written,
+      ...File('${folder.path}/agency.yaml')
+          .readAsStringSync()
+          .runes
+          .where((rune) => rune >= 0x20),
+    };
+    for (final font in [
+      for (final weight in [400, 500, 600, 700]) 'text-$weight',
+      'accent-600',
+    ]) {
+      test('$agency: $font has every character the app writes', () {
+        final inFont = _characters(
+          File('${folder.path}/fonts/$font.ttf').readAsBytesSync(),
+        );
 
-      expect({
-        for (final rune in written)
-          if (!inFont.contains(rune)) String.fromCharCode(rune),
-      }, isEmpty);
-    });
+        expect({
+          for (final rune in all)
+            if (!inFont.contains(rune)) String.fromCharCode(rune),
+        }, isEmpty);
+      });
+    }
   }
 }
 

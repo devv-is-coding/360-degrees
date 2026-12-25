@@ -1,3 +1,4 @@
+import 'package:dgte_degrees/app/theme/agency_look.dart';
 import 'package:dgte_degrees/app/theme/app_palette.dart';
 import 'package:dgte_degrees/app/theme/app_typography.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_photo.dart';
@@ -118,9 +119,9 @@ class PhoneMockup extends StatelessWidget {
                           ),
                           const SizedBox(height: 16),
                           DecoratedBox(
-                            decoration: BoxDecoration(
+                            decoration: ShapeDecoration(
                               color: palette.ink,
-                              borderRadius: BorderRadius.circular(999),
+                              shape: appButtonShape,
                             ),
                             child: Padding(
                               padding: const EdgeInsets.symmetric(

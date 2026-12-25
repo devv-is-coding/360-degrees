@@ -23,8 +23,10 @@ class LandingShowcase {
 ///
 /// Photos: every picture, in listing order, each listing's featured one first; a listing whose
 /// page cannot be read, or has no pictures, keeps its main picture; a picture used twice shows
-/// once. Review: of the reviews with words and four stars or more, the best rated, then the
-/// newest. Never a made-up one: with none, there is no review.
+/// once; a visa's page is read for its reviews only.
+///
+/// Review: of the reviews with words and four stars or more, the best rated, then the newest.
+/// Never a made-up one: with none, there is no review.
 Future<LandingShowcase> collectLandingShowcase(
   List<ListingSummary> listings,
   Future<ListingShowcase> Function(String slug) showcaseOf,
@@ -37,7 +39,7 @@ Future<LandingShowcase> collectLandingShowcase(
   final reviews = <LandingReview>[];
   for (final (i, page) in pages.indexed) {
     final listing = listings[i];
-    if (page == null || page.photos.isEmpty) {
+    if (page == null || page.photos.isEmpty || !listing.type.hasPhotos) {
       photos.addAll(
         LandingPhoto.fromListings([listing]).where((p) => seen.add(p.url)),
       );

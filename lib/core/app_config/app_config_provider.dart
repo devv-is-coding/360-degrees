@@ -6,6 +6,7 @@ import 'package:dgte_degrees/core/app_config/app_config_repository.dart';
 import 'package:dgte_degrees/core/app_config/app_config_stale_signal.dart';
 import 'package:dgte_degrees/core/app_config/feature.dart';
 import 'package:dgte_degrees/core/app_config/prefs_app_config_cache.dart';
+import 'package:dgte_degrees/core/config/app_environment_provider.dart';
 import 'package:dgte_degrees/core/network/api_client_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -13,8 +14,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 part 'app_config_provider.g.dart';
 
 @Riverpod(keepAlive: true)
-AppConfigCache appConfigCache(Ref ref) =>
-    PrefsAppConfigCache(SharedPreferencesAsync());
+AppConfigCache appConfigCache(Ref ref) => PrefsAppConfigCache(
+  SharedPreferencesAsync(),
+  ref.watch(appEnvironmentProvider).agencyDomain,
+);
 
 @Riverpod(keepAlive: true)
 AppConfigRepository appConfigRepository(Ref ref) => AppConfigRepository(

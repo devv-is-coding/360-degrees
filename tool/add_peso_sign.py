@@ -1,12 +1,16 @@
-"""Adds the peso sign to the bundled DM Sans fonts, which have none.
+"""Adds the peso sign to an agency's fonts when they have none, as DM Sans.
 
 Android draws a missing character with a font of its own, but some phones have none for the
 peso sign and show an empty box instead. The sign is the font's own P with two bars across its
-bowl, so it matches every weight. DM Sans is under the SIL Open Font License, which allows this.
+bowl, so it matches every weight. Only for a font whose licence allows changes, such as the SIL Open
+Font License of DM Sans.
 
-Run it again after replacing a font file: `py -3 tool/add_peso_sign.py` (needs fonttools).
+Run it after adding or replacing a font file, with the agency's folder name (needs fonttools):
+
+    py -3 tool/add_peso_sign.py dumaguete
 """
 
+import sys
 from pathlib import Path
 
 from fontTools.pens.recordingPen import DecomposingRecordingPen
@@ -15,7 +19,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 
 PESO = 0x20B1
-FONTS = Path(__file__).resolve().parent.parent / 'assets' / 'fonts'
+AGENCIES = Path(__file__).resolve().parent.parent / 'agencies'
 
 
 def bounds(glyphs, name):
@@ -69,5 +73,10 @@ def add_peso(path):
 
 
 if __name__ == '__main__':
-    for path in sorted(FONTS.glob('DMSans-*.ttf')):
+    if len(sys.argv) != 2:
+        sys.exit('Which agency? For example: py -3 tool/add_peso_sign.py dumaguete')
+    fonts = sorted((AGENCIES / sys.argv[1] / 'fonts').glob('*.ttf'))
+    if not fonts:
+        sys.exit(f'There are no fonts in {AGENCIES / sys.argv[1] / "fonts"}')
+    for path in fonts:
         print(add_peso(path))
