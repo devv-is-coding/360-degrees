@@ -34,6 +34,7 @@ Follow the conventions most senior Flutter developers use.
 - Prefer small, composable widgets over large `build` methods. Extract a widget class rather than a helper method that returns a widget.
 - Keep business logic out of widgets: it goes in the state layer and repositories.
 - Use the app theme (`ThemeData`, `ColorScheme`, `TextTheme`) instead of hard-coded colors, text styles and sizes.
+- The code is shared by several agencies. Whatever belongs to one of them (names, addresses, ids, colors, fonts, corners, logos, its own words) lives only in its folder, `agencies/<agency>/`, never in `lib/`: read it from `currentAgency`, `agency_look.dart`, the theme or `AppLocalizations` (`agencies/README.md`).
 - Use null safety properly: avoid `!` unless the value is guaranteed, and handle the null case.
 - Use one state-management approach across the whole app. Don't mix several.
 
@@ -92,7 +93,7 @@ Always use the Flutter and Dart CLI for any job it covers, instead of doing it b
 
 - add, remove and upgrade packages with `flutter pub add` / `flutter pub remove` / `flutter pub upgrade`, never by editing `pubspec.yaml` by hand;
 - apply automated fixes with `dart fix --apply` and formatting with `dart format`;
-- generate code, icons, splash screens and translations with `dart run build_runner`, `dart run flutter_launcher_icons`, `dart run flutter_native_splash:create` and `flutter gen-l10n`;
+- generate code, icons, splash screens and translations with `dart run build_runner`, `dart run tool/agency.dart use <agency>` (icons, opening screens and everything else of an agency's look: `agencies/README.md`) and `flutter gen-l10n`;
 - clean builds with `flutter clean`, never by deleting `build/` or `.dart_tool/` by hand;
 - run, test and build with `flutter run`, `flutter test` and `flutter build`.
 
@@ -256,8 +257,7 @@ dart run build_runner watch
 Other generators:
 
 ```
-dart run flutter_launcher_icons
-dart run flutter_native_splash:create
+dart run tool/agency.dart use dumaguete
 flutter gen-l10n
 ```
 
