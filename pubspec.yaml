@@ -85,6 +85,8 @@ dev_dependencies:
   shared_preferences_platform_interface: ^2.4.2
   flutter_launcher_icons: ^0.14.4
   fake_cloud_firestore: ^4.5.0
+  yaml: ^3.1.4
+  image: ^4.14.0
 
 flutter:
   # Generate AppLocalizations from lib/l10n (see l10n.yaml).
