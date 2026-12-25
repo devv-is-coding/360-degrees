@@ -5,8 +5,8 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// [photos] one after another, each for [stay], fading from one to the next; the [placeholder]
-/// without any. Fills its box. With [placeholderFirst] the placeholder opens, for one [stay], and
-/// does not come back.
+/// without any. Fills its box. With [placeholderFirst] the first picture fades in over the
+/// placeholder as soon as it is ready.
 ///
 /// The next picture is loaded before it shows, and one that can't load is passed over. It rests
 /// while it is out of sight (another tab or page on top, the app in the background), and stays
@@ -36,6 +36,10 @@ class _PhotoSlidesState extends State<PhotoSlides> {
 
   /// The picture showing; -1 for the placeholder that opens.
   late int _index = _first;
+
+  /// Whether the pictures were tried since they came. The first goes in at once; when none can
+  /// load, they are tried again only after a [PhotoSlides.stay].
+  bool _tried = false;
   bool _inSight = true;
   bool _appShows = true;
 
@@ -63,6 +67,7 @@ class _PhotoSlidesState extends State<PhotoSlides> {
     super.didUpdateWidget(oldWidget);
     if (listEquals(oldWidget.photos, widget.photos)) return;
     _index = _first;
+    _tried = false;
     _wait();
   }
 
@@ -90,7 +95,9 @@ class _PhotoSlidesState extends State<PhotoSlides> {
     _timer = null;
     final photos = widget.photos;
     if (!_moves || _others < 1) return;
-    _timer = Timer(PhotoSlides.stay, _next);
+    final opens = _index < 0 && !_tried;
+    _timer = Timer(opens ? Duration.zero : PhotoSlides.stay, _next);
+    if (opens) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) unawaited(_load(photos[(_index + 1) % photos.length]));
     });
@@ -100,6 +107,7 @@ class _PhotoSlidesState extends State<PhotoSlides> {
   int get _others => widget.photos.length - (_index < 0 ? 0 : 1);
 
   Future<void> _next() async {
+    _tried = true;
     final photos = widget.photos;
     for (var step = 1; step <= _others; step++) {
       final index = (_index + step) % photos.length;

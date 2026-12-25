@@ -169,9 +169,9 @@ For each version:
 1. Raise both numbers of `version` in `pubspec.yaml`, e.g. `1.1.0+2`: the first is what customers see, the second must go up for a phone to accept the update.
 2. `bash tool/build_release.sh` builds the agency in use, as `release/<agency>/<version>/<name>-<version>.apk`, against its live API. Give customers only this one: a plain `flutter build apk --release` without `android/key.properties` is signed with the debug key, and could never be updated. Keep the whole folder: without its symbols a crash report can't be read. The script prints the command that sends them to Crashlytics.
 3. Install it on a phone over the version before, and try it.
-4. Publish the APK. Then put its version and page in the agency's folder (`app.published_version` and `app.download_page`). In the same change, take "coming soon" out of its words there: `landing.page_description` and `landing.share_description`, and its own `landingListingsFooterLink`, `landingInstallBody`, `landingBookBody` and `landingAboutBody` under `texts`. Run `dart run tool/agency.dart use <agency>`. Once that is merged to `main` the landing page leads to it, and apps already installed offer it the next time they start.
+4. Publish the APK. The one of 360 Degrees is a file of a GitHub release of this repository, tagged `360-degrees-v<version>`: its link downloads the APK at once, which the landing page's button needs (Cloudflare Pages takes no file over 25 MB). Then put its version and link in the agency's folder (`app.published_version` and `app.download_page`), and open the link once before merging: a wrong one leaves the button leading nowhere. In the same change, take "coming soon" out of its words there: `landing.page_description` and `landing.share_description`, and its own `landingListingsFooterLink`, `landingInstallBody`, `landingBookBody` and `landingAboutBody` under `texts`. Run `dart run tool/agency.dart use <agency>`. Once that is merged to `main` the landing page leads to it, and apps already installed offer it the next time they start.
 
-The page must start with `https://`. Android asks customers once to allow installing apps from their browser.
+The link must start with `https://`. Android asks customers once to allow installing apps from their browser.
 
 ### The API contract
 

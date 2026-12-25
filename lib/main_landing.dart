@@ -5,6 +5,7 @@ import 'package:dgte_degrees/app/provider_retry.dart';
 import 'package:dgte_degrees/core/app_config/app_config_provider.dart';
 import 'package:dgte_degrees/core/config/app_environment.dart';
 import 'package:dgte_degrees/core/config/app_environment_provider.dart';
+import 'package:dgte_degrees/features/landing/data/newest_tours_provider.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_app.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/semantics.dart';
@@ -40,9 +41,11 @@ void main() {
     retry: noProviderRetry,
     overrides: [appEnvironmentProvider.overrideWithValue(environment)],
   );
-  // Ask for the agency's details now, so they are on their way while the first frame is drawn.
-  // The page handles a failure when it reads the same provider.
+  // Ask for the agency's details and its tours now, so they are on their way while the first
+  // frame is drawn, and the tours need not wait for the details. The page handles a failure when
+  // it reads the same providers.
   container.read(appConfigProvider.future).ignore();
+  container.listen(newestToursProvider, (_, _) {}, onError: (_, _) {});
   runApp(
     UncontrolledProviderScope(container: container, child: const LandingApp()),
   );

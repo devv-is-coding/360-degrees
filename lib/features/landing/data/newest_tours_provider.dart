@@ -1,17 +1,17 @@
 import 'package:dgte_degrees/features/catalog/data/catalog_repository_provider.dart';
-import 'package:dgte_degrees/features/catalog/data/featured_photos.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_query.dart';
+import 'package:dgte_degrees/features/catalog/data/listing_summary.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_type.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-part 'hero_photos_provider.g.dart';
+part 'newest_tours_provider.g.dart';
 
-/// The photos the landing page's hero shows in turn: those of the newest tours, as at the top of
-/// the app's Explore.
+/// The newest tours, as the app's Explore opens on them: their photos show in turn in the landing
+/// page's hero, and they fill the picture of the app on a phone.
 @riverpod
-Future<List<Uri>> heroPhotos(Ref ref) async {
+Future<List<ListingSummary>> newestTours(Ref ref) async {
   final tours = await ref
       .watch(catalogRepositoryProvider)
       .listings(const ListingQuery(type: ListingType.tour));
-  return featuredPhotos(tours.items);
+  return tours.items;
 }

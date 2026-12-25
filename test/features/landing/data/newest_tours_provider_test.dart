@@ -2,7 +2,8 @@ import 'package:dgte_degrees/core/auth/token_store_provider.dart';
 import 'package:dgte_degrees/core/config/app_environment.dart';
 import 'package:dgte_degrees/core/config/app_environment_provider.dart';
 import 'package:dgte_degrees/core/network/dio_provider.dart';
-import 'package:dgte_degrees/features/landing/data/hero_photos_provider.dart';
+import 'package:dgte_degrees/features/catalog/data/featured_photos.dart';
+import 'package:dgte_degrees/features/landing/data/newest_tours_provider.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../support/fake_api.dart';
@@ -18,7 +19,7 @@ void main() {
     'image_url': photo == null ? null : 'https://img.example.com/$photo.jpg',
   };
 
-  Future<List<String>> photosOf(FakeApi api) async {
+  Future<List<Uri>> photosOf(FakeApi api) async {
     final container = testContainer(
       overrides: [
         appEnvironmentProvider.overrideWithValue(
@@ -31,8 +32,7 @@ void main() {
       ],
     );
     container.read(dioProvider).httpClientAdapter = api;
-    final urls = await container.read(heroPhotosProvider.future);
-    return [for (final url in urls) url.pathSegments.last];
+    return featuredPhotos(await container.read(newestToursProvider.future));
   }
 
   FakeApi apiWith(List<Map<String, Object?>> tours) =>
@@ -51,7 +51,8 @@ void main() {
     ]);
 
     expect(await photosOf(api), [
-      for (final photo in ['a', 'b', 'c', 'd', 'e', 'f']) '$photo.jpg',
+      for (final photo in ['a', 'b', 'c', 'd', 'e', 'f'])
+        Uri.parse('https://img.example.com/$photo.jpg'),
     ]);
     expect(api.requestsTo('GET', 'listings').single.queryParameters, {
       'type': 'tour',

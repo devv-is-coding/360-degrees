@@ -1,41 +1,38 @@
-import 'package:dgte_degrees/app/theme/agency_look.dart';
 import 'package:dgte_degrees/app/theme/app_palette.dart';
-import 'package:dgte_degrees/app/theme/app_typography.dart';
-import 'package:dgte_degrees/features/catalog/presentation/listing_photo.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// A drawing of the app on a phone, tilted, for the install section: the agency's name, a
-/// real [photo] from the catalogue (a sun over warm bands without one), and the app's
-/// opening line. A decoration: screen readers skip it.
+/// A phone, tilted, with [screen] on its display: [screenSize] in its own pixels,
+/// shrunk to fit.
 class PhoneMockup extends StatelessWidget {
   const PhoneMockup({
-    required this.agencyName,
-    required this.title,
-    required this.button,
-    this.photo,
+    required this.screen,
+    required this.screenSize,
     super.key,
   });
 
-  final String agencyName;
-  final String title;
-  final String button;
-  final Uri? photo;
+  static const double _height = 540;
+  static const double _bezel = 11;
+  static const double _corner = 44;
+  static const double _tilt = 0.21;
+
+  final Widget screen;
+  final Size screenSize;
 
   @override
   Widget build(BuildContext context) {
-    final palette = AppPalette.of(context);
-    final text = Theme.of(context).textTheme;
-    final photo = this.photo;
-    return ExcludeSemantics(
+    const displayHeight = _height - 2 * _bezel;
+    final displayWidth = displayHeight * screenSize.aspectRatio;
+    // On its own layer: what moves on the display then draws nothing around the phone again.
+    return RepaintBoundary(
       child: Transform.rotate(
-        angle: 0.21,
+        angle: _tilt,
         child: Container(
-          width: 270,
-          height: 540,
-          padding: const EdgeInsets.all(11),
+          width: displayWidth + 2 * _bezel,
+          height: _height,
+          padding: const EdgeInsets.all(_bezel),
           decoration: BoxDecoration(
-            color: palette.ink,
-            borderRadius: BorderRadius.circular(44),
+            color: AppPalette.of(context).ink,
+            borderRadius: BorderRadius.circular(_corner),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.28),
@@ -45,116 +42,22 @@ class PhoneMockup extends StatelessWidget {
             ],
           ),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(34),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+            borderRadius: BorderRadius.circular(_corner - _bezel),
+            child: Stack(
+              alignment: Alignment.topCenter,
               children: [
-                Expanded(
-                  flex: 11,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      if (photo != null)
-                        ListingPhoto(url: photo)
-                      else ...[
-                        ColoredBox(color: palette.mustard),
-                        Align(
-                          alignment: const Alignment(0, 0.15),
-                          child: FractionallySizedBox(
-                            heightFactor: 0.38,
-                            widthFactor: 1,
-                            child: ColoredBox(color: palette.wheat),
-                          ),
-                        ),
-                        Align(
-                          alignment: const Alignment(1.4, 0.55),
-                          child: SizedBox.square(
-                            dimension: 120,
-                            child: DecoratedBox(
-                              decoration: BoxDecoration(
-                                color: palette.wheat,
-                                shape: BoxShape.circle,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(22, 26, 22, 0),
-                        child: Text(
-                          agencyName.toUpperCase(),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          textScaler: TextScaler.noScaling,
-                          style: text.labelSmall?.copyWith(
-                            color: onPhoto,
-                            letterSpacing: 1.6,
-                            fontWeight: FontWeight.w600,
-                            shadows: const [
-                              Shadow(color: Colors.black38, blurRadius: 6),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Expanded(
-                  flex: 10,
-                  child: ColoredBox(
-                    color: palette.sea.first,
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(22, 22, 22, 26),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          Text(
-                            title,
-                            maxLines: 3,
-                            overflow: TextOverflow.ellipsis,
-                            textScaler: TextScaler.noScaling,
-                            style: accentStyle(text.headlineMedium)
-                                ?.copyWith(color: onPhoto),
-                          ),
-                          const SizedBox(height: 16),
-                          DecoratedBox(
-                            decoration: ShapeDecoration(
-                              color: palette.ink,
-                              shape: appButtonShape,
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 16,
-                                vertical: 10,
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Flexible(
-                                    child: Text(
-                                      button,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      textScaler: TextScaler.noScaling,
-                                      style: text.labelMedium?.copyWith(
-                                        color: onPhoto,
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  const Icon(
-                                    Icons.arrow_forward,
-                                    size: 14,
-                                    color: onPhoto,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                // A hair larger than the display: with both edges in one place, what is behind a
+                // photo would show through as a thin line.
+                Transform.scale(scale: 1.01, child: FittedBox(child: screen)),
+                // The camera.
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: Colors.black,
+                      borderRadius: BorderRadius.circular(8),
                     ),
+                    child: const SizedBox.square(dimension: 9),
                   ),
                 ),
               ],

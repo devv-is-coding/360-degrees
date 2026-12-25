@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dgte_degrees/core/agency/current_agency.dart';
 import 'package:dgte_degrees/core/app_config/app_config.dart';
 import 'package:dgte_degrees/core/app_config/app_config_provider.dart';
@@ -6,16 +8,17 @@ import 'package:dgte_degrees/core/network/api_failure.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_review.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_summary.dart';
 import 'package:dgte_degrees/features/catalog/data/newest_of_each_type_provider.dart';
+import 'package:dgte_degrees/features/catalog/presentation/explore_hero.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_photo.dart';
 import 'package:dgte_degrees/features/catalog/presentation/photo_slides.dart';
 import 'package:dgte_degrees/features/landing/data/app_download_provider.dart';
 import 'package:dgte_degrees/features/landing/data/built_in_contacts_provider.dart';
-import 'package:dgte_degrees/features/landing/data/hero_photos_provider.dart';
 import 'package:dgte_degrees/features/landing/data/landing_contacts.dart';
 import 'package:dgte_degrees/features/landing/data/landing_photo.dart';
 import 'package:dgte_degrees/features/landing/data/landing_review.dart';
 import 'package:dgte_degrees/features/landing/data/landing_showcase.dart';
 import 'package:dgte_degrees/features/landing/data/landing_showcase_provider.dart';
+import 'package:dgte_degrees/features/landing/data/newest_tours_provider.dart';
 import 'package:dgte_degrees/features/landing/data/next_departure_provider.dart';
 import 'package:dgte_degrees/features/landing/presentation/about_section.dart';
 import 'package:dgte_degrees/features/landing/presentation/book_with_us_section.dart';
@@ -28,6 +31,7 @@ import 'package:dgte_degrees/features/landing/presentation/landing_header.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_hero.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_layout.dart';
 import 'package:dgte_degrees/features/landing/presentation/logo_orbit.dart';
+import 'package:dgte_degrees/features/landing/presentation/phone_mockup.dart';
 import 'package:dgte_degrees/features/landing/presentation/scroll_reveal.dart';
 import 'package:dgte_degrees/features/landing/presentation/trip_card.dart';
 import 'package:dgte_degrees/features/landing/presentation/trips_section.dart';
@@ -99,7 +103,7 @@ void main() {
     Future<List<ListingSummary>> Function()? listings,
     Future<LandingShowcase> Function(List<ListingSummary> listings)? showcase,
     ListingSummary? departure,
-    Future<List<Uri>> Function()? heroPhotos,
+    Future<List<ListingSummary>> Function()? tours,
     Uri? download,
     LandingContacts builtInContacts = const LandingContacts(),
     Size size = const Size(1440, 7000),
@@ -137,8 +141,8 @@ void main() {
             );
           }),
           nextDepartureProvider.overrideWith((ref) async => departure),
-          heroPhotosProvider.overrideWith(
-            (ref) => (heroPhotos ?? () async => <Uri>[])(),
+          newestToursProvider.overrideWith(
+            (ref) => (tours ?? () async => <ListingSummary>[])(),
           ),
           appDownloadProvider.overrideWithValue(download),
           builtInContactsProvider.overrideWithValue(builtInContacts),
@@ -631,7 +635,7 @@ void main() {
       motion: true,
       size: const Size(1280, 800),
     );
-    final link = find.text('See when it lands');
+    final link = find.text(AgencyTextsEn().landingListingsFooterLink);
     double underline() => tester
         .widget<HoverUnderline>(
           find.ancestor(of: link, matching: find.byType(HoverUnderline)),
@@ -811,6 +815,49 @@ void main() {
     expect(launched, [app]);
   });
 
+  testWidgets('a download says how to install it; without one nothing does', (
+    tester,
+  ) async {
+    final hint = find.textContaining('open the downloaded file');
+    await pumpLanding(tester);
+    expect(hint, findsNothing);
+    await tester.pumpWidget(const SizedBox());
+
+    await pumpLanding(
+      tester,
+      download: Uri.parse('https://downloads.example.com/360-degrees.apk'),
+    );
+    expect(
+      find.descendant(of: find.byType(InstallSection), matching: hint),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('once the app is out, the page never says it is still to come', (
+    tester,
+  ) async {
+    final page = currentAgency.downloadPage;
+    if (page == null) return;
+    final early = RegExp(
+      r"\bsoon\b|isn't out|when it lands|is bringing",
+      caseSensitive: false,
+    );
+
+    // With and without ways to reach the agency: some words show only in one of them.
+    await pumpLanding(tester, download: Uri.parse(page));
+    expect(find.textContaining(early), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+    await pumpLanding(
+      tester,
+      config: () async => _configWithoutContacts(),
+      download: Uri.parse(page),
+    );
+    expect(find.textContaining(early), findsNothing);
+    for (final file in ['web/index.html', 'web/manifest.json']) {
+      expect(File(file).readAsStringSync(), isNot(contains('oming soon')));
+    }
+  });
+
   testWidgets('null logo shows the built-in logo', (tester) async {
     await pumpLanding(
       tester,
@@ -830,15 +877,22 @@ void main() {
     };
     Finder images(String asset) =>
         find.byWidgetPredicate((w) => w is Image && isAsset(w.image, asset));
-    // Small in the header; large in the hero and the about section.
+    // Small in the header; large in the hero, the about section and on the phone.
     expect(images(currentAgency.logo), findsOneWidget);
-    expect(images(currentAgency.largeLogo), findsNWidgets(2));
+    expect(images(currentAgency.largeLogo), findsNWidgets(3));
   });
 
   group('the hero picture', () {
     final photos = [
       for (final name in ['a', 'b'])
         Uri.parse('https://img.example.com/$name.jpg'),
+    ];
+    final tours = [
+      for (final photo in photos)
+        _listing(
+          'tour-${photo.pathSegments.last}',
+          changes: {'type': 'tour', 'image_url': '$photo'},
+        ),
     ];
     final slides = find.descendant(
       of: find.byType(LogoOrbit),
@@ -852,7 +906,7 @@ void main() {
     testWidgets('opens on the logo, then shows the trips in its circle', (
       tester,
     ) async {
-      await pumpLanding(tester, heroPhotos: () async => photos);
+      await pumpLanding(tester, tours: () async => tours);
 
       expect(logo, findsOneWidget);
       final shown = tester.widget<PhotoSlides>(slides);
@@ -871,12 +925,21 @@ void main() {
       expect(tester.getCenter(slides), tester.getCenter(logo));
     });
 
-    testWidgets('is only the logo when the photos fail to load', (
-      tester,
-    ) async {
+    testWidgets('shows the photos of the trips below when the tours fail to '
+        'load', (tester) async {
       await pumpLanding(
         tester,
-        heroPhotos: () async => throw const ApiNetworkFailure('offline'),
+        listings: () async => [tours.first],
+        tours: () async => throw const ApiNetworkFailure('offline'),
+      );
+
+      expect(tester.widget<PhotoSlides>(slides).photos, [photos.first]);
+    });
+
+    testWidgets('is only the logo when no photo loads', (tester) async {
+      await pumpLanding(
+        tester,
+        tours: () async => throw const ApiNetworkFailure('offline'),
       );
 
       expect(logo, findsOneWidget);
@@ -893,14 +956,74 @@ void main() {
         config: () async => _config({
           'features': ['bookings'],
         }),
-        heroPhotos: () async {
+        tours: () async {
           asked = true;
-          return photos;
+          return tours;
         },
       );
 
       expect(asked, isFalse);
       expect(slides, findsNothing);
+    });
+  });
+
+  group('the phone', () {
+    final tour = _listing(
+      'caves',
+      name: 'Mabinay Caves Adventure',
+      changes: {
+        'type': 'tour',
+        'image_url': 'https://img.example.com/caves.jpg',
+      },
+    );
+    Finder onPhone(Finder finder) =>
+        find.descendant(of: find.byType(PhoneMockup), matching: finder);
+
+    testWidgets('shows the app\'s own Explore with the agency\'s tours', (
+      tester,
+    ) async {
+      await pumpLanding(
+        tester,
+        tours: () async => [tour, _listing('b'), _listing('c')],
+      );
+
+      expect(onPhone(find.byType(ExploreHero)), findsOneWidget);
+      expect(onPhone(find.text('Dumaguete Tours')), findsOneWidget);
+      expect(onPhone(find.text('Mabinay Caves Adventure')), findsOneWidget);
+      expect(onPhone(find.byType(NavigationBar)), findsOneWidget);
+      expect(onPhone(find.text('Bookings')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('has no tab the plan leaves out', (tester) async {
+      await pumpLanding(
+        tester,
+        config: () async => _config({
+          'features': ['catalog'],
+        }),
+        tours: () async => [tour],
+      );
+
+      expect(onPhone(find.text('Explore')), findsOneWidget);
+      expect(onPhone(find.text('Bookings')), findsNothing);
+    });
+
+    testWidgets('shows the logo, as the app opens, without tours', (
+      tester,
+    ) async {
+      await pumpLanding(tester);
+
+      expect(onPhone(find.byType(AgencyLogo)), findsOneWidget);
+      expect(onPhone(find.byType(ExploreHero)), findsNothing);
+    });
+
+    testWidgets('is only to look at', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await pumpLanding(tester, tours: () async => [tour]);
+
+      expect(find.bySemanticsLabel('Mabinay Caves Adventure'), findsNothing);
+      expect(onPhone(find.byType(TextField)).hitTestable(), findsNothing);
+      semantics.dispose();
     });
   });
 
@@ -1028,7 +1151,10 @@ void main() {
 
     expect(find.byType(BookWithUsSection), findsNothing);
     expect(headerButton('Get the app'), findsOneWidget);
-    expect(find.text('See when it lands'), findsOneWidget);
+    expect(
+      find.text(AgencyTextsEn().landingListingsFooterLink),
+      findsOneWidget,
+    );
   });
 
   testWidgets('the header and the about link lead to book with us', (
@@ -1041,7 +1167,7 @@ void main() {
     );
     expect(tester.getTopLeft(bookTitle()).dy, greaterThan(800));
     expect(find.widgetWithText(TextButton, 'Book with us now'), findsOneWidget);
-    expect(find.text('See when it lands'), findsNothing);
+    expect(find.text(AgencyTextsEn().landingListingsFooterLink), findsNothing);
 
     await tester.tap(headerButton('Book with us'));
     await tester.pumpAndSettle();

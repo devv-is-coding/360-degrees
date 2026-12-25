@@ -249,12 +249,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get landingInstallAccent => 'waiting.';
 
   @override
-  String get landingPhoneScreenTitle => 'Where will you go next?';
-
-  @override
-  String get landingPhoneScreenButton => 'Start exploring';
-
-  @override
   String landingFooterTagline(String year) {
     return 'Go further. Feel more. Since $year.';
   }
@@ -1799,6 +1793,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get landingAppDownload => 'Download for';
+
+  @override
+  String get landingInstallHint =>
+      'On your Android phone, open the downloaded file to install the app. Android asks once to allow it.';
 
   @override
   String get landingAndroid => 'Android';

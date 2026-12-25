@@ -475,18 +475,6 @@ abstract class AppLocalizations {
   /// **'waiting.'**
   String get landingInstallAccent;
 
-  /// Text on the drawing of the app on a phone.
-  ///
-  /// In en, this message translates to:
-  /// **'Where will you go next?'**
-  String get landingPhoneScreenTitle;
-
-  /// Button text on the drawing of the app on a phone (not a real button).
-  ///
-  /// In en, this message translates to:
-  /// **'Start exploring'**
-  String get landingPhoneScreenButton;
-
   /// Footer tagline. {year} is the year the agency opened.
   ///
   /// In en, this message translates to:
@@ -2874,6 +2862,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Download for'**
   String get landingAppDownload;
+
+  /// Under the landing page's app button, once the app can be downloaded: how to install it.
+  ///
+  /// In en, this message translates to:
+  /// **'On your Android phone, open the downloaded file to install the app. Android asks once to allow it.'**
+  String get landingInstallHint;
 
   /// The phone system the app is for. Do not translate.
   ///

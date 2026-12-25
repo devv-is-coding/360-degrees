@@ -166,22 +166,28 @@ void main() {
           .last;
     }
 
-    testWidgets('it has its 4 seconds once, then the pictures go round', (
-      tester,
-    ) async {
+    testWidgets('it goes once the first picture is ready, then each has 4 '
+        'seconds', (tester) async {
       await arrive(tester, photos);
       await show(tester, photos, opening: true);
-      expect(await onTop(tester), isNull);
-      for (final next in ['a.jpg', 'b.jpg', 'c.jpg', 'a.jpg']) {
+      expect(await onTop(tester), 'a.jpg');
+      for (final next in ['b.jpg', 'c.jpg', 'a.jpg']) {
         await tester.pump(PhotoSlides.stay);
         expect(await onTop(tester), next);
       }
     });
 
+    testWidgets('it stays while the first picture is on its way', (
+      tester,
+    ) async {
+      await show(tester, photos, opening: true);
+      await tester.pump();
+      expect(await onTop(tester), isNull);
+    });
+
     testWidgets('one picture follows it and stays', (tester) async {
       await arrive(tester, photos);
       await show(tester, [photos.first], opening: true);
-      await tester.pump(PhotoSlides.stay);
       expect(await onTop(tester), 'a.jpg');
       await tester.pump(PhotoSlides.stay * 2);
       expect(await onTop(tester), 'a.jpg');
