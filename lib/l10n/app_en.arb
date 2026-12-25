@@ -183,6 +183,10 @@
       }
     }
   },
+  "landingPrivacyLink": "Privacy policy",
+  "@landingPrivacyLink": {
+    "description": "Footer link to the privacy policy."
+  },
   "landingEmailLabel": "Email {email}",
   "@landingEmailLabel": {
     "description": "Screen reader label of the agency's email link.",

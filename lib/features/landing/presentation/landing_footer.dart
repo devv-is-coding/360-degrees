@@ -1,5 +1,6 @@
 import 'package:dgte_degrees/app/theme/app_palette.dart';
 import 'package:dgte_degrees/app/theme/app_typography.dart';
+import 'package:dgte_degrees/core/agency/current_agency.dart';
 import 'package:dgte_degrees/core/app_config/contacts.dart';
 import 'package:dgte_degrees/core/links/link_launcher_provider.dart';
 import 'package:dgte_degrees/features/landing/presentation/hover_motion.dart';
@@ -9,8 +10,8 @@ import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The agency's wordmark, its tagline, its contacts (each hidden when not set) and the
-/// copyright line.
+/// The agency's wordmark, its tagline, its contacts (each hidden when not set), the
+/// privacy policy and the copyright line.
 class LandingFooter extends ConsumerWidget {
   const LandingFooter({
     required this.agencyName,
@@ -81,6 +82,13 @@ class LandingFooter extends ConsumerWidget {
                       ),
                   ],
                 ),
+                _ContactLink(
+                  icon: Icons.shield_outlined,
+                  label: l10n.landingPrivacyLink,
+                  onPressed: () => launch(
+                    Uri.parse('${currentAgency.landingAddress}/privacy'),
+                  ),
+                ),
                 Text(
                   l10n.landingCopyright('${DateTime.now().year}', agencyName),
                   style: quiet,
@@ -94,19 +102,19 @@ class LandingFooter extends ConsumerWidget {
   }
 }
 
-/// An email address or phone number: it takes the agency's colour under the mouse, and a thin
+/// An email address, phone number or page: it takes the agency's colour under the mouse, and a thin
 /// line draws itself below it.
 class _ContactLink extends StatelessWidget {
   const _ContactLink({
     required this.icon,
     required this.label,
-    required this.semanticsLabel,
     required this.onPressed,
+    this.semanticsLabel,
   });
 
   final IconData icon;
   final String label;
-  final String semanticsLabel;
+  final String? semanticsLabel;
   final VoidCallback onPressed;
 
   @override

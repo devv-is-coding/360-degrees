@@ -147,6 +147,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get landingPrivacyLink => 'Privacy policy';
+
+  @override
   String landingEmailLabel(String email) {
     return 'Email $email';
   }

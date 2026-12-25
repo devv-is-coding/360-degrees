@@ -125,6 +125,7 @@ What keeps it fast (check it again with a release build after changing any of th
 
 - `web/index.html` fetches the program, fonts and logo at once instead of one after another. It is made from `tool/agency/web/index.html`: change that one, then run `dart run tool/agency.dart use dumaguete`. `test/web/index_html_test.dart` fails when a font is added or renamed without it.
 - `web/_headers` (read by Cloudflare Pages) turns on cross-origin isolation, so Flutter draws on its own thread, and keeps fonts and the logo for a day: a returning visitor may see an old logo once more after it changed.
+- `web/privacy.html`, the privacy policy at `/privacy`, is plain HTML made from `tool/agency/web/privacy.html`. Keep what it says true: when the app or the backend starts to collect, share or keep something else, change it and its date in the same branch.
 - The first frame draws only the header and hero; the other sections follow in the next one.
 - The echoing rings share one clock of 30 steps a second and rest out of sight, so an idle page does almost nothing.
 

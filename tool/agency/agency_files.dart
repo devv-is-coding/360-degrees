@@ -44,6 +44,7 @@ Map<String, String> agencyFiles(
   'ios/Runner/Assets.xcassets/LaunchBackground.colorset/Contents.json':
       _iosColors(agency),
   'web/index.html': _page(agency, read('tool/agency/web/index.html')),
+  'web/privacy.html': _page(agency, read('tool/agency/web/privacy.html')),
   'web/manifest.json': _json({
     'name': agency.name,
     'short_name': agency.shortName,
@@ -235,6 +236,8 @@ String _page(AgencySettings agency, String template) {
             AgencyColors.contrast('#000000', agency.primary)
         ? '#FFFFFF'
         : '#000000',
+    // The website is always light.
+    ...agency.light.single,
   };
   return template.replaceAllMapped(
     RegExp(r'\[\[(\w+)\]\]'),
