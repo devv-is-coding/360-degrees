@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!--
+  Made by `dart run tool/agency.dart use <agency>` from tool/agency/web/privacy.html and the
+  agency's settings: change those, not web/privacy.html (agencies/README.md).
+
+  Plain HTML, so it opens at once and can be read without JavaScript. What it says must stay true:
+  when the app or the server starts to collect, share or keep something else, change it here and
+  its date with it.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy: [[name]]</title>
+  <meta name="description" content="What the [[name]] app and website collect, why, who sees it, and how to have it removed.">
+  <meta name="theme-color" content="[[primary]]">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    @font-face { font-family: "Text"; font-weight: 400; font-display: swap; src: url("assets/agencies/[[id]]/fonts/text-400.ttf"); }
+    @font-face { font-family: "Text"; font-weight: 600; font-display: swap; src: url("assets/agencies/[[id]]/fonts/text-600.ttf"); }
+    :root {
+      --paper: [[paper]]; --ink: [[ink]]; --muted: [[muted]];
+      --line: [[line]]; --gold: [[gold]];
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font: 400 1.0625rem/1.65 "Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      overflow-wrap: break-word;
+    }
+    header { background: [[primary]]; color: [[on_primary]]; }
+    header a { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; color: inherit; font-weight: 600; text-decoration: none; }
+    header a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+    header img { width: 40px; height: 40px; border-radius: 50%; }
+    header div, main { max-width: 44rem; margin: 0 auto; padding: 0 24px; }
+    header div { padding-top: 14px; padding-bottom: 14px; }
+    main { padding-top: 48px; padding-bottom: 80px; }
+    h1 { margin: 0 0 8px; font-size: clamp(2rem, 6vw, 2.75rem); line-height: 1.15; letter-spacing: -0.02em; }
+    h2 { margin: 48px 0 12px; font-size: 1.375rem; line-height: 1.3; }
+    h1, h2, strong { font-weight: 600; }
+    p, ul { margin: 0 0 16px; }
+    ul { padding-left: 1.25rem; }
+    li { margin-bottom: 8px; }
+    li::marker { color: var(--gold); }
+    .date { color: var(--muted); margin-bottom: 32px; }
+    main a { color: inherit; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+    footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <header>
+    <div><a href="./"><img src="assets/agencies/[[id]]/logo.jpg" alt=""><span>[[name]]</span></a></div>
+  </header>
+  <main>
+    <h1>Privacy policy</h1>
+    <p class="date">Last updated 25 December 2026</p>
+
+    <p>This page says what the [[name]] app and website collect about you, why, who else sees it, and how to have it removed. “We” is [[name]], the travel agency.</p>
+    <p><strong>In short:</strong> we use your details to handle your account, bookings and questions. We don't sell them, show ads or track you across other apps and websites.</p>
+
+    <h2>What we collect</h2>
+    <p>You can look at our trips without an account. Once you use more of the app, we collect:</p>
+    <ul>
+      <li><strong>Your account:</strong> your name, email address and, if you give it, your phone number. Passwords are stored scrambled, so nobody here can read them. If you continue with Google, Google gives us your name and email address, and may include your profile picture.</li>
+      <li><strong>Your bookings:</strong> the trips, dates, number of guests, prices, payments and refunds, and your answers to any questions a trip asks. A visa service, for example, may need travel document details.</li>
+      <li><strong>What you write:</strong> your messages to our agents and your reviews. A review shows your name to everyone who opens the trip.</li>
+      <li><strong>Your saved trips, notifications and check-ins:</strong> which trips you saved, the notices we sent you, and when you checked in at a hotel or tour stop.</li>
+      <li><strong>Your sign-ins:</strong> the make and model of each phone you sign in on, so you can see and sign out your devices. For security, we also keep a log of actions such as signing in or changing your details, with your internet (IP) address.</li>
+      <li><strong>Crash reports:</strong> when the app fails, what went wrong and on which phone model and Android version. We don't add your name or account to them.</li>
+    </ul>
+
+    <h2>What we don't collect</h2>
+    <ul>
+      <li>Your card number. You type it on Stripe's own payment page, and we only learn whether the payment went through.</li>
+      <li>Your location, contacts, photos or files. The app never asks for them.</li>
+      <li>Pictures from your camera. The app uses the camera only to read a check-in code, and doesn't save or send the picture.</li>
+    </ul>
+
+    <h2>Why we use it</h2>
+    <ul>
+      <li>To make and manage your bookings, payments and refunds.</li>
+      <li>To answer you, and to tell you about your bookings and our trips.</li>
+      <li>To keep your account safe, prevent misuse and fix faults.</li>
+      <li>To keep the records the law asks a business to keep.</li>
+    </ul>
+
+    <h2>The assistant</h2>
+    <p>The assistant in the app's Help tab is Google's Gemini. The app sends it your questions, but not your name, account or bookings. Google can use what you type to improve its products, and people may read it, so don't type anything private. The assistant is only for people aged 18 or older.</p>
+
+    <h2>Who else handles it</h2>
+    <p>Our staff see what they need to serve you. The hotels, guides and offices that provide your trip may get the details they need for it. These companies also work for us, or are part of the app:</p>
+    <ul>
+      <li><strong>Google</strong> handles sign-in, the chat's messages, the assistant, crash reports, checks that the app is genuine, and the code scanner, which may report how well it works. <a href="https://policies.google.com/privacy">Google's privacy policy</a></li>
+      <li><strong>Stripe</strong> takes card payments. <a href="https://stripe.com/privacy">Stripe's privacy policy</a></li>
+      <li><strong>OpenStreetMap</strong> sends the map pictures of a tour's route, and sees your IP address when it does. <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap's privacy policy</a></li>
+      <li><strong>Our hosting companies</strong> run our server, its database and this website, and the developer who runs the app for us keeps it working.</li>
+    </ul>
+    <p>Some of them keep data outside the Philippines. The app's system also serves other travel agencies, but each one sees only its own customers. We may also share details when the law requires it.</p>
+
+    <h2>This website</h2>
+    <p>The website has no accounts, ads or tracking cookies. Like any website, the companies that deliver its pages and pictures see your IP address.</p>
+
+    <h2>How long we keep it</h2>
+    <ul>
+      <li>We keep your account while you use it, and bookings and payments for as long as we need them as business records.</li>
+      <li>Entries in the security log are removed after at most five years.</li>
+      <li>Chat messages stay after a chat ends, so you and our staff can look back at them.</li>
+    </ul>
+
+    <h2 id="delete">Deleting your account</h2>
+    <p>In the app, open <strong>Account</strong> and choose <strong>Delete account</strong>. This closes your account, removes your sign-in and signs you out on every phone at once. Your account details, bookings, payments and messages stay in our records, and your reviews stay on the trips' pages with your name.</p>
+    <p>To have those erased too, contact us. We will erase what we don't have to keep by law, and tell you if something must stay.</p>
+
+    <h2>Your rights</h2>
+    <p>Under the Philippine Data Privacy Act of 2012, you can ask us what we hold about you, have it corrected, get a copy, object to how we use it, or have it erased. You can correct your name and phone number yourself in the app, under <strong>Account</strong>. If you think we handled your details wrongly, you can also complain to the <a href="https://privacy.gov.ph">National Privacy Commission</a>.</p>
+
+    <h2>Children</h2>
+    <p>Accounts and bookings are for adults. If you are under 18, ask a parent or guardian to book for you.</p>
+
+    <h2>Changes</h2>
+    <p>When this policy changes, we update this page and the date at the top.</p>
+
+    <h2>Contact us</h2>
+    <p>For any question about your details, use the email address, phone number or office address on <a href="./">our website</a>.</p>
+
+    <footer><a href="./">Back to [[name]]</a></footer>
+  </main>
+</body>
+</html>

@@ -106,6 +106,16 @@ void main() {
     );
   });
 
+  test('the privacy page is the agency\'s, in its colours', () {
+    final page = files['web/privacy.html'];
+
+    expect(page, isNotNull);
+    expect(page, contains('We” is Sample &amp; Sons &quot;Travel&quot;, the'));
+    expect(page, contains('assets/agencies/sample/fonts/text-400.ttf'));
+    expect(page, contains('--paper: ${sample.light.single['paper']};'));
+    expect(page, isNot(contains('[[')));
+  });
+
   test('the page says which version can be downloaded, and where', () {
     expect(jsonDecode(files['web/app-version.json']!), {
       'version': '2.1.0',

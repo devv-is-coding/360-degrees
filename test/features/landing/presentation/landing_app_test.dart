@@ -1051,6 +1051,15 @@ void main() {
     semantics.dispose();
   });
 
+  testWidgets('the footer opens the privacy policy, with or without contacts', (
+    tester,
+  ) async {
+    await pumpLanding(tester, config: () async => _configWithoutContacts());
+
+    await tester.tap(find.widgetWithText(TextButton, 'Privacy policy'));
+    expect(launched, [Uri.parse('${currentAgency.landingAddress}/privacy')]);
+  });
+
   testWidgets('null contacts hide their rows', (tester) async {
     await pumpLanding(
       tester,

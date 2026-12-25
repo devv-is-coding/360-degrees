@@ -319,6 +319,12 @@ abstract class AppLocalizations {
   /// **'© {year} {agencyName}'**
   String landingCopyright(String year, String agencyName);
 
+  /// Footer link to the privacy policy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get landingPrivacyLink;
+
   /// Screen reader label of the agency's email link.
   ///
   /// In en, this message translates to:
