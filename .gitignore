@@ -65,6 +65,7 @@ prompt.md
 !.env.sample
 .envrc
 key.properties
+key-*.properties
 *.jks
 *.keystore
 *.p12
