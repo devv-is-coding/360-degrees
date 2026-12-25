@@ -1,4 +1,5 @@
 import 'package:dgte_degrees/app/router/app_router.dart';
+import 'package:dgte_degrees/core/network/server_error_interceptor.dart';
 import 'package:dgte_degrees/features/catalog/presentation/listing_gallery.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -317,10 +318,16 @@ void main() {
         tester,
         _tour(),
         availability: [
-          const FakeReply.json(500, {'message': 'Server Error'}),
+          // More than the app asks again by itself.
+          for (var i = 0; i <= ServerErrorInterceptor.retries; i++)
+            const FakeReply.json(500, {'message': 'Server Error'}),
           stock([seats(1, 12)]),
         ],
       );
+      for (var i = 0; i < ServerErrorInterceptor.retries; i++) {
+        await tester.pump(const Duration(seconds: 2));
+      }
+      await tester.pumpAndSettle();
 
       expect(find.text('Solo'), findsOneWidget);
       expect(find.text("We couldn't check what's available."), findsOneWidget);

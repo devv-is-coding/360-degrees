@@ -7,6 +7,7 @@ import 'package:dgte_degrees/core/network/api_log_interceptor.dart';
 import 'package:dgte_degrees/core/network/app_key_interceptor.dart';
 import 'package:dgte_degrees/core/network/dev_connection.dart';
 import 'package:dgte_degrees/core/network/rate_limit_interceptor.dart';
+import 'package:dgte_degrees/core/network/server_error_interceptor.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -17,8 +18,8 @@ part 'dio_provider.g.dart';
 const int _isolateParseThreshold = 50 * 1024;
 
 /// The configured [Dio] behind [ApiClient]: the agency's API base, JSON, bounded timeouts,
-/// the app key, the session token, the 429 policy, and in debug the dev connection and a call log.
-/// Nothing outside `lib/core/network` uses it directly.
+/// the app key, the session token, the 429 and server error policies, and in debug the dev
+/// connection and a call log. Nothing outside `lib/core/network` uses it directly.
 @Riverpod(keepAlive: true)
 Dio dio(Ref ref) {
   final env = ref.watch(appEnvironmentProvider);
@@ -58,7 +59,8 @@ Dio dio(Ref ref) {
             ref.read(appConfigStaleSignalProvider.notifier).stale(),
       ),
     )
-    ..add(RateLimitInterceptor(dio));
+    ..add(RateLimitInterceptor(dio))
+    ..add(ServerErrorInterceptor(dio));
   if (kDebugMode) dio.interceptors.add(ApiLogInterceptor(log: debugPrint));
 
   final devConnectHost = env.devConnectHost;

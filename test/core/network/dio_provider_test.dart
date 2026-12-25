@@ -93,6 +93,29 @@ void main() {
     expect(result, 'ok');
     expect(api.requests, hasLength(2));
   });
+
+  test('dio asks again when the server breaks on a GET', () async {
+    final container = containerFor(
+      AppEnvironment.fromValues(
+        agencyDomain: 'dumaguete.devv-travels.world',
+        isRelease: true,
+      ),
+    );
+    final api = FakeApi();
+    container.read(dioProvider).httpClientAdapter = api;
+    api.on('GET', 'listings', [
+      const FakeReply.json(500, {'message': 'Server Error'}),
+      const FakeReply.json(200, {'data': 'ok'}),
+    ]);
+
+    final result = await container
+        .read(apiClientProvider)
+        .get('listings', decode: (data) => data);
+
+    expect(result, 'ok');
+    expect(api.requests, hasLength(2));
+  });
+
   test(
     'a GET sends no Content-Type, so it alone causes no CORS preflight',
     () async {
