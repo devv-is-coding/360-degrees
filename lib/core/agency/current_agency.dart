@@ -12,7 +12,7 @@ const Agency currentAgency = Agency(
   openedYear: 2004,
   apiDomain: 'tenant-360degrees.devv-travels.world',
   appId: 'world.devvtravels.dumaguete',
-  downloadPage: null,
+  downloadPage: 'https://github.com/devv-is-coding/360-degrees/releases/download/360-degrees-v1.0.0/360-degrees-1.0.0.apk',
   landingAddress: 'https://360-degrees.devv-travels.world',
   firebaseAndroidAppId: '1:947417984316:android:f9c6dd290b8ee3dd0b4239',
   firebaseIosAppId: '1:947417984316:ios:479ad949d311cc910b4239',

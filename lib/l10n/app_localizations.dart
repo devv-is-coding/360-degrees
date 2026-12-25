@@ -2863,6 +2863,12 @@ abstract class AppLocalizations {
   /// **'Download for'**
   String get landingAppDownload;
 
+  /// Under the landing page's app button, once the app can be downloaded: how to install it.
+  ///
+  /// In en, this message translates to:
+  /// **'On your Android phone, open the downloaded file to install the app. Android asks once to allow it.'**
+  String get landingInstallHint;
+
   /// The phone system the app is for. Do not translate.
   ///
   /// In en, this message translates to:

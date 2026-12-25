@@ -22,10 +22,11 @@ app:
   file_name: 360-degrees
   # The file in android/ with this app's signing key (gitignored; README.md, Releasing).
   signing: key.properties
-  # The newest version customers can download, and the page to get it from. Leave the page
-  # empty until the app is published: the landing page says "coming soon" until then.
+  # The newest version customers can download, and the link that gets it: the APK itself (here a
+  # file of a GitHub release) or a page. Leave the link empty until the app is published: the
+  # landing page says "coming soon" until then.
   published_version: 1.0.0
-  download_page:
+  download_page: https://github.com/devv-is-coding/360-degrees/releases/download/360-degrees-v1.0.0/360-degrees-1.0.0.apk
 
 # This app's ids in the shared Firebase project (public, not secret).
 firebase:
@@ -39,10 +40,10 @@ landing:
   pages_project: 360-degrees-travel
   # What search engines and the browser tab show.
   page_title: "360 Degrees Travel & Tours: tours, hotel stays and visas in one app"
-  page_description: Browse tours, hotel stays and visa services from 360 Degrees Travel & Tours, book in minutes and keep every trip in one app. Coming soon to Android.
+  page_description: Browse tours, hotel stays and visa services from 360 Degrees Travel & Tours, book in minutes and keep every trip in one app. Now on Android.
   # What a link to the page shows in chats and social posts.
   share_title: "360 Degrees Travel & Tours: your next trip, booked from your phone"
-  share_description: Tours, hotel stays and visa services in one app. Coming soon to Android.
+  share_description: Tours, hotel stays and visa services in one app. Now on Android.
 
 # The corners' roundness, in pixels.
 corners:
@@ -117,6 +118,11 @@ colors:
 # there (the landing page's start with "landing"); the rest keep the shared words. Keep names
 # in braces, such as {agencyName}, as they are.
 texts:
-  landingHeroBody: Beautiful places, brilliant people, and one easy way to book them. {agencyName}, your travel agency in Dumaguete City, is bringing its tours, hotel stays and visa services to an app.
+  landingHeroBody: Beautiful places, brilliant people, and one easy way to book them. {agencyName}, your travel agency in Dumaguete City, has its tours, hotel stays and visa services in one app.
   # The big words beside the hero's logo, above "of wonder". Without this line neither shows.
   landingWonderMark: 360°
+  # The app is out, so these say so (the shared words say it is still to come).
+  landingListingsFooterLink: Get it on your phone
+  landingInstallBody: The {agencyName} app is here for Android. Turn your “one day” into a departure date.
+  landingBookBody: Would you rather talk to someone? You can also book any trip with {agencyName} directly. Message us, call or visit the office.
+  landingAboutBody: "The best trips aren't just about where you go. They're about how you feel when you get there: looked after, inspired, and fully in the moment. Now all of it fits in your pocket."

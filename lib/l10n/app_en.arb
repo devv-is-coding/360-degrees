@@ -2352,6 +2352,10 @@
   "@landingAppDownload": {
     "description": "Small line above 'Android' on the landing page's app button, once the app can be downloaded."
   },
+  "landingInstallHint": "On your Android phone, open the downloaded file to install the app. Android asks once to allow it.",
+  "@landingInstallHint": {
+    "description": "Under the landing page's app button, once the app can be downloaded: how to install it."
+  },
   "landingAndroid": "Android",
   "@landingAndroid": {
     "description": "The phone system the app is for. Do not translate."

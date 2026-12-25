@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dgte_degrees/core/agency/current_agency.dart';
 import 'package:dgte_degrees/core/app_config/app_config.dart';
 import 'package:dgte_degrees/core/app_config/app_config_provider.dart';
@@ -633,7 +635,7 @@ void main() {
       motion: true,
       size: const Size(1280, 800),
     );
-    final link = find.text('See when it lands');
+    final link = find.text(AgencyTextsEn().landingListingsFooterLink);
     double underline() => tester
         .widget<HoverUnderline>(
           find.ancestor(of: link, matching: find.byType(HoverUnderline)),
@@ -811,6 +813,49 @@ void main() {
     expect(find.text('Download for'), findsWidgets);
     await tester.tap(find.text('Android').first);
     expect(launched, [app]);
+  });
+
+  testWidgets('a download says how to install it; without one nothing does', (
+    tester,
+  ) async {
+    final hint = find.textContaining('open the downloaded file');
+    await pumpLanding(tester);
+    expect(hint, findsNothing);
+    await tester.pumpWidget(const SizedBox());
+
+    await pumpLanding(
+      tester,
+      download: Uri.parse('https://downloads.example.com/360-degrees.apk'),
+    );
+    expect(
+      find.descendant(of: find.byType(InstallSection), matching: hint),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('once the app is out, the page never says it is still to come', (
+    tester,
+  ) async {
+    final page = currentAgency.downloadPage;
+    if (page == null) return;
+    final early = RegExp(
+      r"\bsoon\b|isn't out|when it lands|is bringing",
+      caseSensitive: false,
+    );
+
+    // With and without ways to reach the agency: some words show only in one of them.
+    await pumpLanding(tester, download: Uri.parse(page));
+    expect(find.textContaining(early), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+    await pumpLanding(
+      tester,
+      config: () async => _configWithoutContacts(),
+      download: Uri.parse(page),
+    );
+    expect(find.textContaining(early), findsNothing);
+    for (final file in ['web/index.html', 'web/manifest.json']) {
+      expect(File(file).readAsStringSync(), isNot(contains('oming soon')));
+    }
   });
 
   testWidgets('null logo shows the built-in logo', (tester) async {
@@ -1106,7 +1151,10 @@ void main() {
 
     expect(find.byType(BookWithUsSection), findsNothing);
     expect(headerButton('Get the app'), findsOneWidget);
-    expect(find.text('See when it lands'), findsOneWidget);
+    expect(
+      find.text(AgencyTextsEn().landingListingsFooterLink),
+      findsOneWidget,
+    );
   });
 
   testWidgets('the header and the about link lead to book with us', (
@@ -1119,7 +1167,7 @@ void main() {
     );
     expect(tester.getTopLeft(bookTitle()).dy, greaterThan(800));
     expect(find.widgetWithText(TextButton, 'Book with us now'), findsOneWidget);
-    expect(find.text('See when it lands'), findsNothing);
+    expect(find.text(AgencyTextsEn().landingListingsFooterLink), findsNothing);
 
     await tester.tap(headerButton('Book with us'));
     await tester.pumpAndSettle();

@@ -8,18 +8,18 @@ part of 'app_download_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Where the Android app can be downloaded; null until it is published, and the page then says
+/// The link that downloads the Android app; null until it is published, and the page then says
 /// it is coming soon. It is `download_page` in the agency's folder (README.md, *Releasing*).
 
 @ProviderFor(appDownload)
 final appDownloadProvider = AppDownloadProvider._();
 
-/// Where the Android app can be downloaded; null until it is published, and the page then says
+/// The link that downloads the Android app; null until it is published, and the page then says
 /// it is coming soon. It is `download_page` in the agency's folder (README.md, *Releasing*).
 
 final class AppDownloadProvider extends $FunctionalProvider<Uri?, Uri?, Uri?>
     with $Provider<Uri?> {
-  /// Where the Android app can be downloaded; null until it is published, and the page then says
+  /// The link that downloads the Android app; null until it is published, and the page then says
   /// it is coming soon. It is `download_page` in the agency's folder (README.md, *Releasing*).
   AppDownloadProvider._()
     : super(

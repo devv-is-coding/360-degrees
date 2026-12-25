@@ -1795,6 +1795,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get landingAppDownload => 'Download for';
 
   @override
+  String get landingInstallHint =>
+      'On your Android phone, open the downloaded file to install the app. Android asks once to allow it.';
+
+  @override
   String get landingAndroid => 'Android';
 
   @override
