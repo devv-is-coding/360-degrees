@@ -46,12 +46,18 @@ if [ -e "$out/$file-$name.apk" ]; then
 fi
 mkdir -p "$out/symbols"
 
+# "Continue with Google" shows only when Firebase knows a signing key of this app.
+google=$(setting google_sign_in)
+if [ "$google" != true ]; then
+  echo "No Google sign-in in this build: see README.md, Google sign-in." >&2
+fi
+
 # One file for every phone (32 and 64 bit), so there is one link to give.
 flutter build apk --release \
   --android-project-arg=uploadCrashMapping=true --android-project-arg=phonesOnly=true \
   --target-platform android-arm,android-arm64 \
   --obfuscate --split-debug-info="$out/symbols" \
-  --dart-define-from-file=.env
+  --dart-define-from-file=.env --dart-define=GOOGLE_SIGN_IN="$google"
 built=build/app/outputs/flutter-apk/app-release.apk
 
 # A device picks one kind of processor from the APK: each one in it needs the whole app.

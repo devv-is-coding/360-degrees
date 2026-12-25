@@ -1063,6 +1063,12 @@ abstract class AppLocalizations {
   /// **'Continue with Google'**
   String get signInGoogle;
 
+  /// Between two lines, between the email form and Continue with Google
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get signInOr;
+
   /// Before the link to sign up
   ///
   /// In en, this message translates to:

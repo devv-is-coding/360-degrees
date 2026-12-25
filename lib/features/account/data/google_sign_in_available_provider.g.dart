@@ -9,22 +9,22 @@ part of 'google_sign_in_available_provider.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 /// Whether this build offers Google sign-in: built with `--dart-define=GOOGLE_SIGN_IN=true`,
-/// once the app's Android fingerprint is in the Firebase project (README.md). Android only for
-/// now: iOS needs its own setup on a Mac.
+/// as `tool/build_release.sh` does once the Firebase project knows the key the app is signed
+/// with (README.md, *Google sign-in*). Android only for now: iOS needs its own setup on a Mac.
 
 @ProviderFor(googleSignInAvailable)
 final googleSignInAvailableProvider = GoogleSignInAvailableProvider._();
 
 /// Whether this build offers Google sign-in: built with `--dart-define=GOOGLE_SIGN_IN=true`,
-/// once the app's Android fingerprint is in the Firebase project (README.md). Android only for
-/// now: iOS needs its own setup on a Mac.
+/// as `tool/build_release.sh` does once the Firebase project knows the key the app is signed
+/// with (README.md, *Google sign-in*). Android only for now: iOS needs its own setup on a Mac.
 
 final class GoogleSignInAvailableProvider
     extends $FunctionalProvider<bool, bool, bool>
     with $Provider<bool> {
   /// Whether this build offers Google sign-in: built with `--dart-define=GOOGLE_SIGN_IN=true`,
-  /// once the app's Android fingerprint is in the Firebase project (README.md). Android only for
-  /// now: iOS needs its own setup on a Mac.
+  /// as `tool/build_release.sh` does once the Firebase project knows the key the app is signed
+  /// with (README.md, *Google sign-in*). Android only for now: iOS needs its own setup on a Mac.
   GoogleSignInAvailableProvider._()
     : super(
         from: null,

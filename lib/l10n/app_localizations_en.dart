@@ -672,6 +672,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signInGoogle => 'Continue with Google';
 
   @override
+  String get signInOr => 'or';
+
+  @override
   String get signInNew => 'New here?';
 
   @override

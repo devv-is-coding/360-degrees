@@ -269,3 +269,21 @@ void checkFirebase(AgencySettings agency, String googleServices) {
     '$file has no ${agency.appId}: add the app in Firebase and download it again',
   ]);
 }
+
+/// Whether [googleServices], the text of `google-services.json`, lets this agency's app sign in
+/// with Google: Firebase adds a client for each signing key (SHA-1) the app is registered with.
+bool hasGoogleSignIn(AgencySettings agency, String googleServices) {
+  final clients =
+      (jsonDecode(googleServices) as Map<String, Object?>)['client']!
+          as List<Object?>;
+  return clients
+      .cast<Map<String, Object?>>()
+      .expand((client) => client['oauth_client'] as List<Object?>? ?? const [])
+      .cast<Map<String, Object?>>()
+      .any(
+        (key) => switch (key['android_info']) {
+          {'package_name': final Object? package} => package == agency.appId,
+          _ => false,
+        },
+      );
+}

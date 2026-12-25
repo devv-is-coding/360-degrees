@@ -192,4 +192,28 @@ void main() {
       _problem(contains('has no com.example.sample')),
     );
   });
+
+  test('Google sign-in needs a signing key Firebase knows for this app', () {
+    String services(String package, {int type = 1}) => jsonEncode({
+      'client': [
+        {
+          'client_info': <String, Object?>{},
+          'oauth_client': [
+            {
+              'client_type': type,
+              if (type == 1) 'android_info': {'package_name': package},
+            },
+          ],
+        },
+        {'client_info': <String, Object?>{}},
+      ],
+    });
+
+    expect(hasGoogleSignIn(sample, services('com.example.sample')), isTrue);
+    expect(hasGoogleSignIn(sample, services('com.example.other')), isFalse);
+    expect(
+      hasGoogleSignIn(sample, services('com.example.sample', type: 3)),
+      isFalse,
+    );
+  });
 }

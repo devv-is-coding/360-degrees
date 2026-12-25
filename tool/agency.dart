@@ -122,6 +122,8 @@ void _show(String setting) {
     'app.file_name': agency.fileName,
     'app.signing': agency.signing,
     'firebase.android_app_id': agency.firebaseAndroidAppId,
+    'google_sign_in':
+        '${hasGoogleSignIn(agency, _read('android/app/google-services.json'))}',
     'landing.address': agency.landingAddress,
     'landing.pages_project': agency.pagesProject,
   }[setting];

@@ -76,12 +76,16 @@ The app uses the platform's Firebase project, `devv-travels`. Its config files (
 
 #### Google sign-in
 
-"Continue with Google" is hidden until the build is told it can work, because Google only accepts an app whose signing key it knows. To switch it on:
+"Continue with Google" signs in, or makes the account the first time. Google only accepts an app signed with a key it knows, so the button shows only in a build that is told it can work:
+
+- `tool/build_release.sh` turns it on by itself when `android/app/google-services.json` has a client for the agency's app, as 360 Degrees has for its release key.
+- Any other build hides it. To try it with `flutter run`, add the debug key as below, then add `--dart-define=GOOGLE_SIGN_IN=true`.
+
+To add a key, for a new agency or a new computer:
 
 1. Get the SHA-1 of the key the build is signed with: `cd android && ./gradlew signingReport` (`Variant: debug` for `flutter run`, `Variant: release` for the app customers install).
-2. Firebase console, project `devv-travels`: *Project settings*, *General*, *Your apps*, the Android app `world.devvtravels.dumaguete`, *Add fingerprint*. In *Authentication*, *Sign-in method*, Google must be enabled.
+2. Firebase console, project `devv-travels`: *Project settings*, *General*, *Your apps*, the agency's Android app, *Add fingerprint*. In *Authentication*, *Sign-in method*, Google must be enabled.
 3. Download `google-services.json` there and put it in `android/app/`.
-4. Add `--dart-define=GOOGLE_SIGN_IN=true` to the run or build command.
 
 It is on Android only for now.
 

@@ -870,6 +870,10 @@
   "@signInGoogle": {
     "description": "Button that signs in with Google"
   },
+  "signInOr": "or",
+  "@signInOr": {
+    "description": "Between two lines, between the email form and Continue with Google"
+  },
   "signInNew": "New here?",
   "@signInNew": {
     "description": "Before the link to sign up"
