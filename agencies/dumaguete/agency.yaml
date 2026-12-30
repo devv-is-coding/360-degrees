@@ -25,8 +25,8 @@ app:
   # The newest version customers can download, and the link that gets it: the APK itself (here a
   # file of a GitHub release) or a page. Leave the link empty until the app is published: the
   # landing page says "coming soon" until then.
-  published_version: 1.0.0
-  download_page: https://github.com/devv-is-coding/360-degrees/releases/download/360-degrees-v1.0.0/360-degrees-1.0.0.apk
+  published_version: 1.1.0
+  download_page: https://github.com/devv-is-coding/360-degrees/releases/download/360-degrees-v1.1.0/360-degrees-1.1.0.apk
   # The app's page on Uptodown, for the landing page's second button. Leave it empty without one.
   uptodown_page: https://360-degrees-travel-and-tours.en.uptodown.com/android
 
