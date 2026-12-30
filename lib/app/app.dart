@@ -5,6 +5,8 @@ import 'package:dgte_degrees/core/app_config/app_config_provider.dart';
 import 'package:dgte_degrees/core/app_config/app_config_stale_signal.dart';
 import 'package:dgte_degrees/core/app_config/built_in_branding.dart';
 import 'package:dgte_degrees/core/appearance/theme_mode_controller.dart';
+import 'package:dgte_degrees/features/intro/data/intro_preload_provider.dart';
+import 'package:dgte_degrees/features/intro/presentation/intro_overlay.dart';
 import 'package:dgte_degrees/l10n/agency_localizations.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:flutter/services.dart';
@@ -56,7 +58,11 @@ class _AppState extends ConsumerState<App> {
       // Screens without an app bar need readable status bar icons too.
       builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
         value: Theme.of(context).appBarTheme.systemOverlayStyle!,
-        child: child!,
+        child: IntroOverlay(
+          preload: ref.read(introPreloadProvider),
+          branding: theme,
+          child: child!,
+        ),
       ),
     );
   }
