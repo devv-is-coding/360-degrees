@@ -107,6 +107,9 @@ flutter:
     # The fonts' licences, shown with the app's other licences.
     - agencies/dumaguete/fonts/text-license.txt
     - agencies/dumaguete/fonts/accent-license.txt
+    # The 3D models of the opening animation, the same for every agency (README.md).
+    - assets/intro/airplane.glb
+    - assets/intro/boat.glb
 
   # Text and headings, then the accent words. Static weights cut to Latin (about 30 KB each), to
   # keep the landing page's first load small.
