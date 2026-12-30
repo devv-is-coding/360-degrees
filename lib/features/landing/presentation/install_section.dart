@@ -1,6 +1,7 @@
 import 'package:dgte_degrees/app/theme/app_palette.dart';
 import 'package:dgte_degrees/features/catalog/data/listing_summary.dart';
 import 'package:dgte_degrees/features/landing/data/app_download_provider.dart';
+import 'package:dgte_degrees/features/landing/data/uptodown_page_provider.dart';
 import 'package:dgte_degrees/features/landing/presentation/app_badge.dart';
 import 'package:dgte_degrees/features/landing/presentation/app_preview.dart';
 import 'package:dgte_degrees/features/landing/presentation/echo_rings.dart';
@@ -9,6 +10,7 @@ import 'package:dgte_degrees/features/landing/presentation/landing_layout.dart';
 import 'package:dgte_degrees/features/landing/presentation/landing_section.dart';
 import 'package:dgte_degrees/features/landing/presentation/phone_mockup.dart';
 import 'package:dgte_degrees/features/landing/presentation/scroll_reveal.dart';
+import 'package:dgte_degrees/features/landing/presentation/uptodown_badge.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:dgte_degrees/shared/widgets/split_heading.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -60,7 +62,15 @@ class InstallSection extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 36),
-        AppBadge(color: Colors.white, background: palette.ink),
+        Wrap(
+          spacing: 12,
+          runSpacing: 12,
+          children: [
+            AppBadge(color: Colors.white, background: palette.ink),
+            if (ref.watch(uptodownPageProvider) case final page?)
+              UptodownBadge(page: page, color: Colors.white),
+          ],
+        ),
         if (ref.watch(appDownloadProvider) != null) ...[
           const SizedBox(height: 16),
           ConstrainedBox(

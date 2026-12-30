@@ -125,6 +125,10 @@ void main() {
       files['lib/core/agency/current_agency.dart'],
       contains("downloadPage: 'https://downloads.example.com/sample'"),
     );
+    expect(
+      files['lib/core/agency/current_agency.dart'],
+      contains("uptodownPage: 'https://sample.en.uptodown.com/android'"),
+    );
   });
 
   group('own words', () {

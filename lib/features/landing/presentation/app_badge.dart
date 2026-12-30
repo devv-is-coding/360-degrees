@@ -1,6 +1,6 @@
 import 'package:dgte_degrees/core/links/link_launcher_provider.dart';
 import 'package:dgte_degrees/features/landing/data/app_download_provider.dart';
-import 'package:dgte_degrees/features/landing/presentation/hover_motion.dart';
+import 'package:dgte_degrees/features/landing/presentation/badge_button.dart';
 import 'package:dgte_degrees/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,63 +21,13 @@ class AppBadge extends ConsumerWidget {
     final link = ref.watch(appDownloadProvider);
     final launch = ref.watch(linkLauncherProvider);
     final l10n = AppLocalizations.of(context);
-    final text = Theme.of(context).textTheme;
-    final background = this.background;
-    final rest =
-        background ?? (link == null ? color.withValues(alpha: 0.45) : color);
-    // An app that isn't out yet only brightens its border; a link lifts, as it can be followed.
-    final lit = link == null ? color.withValues(alpha: 0.7) : color;
-    final content = Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(Icons.android, size: 26, color: color),
-        const SizedBox(width: 12),
-        Flexible(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                link == null
-                    ? l10n.landingAppComingSoon
-                    : l10n.landingAppDownload,
-                style: text.labelMedium?.copyWith(color: color),
-              ),
-              Text(
-                l10n.landingAndroid,
-                style: text.titleMedium?.copyWith(color: color),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-    final button = HoverMotion(
-      builder: (context, value, motion) {
-        final side = BorderSide(
-          color: Color.lerp(rest, lit, value)!,
-          width: background == null ? 1.5 : 1,
-        );
-        return Transform.translate(
-          offset: Offset(0, link == null ? 0 : -3 * motion),
-          child: OutlinedButton(
-            onPressed: link == null ? null : () => launch(link),
-            style: OutlinedButton.styleFrom(
-              foregroundColor: color,
-              disabledForegroundColor: color,
-              backgroundColor: background,
-              disabledBackgroundColor: background,
-              minimumSize: const Size(48, 56),
-              padding: const EdgeInsetsDirectional.fromSTEB(16, 10, 20, 10),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-              ),
-              animationDuration: Duration.zero,
-            ).copyWith(side: WidgetStatePropertyAll(side)),
-            child: content,
-          ),
-        );
-      },
+    final button = BadgeButton(
+      icon: Icons.android,
+      above: link == null ? l10n.landingAppComingSoon : l10n.landingAppDownload,
+      name: l10n.landingAndroid,
+      color: color,
+      background: background,
+      onPressed: link == null ? null : () => launch(link),
     );
     if (link != null) return button;
     // Not out yet: a tap or hover says so instead of doing nothing.

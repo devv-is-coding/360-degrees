@@ -2356,6 +2356,14 @@
   "@landingAppDownload": {
     "description": "Small line above 'Android' on the landing page's app button, once the app can be downloaded."
   },
+  "landingAppAlsoOn": "Also on",
+  "@landingAppAlsoOn": {
+    "description": "Small line above 'Uptodown' on the landing page's second app button."
+  },
+  "landingUptodown": "Uptodown",
+  "@landingUptodown": {
+    "description": "The name of an app store. Do not translate."
+  },
   "landingInstallHint": "On your Android phone, open the downloaded file to install the app. Android asks once to allow it.",
   "@landingInstallHint": {
     "description": "Under the landing page's app button, once the app can be downloaded: how to install it."

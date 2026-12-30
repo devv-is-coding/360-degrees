@@ -2869,6 +2869,18 @@ abstract class AppLocalizations {
   /// **'Download for'**
   String get landingAppDownload;
 
+  /// Small line above 'Uptodown' on the landing page's second app button.
+  ///
+  /// In en, this message translates to:
+  /// **'Also on'**
+  String get landingAppAlsoOn;
+
+  /// The name of an app store. Do not translate.
+  ///
+  /// In en, this message translates to:
+  /// **'Uptodown'**
+  String get landingUptodown;
+
   /// Under the landing page's app button, once the app can be downloaded: how to install it.
   ///
   /// In en, this message translates to:
