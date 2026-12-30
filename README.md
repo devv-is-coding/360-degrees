@@ -6,7 +6,7 @@ The app is released for Android only for now; the iOS version is built in CI. Th
 
 It talks only to the agency's own REST API, on the travel-agency platform (the `tenant-platform` repository), and uses the platform's shared Firebase project for sign-in, chat messages and the AI assistant.
 
-> **Status:** built: the web landing page, accounts, the catalog, bookings and payments, reviews, saved trips, alerts, the chat with an agent, the assistant and checking in with QR codes. Not published yet.
+> **Status:** built: the web landing page, accounts, the catalog, bookings and payments, reviews, saved trips, alerts, the chat with an agent, the assistant and checking in with QR codes. The Android app is published, as a GitHub release of this repository and on Uptodown.
 
 ## Agencies
 
@@ -146,6 +146,17 @@ The address `360-degrees.devv-travels.world` is a custom domain of the Pages pro
 The app and site icons, and the logo of the opening screen, are made from the agency's `logo_source.png` by `dart run tool/agency.dart use <agency>`.
 
 The opening screen shows before Flutter runs, so its colours are written in the Android and iOS files, by the same command. `test/platform/opening_screen_test.dart` fails when they differ from the app's theme.
+
+### The opening animation
+
+When the app starts, an airplane takes off from a small seaside town, the view goes with it to a boat sailing out from the beach, and the agency's logo and name appear underneath and fade into the app: 4.7 seconds, once per launch, and a tap skips it. The app gets ready underneath meanwhile. It doesn't play when the phone asks for less motion, or when the models can't be loaded within 0.8 seconds. The landing page doesn't have it.
+
+It is in `lib/features/intro/`, apart from the rest: `lib/main.dart` turns it on through `introPreloadProvider`, and `IntroOverlay` lays it over the app in `lib/app/app.dart`. The timing, the paths and the camera are in `domain/intro_moment.dart`, the town in `presentation/seaside_town.dart`; the colours come from the agency's palette, by day in the light theme and by night in the dark one. Why it is drawn without a 3D package is in [ADR 0008](docs/adr/0008-opening-animation-drawn-on-the-canvas.md).
+
+The models are used under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), which asks to name their makers:
+
+- [Airplane](https://poly.pizza/m/8ciDd9k8wha) by Poly by Google (`assets/intro/airplane.glb`)
+- [Boat (minimalist)](https://poly.pizza/m/0IoH9zbsv0D) by Sébastien Tricheux (`assets/intro/boat.glb`)
 
 ### Releasing
 
