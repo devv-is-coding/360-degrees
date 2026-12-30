@@ -14,6 +14,7 @@ const _another = Agency(
   apiDomain: 'another.example.com',
   appId: 'com.example.another',
   downloadPage: null,
+  uptodownPage: null,
   landingAddress: 'https://www.another.example.com',
   firebaseAndroidAppId: '1:1:android:aa',
   firebaseIosAppId: '1:1:ios:bb',

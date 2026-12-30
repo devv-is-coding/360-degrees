@@ -20,6 +20,7 @@ import 'package:dgte_degrees/features/landing/data/landing_showcase.dart';
 import 'package:dgte_degrees/features/landing/data/landing_showcase_provider.dart';
 import 'package:dgte_degrees/features/landing/data/newest_tours_provider.dart';
 import 'package:dgte_degrees/features/landing/data/next_departure_provider.dart';
+import 'package:dgte_degrees/features/landing/data/uptodown_page_provider.dart';
 import 'package:dgte_degrees/features/landing/presentation/about_section.dart';
 import 'package:dgte_degrees/features/landing/presentation/book_with_us_section.dart';
 import 'package:dgte_degrees/features/landing/presentation/echo_rings.dart';
@@ -105,6 +106,7 @@ void main() {
     ListingSummary? departure,
     Future<List<ListingSummary>> Function()? tours,
     Uri? download,
+    Uri? uptodown,
     LandingContacts builtInContacts = const LandingContacts(),
     Size size = const Size(1440, 7000),
     bool motion = false,
@@ -145,6 +147,7 @@ void main() {
             (ref) => (tours ?? () async => <ListingSummary>[])(),
           ),
           appDownloadProvider.overrideWithValue(download),
+          uptodownPageProvider.overrideWithValue(uptodown),
           builtInContactsProvider.overrideWithValue(builtInContacts),
           linkLauncherProvider.overrideWithValue((uri) async {
             launched.add(uri);
@@ -813,6 +816,21 @@ void main() {
     expect(find.text('Download for'), findsWidgets);
     await tester.tap(find.text('Android').first);
     expect(launched, [app]);
+  });
+
+  testWidgets('the app is also on Uptodown, when it is there', (tester) async {
+    final app = Uri.parse('https://downloads.example.com/360-degrees.apk');
+    final page = Uri.parse('https://sample.en.uptodown.com/android');
+    await pumpLanding(tester, download: app);
+    expect(find.text('Uptodown'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+
+    await pumpLanding(tester, download: app, uptodown: page);
+    final button = find.text('Uptodown');
+    await tester.ensureVisible(button);
+    await tester.pumpAndSettle();
+    await tester.tap(button);
+    expect(launched, [page]);
   });
 
   testWidgets('a download says how to install it; without one nothing does', (

@@ -18,6 +18,7 @@ class Agency {
     required this.apiDomain,
     required this.appId,
     required this.downloadPage,
+    required this.uptodownPage,
     required this.landingAddress,
     required this.firebaseAndroidAppId,
     required this.firebaseIosAppId,
@@ -44,6 +45,9 @@ class Agency {
 
   /// Where the Android app can be downloaded; null until it is published.
   final String? downloadPage;
+
+  /// The app's page on Uptodown; null when it isn't there.
+  final String? uptodownPage;
 
   /// The landing page, without a slash at the end.
   final String landingAddress;

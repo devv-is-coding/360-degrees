@@ -30,6 +30,7 @@ void main() {
     expect(agency.openedYear, 1999);
     expect(agency.appId, 'com.example.sample');
     expect(agency.downloadPage, 'https://downloads.example.com/sample');
+    expect(agency.uptodownPage, 'https://sample.en.uptodown.com/android');
     expect(agency.cardCorners, 4);
     expect(agency.buttonCorners, 5);
     expect(agency.primary, '#005500');

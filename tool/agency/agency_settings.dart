@@ -17,6 +17,7 @@ class AgencySettings {
     required this.signing,
     required this.publishedVersion,
     required this.downloadPage,
+    required this.uptodownPage,
     required this.firebaseAndroidAppId,
     required this.firebaseIosAppId,
     required this.firebaseIosClientId,
@@ -117,6 +118,11 @@ class AgencySettings {
         pattern: _https,
         shape: 'an address that starts with https://, or empty',
       ),
+      uptodownPage: app.optionalText(
+        'uptodown_page',
+        pattern: RegExp(r'^https://[a-z0-9.-]+\.uptodown\.com/\S*$'),
+        shape: 'an address on uptodown.com, or empty',
+      ),
       firebaseAndroidAppId: firebase.text(
         'android_app_id',
         pattern: RegExp(r'^1:\d+:android:[0-9a-f]+$'),
@@ -198,6 +204,7 @@ class AgencySettings {
   final String signing;
   final String publishedVersion;
   final String? downloadPage;
+  final String? uptodownPage;
   final String firebaseAndroidAppId;
   final String firebaseIosAppId;
   final String firebaseIosClientId;

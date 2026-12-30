@@ -9,6 +9,7 @@ app:
   signing: key-sample.properties
   published_version: 2.1.0
   download_page: https://downloads.example.com/sample
+  uptodown_page: https://sample.en.uptodown.com/android
 firebase:
   android_app_id: 1:1:android:aa
   ios_app_id: 1:1:ios:bb

@@ -27,6 +27,8 @@ app:
   # landing page says "coming soon" until then.
   published_version: 1.0.0
   download_page: https://github.com/devv-is-coding/360-degrees/releases/download/360-degrees-v1.0.0/360-degrees-1.0.0.apk
+  # The app's page on Uptodown, for the landing page's second button. Leave it empty without one.
+  uptodown_page: https://360-degrees-travel-and-tours.en.uptodown.com/android
 
 # This app's ids in the shared Firebase project (public, not secret).
 firebase:

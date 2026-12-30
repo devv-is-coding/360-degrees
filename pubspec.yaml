@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: ^3.14.0
@@ -107,6 +107,9 @@ flutter:
     # The fonts' licences, shown with the app's other licences.
     - agencies/dumaguete/fonts/text-license.txt
     - agencies/dumaguete/fonts/accent-license.txt
+    # The 3D models of the opening animation, the same for every agency (README.md).
+    - assets/intro/airplane.glb
+    - assets/intro/boat.glb
 
   # Text and headings, then the accent words. Static weights cut to Latin (about 30 KB each), to
   # keep the landing page's first load small.

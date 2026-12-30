@@ -101,6 +101,7 @@ const Agency currentAgency = Agency(
   apiDomain: ${dartText(agency.apiDomain)},
   appId: ${dartText(agency.appId)},
   downloadPage: ${agency.downloadPage == null ? 'null' : dartText(agency.downloadPage!)},
+  uptodownPage: ${agency.uptodownPage == null ? 'null' : dartText(agency.uptodownPage!)},
   landingAddress: ${dartText(agency.landingAddress)},
   firebaseAndroidAppId: ${dartText(agency.firebaseAndroidAppId)},
   firebaseIosAppId: ${dartText(agency.firebaseIosAppId)},
